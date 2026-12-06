@@ -517,11 +517,10 @@ void main() {
 // 2. Shadow Map Depth Pass Shader
 const SHADOW_VS = `#version 300 es
 precision highp float;
+precision highp int;
 layout(location=0) in vec3 aPos;
 uniform mat4 uLightVP;
 uniform vec3 uOffset;
-uniform int uSliceMode;
-uniform float uSlicePos;
 out vec3 vWorldPos;
 void main() {
   vec3 wp = aPos + uOffset;
@@ -530,6 +529,7 @@ void main() {
 }`;
 const SHADOW_FS = `#version 300 es
 precision highp float;
+precision highp int;
 in vec3 vWorldPos;
 uniform int uSliceMode;
 uniform float uSlicePos;
@@ -553,6 +553,7 @@ void main() {
 }`;
 const PICK_FS = `#version 300 es
 precision highp float;
+precision highp int;
 in vec3 vWorldPos;
 uniform float uIdNorm;
 uniform int uSliceMode;
@@ -596,7 +597,7 @@ void main() {
 
 const PBR_FS = `#version 300 es
 precision highp float;
-precision highp sampler2DShadow;
+precision highp int;
 
 in vec3 vWorldPos;
 in vec3 vLocalPos;
@@ -924,6 +925,7 @@ void main() {
 }`;
 const WIRE_FS = `#version 300 es
 precision highp float;
+precision highp int;
 in vec3 vWorldPos;
 uniform vec4 uColor;
 uniform int uSliceMode;
@@ -1395,6 +1397,30 @@ canvas.addEventListener("wheel", e => {
   state.camGoal.dist = Math.max(58, Math.min(480, state.camGoal.dist * (1 + e.deltaY * 0.00105)));
 }, { passive: false });
 canvas.addEventListener("dblclick", () => setCamPreset("hero"));
+
+// Touch support (1-finger orbit, 2-finger pinch zoom) for phones & tablets
+let touchDist = 0, touchX = 0, touchY = 0;
+canvas.addEventListener("touchstart", e => {
+  if (e.touches.length === 1) {
+    touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+    state.slowOrbit = false; document.getElementById("btn-spin").classList.remove("active");
+  } else if (e.touches.length === 2) {
+    touchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  }
+}, { passive: true });
+canvas.addEventListener("touchmove", e => {
+  e.preventDefault();
+  if (e.touches.length === 1) {
+    const dx = e.touches[0].clientX - touchX, dy = e.touches[0].clientY - touchY;
+    touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+    state.camGoal.az += dx * 0.008;
+    state.camGoal.el = Math.max(-1.42, Math.min(1.45, state.camGoal.el + dy * 0.008));
+  } else if (e.touches.length === 2) {
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    if (touchDist > 0) state.camGoal.dist = Math.max(58, Math.min(480, state.camGoal.dist * (touchDist / Math.max(d, 1))));
+    touchDist = d;
+  }
+}, { passive: false });
 
 // ===== Resize =====
 function resize() {
