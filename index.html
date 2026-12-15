@@ -8,12 +8,12 @@
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      "three": "./vendor/build/three.module.min.js",
+      "three/addons/": "./vendor/examples/jsm/"
     }
   }
   </script>
-</head>
+<link rel="icon" href="data:,"></head>
 <body class="bg-pearl">
   <!-- Main 3D Viewport -->
   <div id="viewport-wrap">
@@ -40,24 +40,26 @@
     <p id="error-message"></p>
   </div>
 
-  <!-- Top-Left Identity Card -->
-  <header id="identity-card" class="floating-card">
-    <div class="id-badge" title="VBL LAB-01 3D Review">3D</div>
-    <div class="id-copy">
-      <div class="id-title-row">
-        <h1>VBL LAB-01 · Left Knee 3D Review</h1>
-        <span class="status-pill">UNFROZEN · 1.0.0-rc1</span>
-      </div>
-      <div class="id-sub">Open Knee(s) oks003 · Faculty Review Preview · CC BY 4.0</div>
-      <div id="scene-stats" class="id-meta">16 structures · 284,890 tris · glTF metres (×1000 = mm)</div>
-    </div>
-  </header>
 
-  <!-- Mobile Sidebar Toggle -->
-  <button id="mobile-drawer-btn" class="floating-card mobile-only" type="button" aria-expanded="false" aria-controls="control-sidebar">
-    Controls
-  </button>
-
+<header>
+  <div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M17 4l-2 7q-7 4-4 9t9 0l5-2q6 0 3-6l-2-2 1-5M11 34l1-5q-4-5 2-5l13-3q5 1 0 6l-3 8M5 14l-1 5m29-3-1 5"/></svg></div>
+  <div class="brand"><h1><span>VBL LAB-01 · </span>Left Knee 3D Review</h1>
+  <div class="sub">Open Knee(s) oks003 · Candidate 1.0.0-rc1 <span class="status-pill">Unfrozen</span></div></div>
+  <div class="space"></div><span class="faculty">Faculty review</span>
+  <button id="btn-png" data-icon="camera" title="Save PNG snapshot" aria-label="Save PNG snapshot"><span>Snapshot</span></button>
+  <button id="btn-fullscreen" data-icon="expand" title="Fullscreen (H)" aria-label="Fullscreen (H)"></button>
+  <button id="info" data-icon="info" title="Review information" aria-label="Review information"></button>
+</header>
+<div id="stage"><button id="empty" hidden>No visible layers · Reset view</button>
+  <div id="summary"><div class="viewline"><i data-icon="cube"></i><b id="viewName">Anterolateral</b></div>
+    <div id="scene-stats"></div></div>
+  <button id="restore" hidden>Restore layers</button><div id="tools" class="floating-card">
+    <button id="closer" data-icon="plus" title="Zoom in" aria-label="Zoom in"></button>
+    <button id="farther" data-icon="minus" title="Zoom out" aria-label="Zoom out"></button>
+    <button id="fit" data-icon="fit" title="Fit visible structures" aria-label="Fit visible structures"></button>
+    <button id="btn-orbit" data-icon="orbit" title="Orbit" aria-label="Orbit"></button>
+  </div>
+  <button id="mobile-drawer-btn" data-icon="tune" aria-expanded="false" aria-controls="control-sidebar">Controls</button>
   <!-- Selected Structure Toast -->
   <div id="selection-pill" class="floating-card hidden" role="status" aria-live="polite">
     <span id="selection-dot" class="dot"></span>
@@ -65,13 +67,13 @@
       <strong id="selection-name">Anterior Cruciate Ligament (ACL)</strong>
       <span id="selection-meta">Core LAB-01 · 13,500 tris · Load-bearing</span>
     </div>
-    <button id="selection-close" type="button" title="Clear selection" aria-label="Clear selection">×</button>
+    <button id="solo">Isolate</button><button id="selection-close" type="button" title="Clear selection" aria-label="Clear selection">×</button>
   </div>
 
   <!-- Bottom-Left Anatomical Compass (1B: P = Proximal, A = Anterior, Me = Medial) -->
   <div id="compass-wrap" class="floating-card" title="Canonical VBL Left-Knee Axes: +X Anterior (A), +Y Proximal (P), +Z Medial (Me)">
     <canvas id="compass-canvas" width="92" height="92"></canvas>
-    <div class="compass-caption">Left Knee · P / A / Me</div>
+
   </div>
 
   <!-- Bottom-Center Floating Camera & Utility Bar -->
@@ -82,104 +84,82 @@
     <button type="button" class="cam-btn" data-view="medial" title="Medial view (+Z)">Medial</button>
     <button type="button" class="cam-btn" data-view="lateral" title="Lateral view (-Z): fibula facing viewer">Lateral</button>
     <button type="button" class="cam-btn" data-view="proximal" title="Proximal / Top view (+Y)">Proximal</button>
-    <span class="bar-sep" aria-hidden="true"></span>
-    <button type="button" id="btn-orbit" class="util-btn" title="Toggle slow turntable auto-orbit">⟳ Orbit</button>
-    <button type="button" id="btn-png" class="util-btn" title="Save clean PNG snapshot">PNG</button>
-    <button type="button" id="btn-fullscreen" class="util-btn" title="Hide UI overlays (Hotkey: H)">Hide UI (H)</button>
+
   </nav>
+  <div id="usage"><span data-icon="mouse"></span>Drag to rotate <em>·</em> Scroll to zoom <em>·</em> Select a structure</div>
+</div>
+<footer><div><b>Static rest preview (d = 0)</b> <span>· Contact, motion &amp; recoil not simulated · Isolated-ACL educational model (not clinical Lachman)</span></div>
+<button id="credits">Open Knee(s) oks003 · CC BY 4.0 <i data-icon="info"></i></button></footer>
+<dialog id="about">
+<button id="close-info" aria-label="Close information" data-icon="close"></button>
+<h2>Left knee · Faculty review</h2>
+<p>Inspect the unmirrored left knee in its native MRI pose. Drag to rotate, pinch or scroll to zoom, and use two fingers or right-drag to pan. Select a part to isolate it. Use H for fullscreen.</p>
+<p><b>VISUAL review</b> &nbsp; Check the fibula on the right in the anterior view. Inspect both grey stump caps separately. They coincide at s* = 0.37. Record findings on form 02. This viewer does not collect decisions.</p>
+<p>Static rest preview (d = 0) · Contact, motion &amp; recoil not simulated · Isolated-ACL educational model (not clinical Lachman). Transparency reveals obscured surfaces. It does not prevent roof overlap during loading.</p>
+<p><b>Left knee axes</b> &nbsp; A = anterior (+X), P = proximal (+Y), Me = medial (+Z). glTF metres × 1,000 = mm. The 13 optional structures provide visual context only.</p>
+        <dl class="metrics-grid">
+          <div><dt>Native L₀</dt><dd>33.404 mm</dd></div>
+          <div><dt>Pull angle</dt><dd>60.11° (+X)</dd></div>
+          <div><dt>A_mid / A_min</dt><dd>36.524 / 32.575 mm²</dd></div>
+          <div><dt>Split plane</dt><dd>s* = 0.37</dd></div>
+          <div><dt>Peak force</dt><dd>1,972.31 N</dd></div>
+          <div><dt>Failure disp.</dt><dd>19.744 mm</dd></div>
+        </dl>
 
-  <!-- Persistent Scientific Disclosure Bar (Bottom) -->
-  <footer id="disclosure-bar" class="floating-card">
-    <div class="disc-line">
-      <span class="disc-strong">Static rest preview (d = 0)</span>
-      <span class="disc-sep">·</span>
-      <span>Contact, motion &amp; recoil not simulated</span>
-      <span class="disc-sep">·</span>
-      <span>Isolated-ACL educational model (not clinical Lachman)</span>
+<p>Packet PT-R1-20261215-d18368d8cdf0 · Unfrozen<br>Manifest SHA-256 <code>d18368d8cdf01c77ba78ccbd669e8002420246c1ac2da6271bbac6e6ba78e217</code></p>
+<p>Open Knee(s) oks003 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>Snehal Chokhandre, Ariel Schwartz, Ellen Klonowski, Benjamin Landis, Ahmet Erdemir. LAB-01 derivatives include registration, a 5 µm cartilage repair, reduction, planar cuts, materials and format conversion. The two RC1 GLBs are unchanged.</p>
+</dialog>
+<div id="veil" hidden></div>
+<aside id="control-sidebar" class="floating-card" aria-label="Review controls">
+  <div class="side-top">
+    <div class="sec-head"><h2>Review scene</h2><button id="btn-reset-all" data-icon="reset" title="Reset view and layers">Reset</button><button id="close-drawer" data-icon="close" aria-label="Close controls"></button></div>
+    <div class="scene-switcher">
+      <button id="scene-btn-complete" data-scene="complete" class="scene-tab active"><strong>Complete assembly</strong><small>16 structures</small></button>
+      <button id="scene-btn-rupture" data-scene="rupture" class="scene-tab"><strong>Rupture stumps</strong><small>4 parts · s* = 0.37</small></button>
     </div>
-    <div class="disc-line disc-meta">
-      <span>Packet <code>PT-R1-20261215-d18368d8cdf0</code></span>
-      <span class="disc-sep">·</span>
-      <span>Manifest SHA-256: <code title="d18368d8cdf01c77ba78ccbd669e8002420246c1ac2da6271bbac6e6ba78e217">d18368d8cdf0…</code></span>
-      <span class="disc-sep">·</span>
-      <span>Source: Open Knee(s) <code>oks003</code> (CC BY 4.0)</span>
+    <div class="tabs">
+      <button data-tab="review" data-icon="tune" class="active">Review</button>
+      <button data-tab="layers" data-icon="layers">Layers</button>
+      <button data-tab="studio" data-icon="sun">Studio</button>
     </div>
-  </footer>
-
-  <!-- Right Control Sidebar -->
-  <aside id="control-sidebar" class="floating-card" aria-label="Anatomy and review controls">
-    <div class="sidebar-scroll">
-
-      <!-- Scene Switcher -->
-      <section class="ctrl-section">
-        <div class="sec-head">
-          <span class="sec-label">REVIEW SCENE</span>
-          <button id="btn-reset-all" type="button" class="link-btn">Reset All</button>
-        </div>
-        <div class="scene-switcher" role="tablist" aria-label="Select 3D showcase GLB">
-          <button id="scene-btn-complete" type="button" class="scene-tab active" role="tab" aria-selected="true" data-scene="complete">
-            <span class="tab-num">1</span>
-            <span class="tab-copy">
-              <strong>Complete Assembly</strong>
-              <small>16 structures · 6.63 MB</small>
-            </span>
-          </button>
-          <button id="scene-btn-rupture" type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="rupture">
-            <span class="tab-num">2</span>
-            <span class="tab-copy">
-              <strong>Rupture Stumps</strong>
-              <small>s* = 0.37 caps · 1.79 MB</small>
-            </span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Presets (Context-Sensitive per Scene) -->
-      <section class="ctrl-section">
-        <div class="sec-head">
-          <span id="presets-label" class="sec-label">LAB-01 REVIEW PRESETS</span>
-        </div>
-
-        <!-- Scene 1 Presets -->
-        <div id="presets-complete" class="btn-grid-2">
-          <button type="button" class="pill-btn" data-preset="startup" title="Core femur, tibia, ACL only (7A), 35% bone opacity (6A), 3/4 view (8B)">LAB-01 Startup (3)</button>
-          <button type="button" class="pill-btn" data-preset="full_translucent" title="All 16 structures with translucent 35% bones">Full Assembly (35%)</button>
-          <button type="button" class="pill-btn active" data-preset="full_opaque" title="All 16 structures with 100% opaque bones">Full Opaque (100%)</button>
-          <button type="button" class="pill-btn" data-preset="soft_tissues" title="Hide all 4 bones to inspect ligaments, menisci and cartilage">Soft Tissues Only</button>
-        </div>
-
-        <!-- Scene 2 Stump Cap Helpers -->
-        <div id="presets-rupture" class="btn-grid-2 hidden">
-          <button type="button" class="pill-btn active" data-stump-mode="both" title="Show both closed grey stumps meeting at s* = 0.37">Both Stumps</button>
-          <button type="button" class="pill-btn" data-stump-mode="inspect_tibial_cap" title="Hide femoral stump and aim at the closed tibial cap">Inspect Tibial Cap</button>
-          <button type="button" class="pill-btn" data-stump-mode="inspect_femoral_cap" title="Hide tibial stump and aim at the closed femoral cap">Inspect Femoral Cap</button>
-          <button type="button" class="pill-btn" data-stump-mode="isolate_stumps" title="Hide femur and tibia to inspect both stumps closely">Isolate Stumps Only</button>
-        </div>
-      </section>
-
-      <!-- Bone Opacity & Display Controls -->
-      <section class="ctrl-section">
-        <div class="sec-head">
-          <span class="sec-label">BONE OPACITY (6A) &amp; DISPLAY</span>
-        </div>
-
-        <div class="slider-row">
+  </div>
+  <div class="sidebar-scroll">
+    <section id="review">
+      <h3 id="presets-label">View presets</h3>
+<div id="presets-complete" class="tiles"><button class="pill-btn" data-preset="startup"><img alt="" src="assets/startup.png"><strong>LAB-01 startup</strong><small>Core 3 · 35%</small></button>
+<button class="pill-btn" data-preset="full_translucent"><img alt="" src="assets/full_translucent.png"><strong>Full assembly</strong><small>16 parts · 35%</small></button>
+<button class="pill-btn" data-preset="full_opaque"><img alt="" src="assets/full_opaque.png"><strong>Opaque bones</strong><small>16 parts · 100%</small></button>
+<button class="pill-btn" data-preset="soft_tissues"><img alt="" src="assets/soft_tissues.png"><strong>Soft tissues</strong><small>12 parts</small></button>
+</div><div id="presets-rupture" class="tiles hidden"><button class="pill-btn" data-stump-mode="both"><img alt="" src="assets/both.png"><strong>Both stumps</strong><small>With bones</small></button>
+<button class="pill-btn" data-stump-mode="isolate_stumps"><img alt="" src="assets/isolate_stumps.png"><strong>Isolate stumps</strong><small>Without bones</small></button>
+<button class="pill-btn" data-stump-mode="inspect_tibial_cap"><img alt="" src="assets/inspect_tibial_cap.png"><strong>Inspect tibial cap</strong><small>Hide femoral stump</small></button>
+<button class="pill-btn" data-stump-mode="inspect_femoral_cap"><img alt="" src="assets/inspect_femoral_cap.png"><strong>Inspect femoral cap</strong><small>Hide tibial stump</small></button>
+</div>        <div class="slider-row">
           <div class="slider-head">
             <label for="bone-opacity-slider">Bone Opacity</label>
             <span id="bone-opacity-val" class="val-badge">100%</span>
           </div>
           <input id="bone-opacity-slider" type="range" min="0" max="100" step="1" value="100" />
           <div class="btn-grid-2 compact-top">
-            <button type="button" id="btn-opacity-35" class="mini-btn">Translucent (35% · 6A)</button>
-            <button type="button" id="btn-opacity-100" class="mini-btn active">Opaque (100%)</button>
+            <button type="button" id="btn-opacity-35" class="mini-btn">Translucent 35%</button>
+            <button type="button" id="btn-opacity-100" class="mini-btn active">Opaque 100%</button>
           </div>
         </div>
 
-        <div class="toggle-grid">
-          <label class="switch-row">
-            <input id="chk-landmarks" type="checkbox" />
-            <span>Landmark Overlay (8C: pF, pT, s*, û)</span>
-          </label>
+
+<p id="inspection-hint" hidden></p><label class="switch-row"><span>ACL landmarks</span><input id="chk-landmarks" type="checkbox" /></label>
+<div id="metrics"><div>ACL length<strong>33.40 mm</strong></div><div>Pull angle<strong>60.11°</strong></div><div>Split point<strong>0.37</strong></div></div>
+<button id="to-layers" data-icon="layers">Manage layers <span id="visible"></span></button>
+</section>
+<section id="layers" hidden>
+<input type="search" id="filter" placeholder="Find a structure…" aria-label="Find a structure">
+<div class="sec-head"><b id="structures-label"></b>
+<button id="btn-show-all">Show all</button><button id="btn-core-only">Core only</button></div>
+<div id="structure-list"></div><p id="none" hidden>No matching structures.</p>
+</section>
+<section id="studio" hidden>
+<h3>Studio lighting</h3>
+<div class="toggle-grid">
           <label class="switch-row">
             <input id="chk-wireframe" type="checkbox" />
             <span>Mesh Wireframe</span>
@@ -193,7 +173,7 @@
         <div class="slider-row compact-top">
           <div class="slider-head">
             <label for="light-angle-slider">Studio Key Light Angle</label>
-            <span id="light-angle-val" class="val-badge">180°</span>
+            <span id="light-angle-val" class="val-badge">5°</span>
           </div>
           <input id="light-angle-slider" type="range" min="-180" max="180" step="1" value="180" />
         </div>
@@ -206,12 +186,12 @@
             <button type="button" class="mini-btn" data-bg="dark">Dark</button>
           </div>
         </div>
-      </section>
+      
 
       <!-- Anatomical Slicer (Clipping Plane Only — Zero Displacement) -->
-      <section class="ctrl-section">
+      <hr>
         <div class="sec-head">
-          <span class="sec-label">ANATOMICAL SLICER</span>
+          <span class="sec-label">Anatomical slicer</span>
           <span id="slicer-status" class="status-note">OFF</span>
         </div>
         <div class="btn-grid-4">
@@ -228,45 +208,19 @@
           <input id="slicer-pos-slider" type="range" min="-55" max="115" step="0.5" value="0" />
           <button type="button" id="btn-slicer-flip" class="mini-btn compact-top">Flip Cut Side</button>
         </div>
-      </section>
+      
 
-      <!-- Structure Checklist (Exact 7B Grouping / Scene 2 4-part list) -->
-      <section class="ctrl-section">
-        <div class="sec-head">
-          <span id="structures-label" class="sec-label">ANATOMICAL STRUCTURES (16)</span>
-          <div class="head-actions">
-            <button id="btn-show-all" type="button" class="link-btn">Show All</button>
-            <button id="btn-core-only" type="button" class="link-btn">Core Only</button>
-          </div>
-        </div>
-        <div id="structure-list" class="structure-list"></div>
-      </section>
 
-      <!-- Quick Reference Metrics & Hashes -->
-      <section class="ctrl-section metrics-section">
-        <div class="sec-head">
-          <span class="sec-label">VERIFIED RC1 METRICS</span>
-        </div>
-        <dl class="metrics-grid">
-          <div><dt>Native L₀</dt><dd>33.404 mm</dd></div>
-          <div><dt>Pull angle</dt><dd>60.11° (+X)</dd></div>
-          <div><dt>A_mid / A_min</dt><dd>36.524 / 32.575 mm²</dd></div>
-          <div><dt>Split plane</dt><dd>s* = 0.37</dd></div>
-          <div><dt>Peak force</dt><dd>1,972.31 N</dd></div>
-          <div><dt>Failure disp.</dt><dd>19.744 mm</dd></div>
-        </dl>
-        <p class="hint-note">
-          Drag to orbit · Right-drag to pan · Scroll to zoom · Click any part to inspect.
-          All parts stay locked in canonical anatomical position (no exploded displacement).
-        </p>
-      </section>
+<p>Clipping changes visibility only. All structures remain fixed in anatomical position.</p></section>
+</div></aside>
+<button id="btn-show-ui" class="floating-card hidden" data-icon="expand">Exit fullscreen</button>
+<script>
+function failed(text){
+ document.getElementById('loading-overlay').hidden=true;
+ document.getElementById('error-banner').classList.remove('hidden');
+ document.getElementById('error-message').textContent=text;
+}
+if(location.protocol==='file:')failed('Open this viewer via GitHub Pages or run python -m http.server 8091 inside site and open http://localhost:8091/');
+else import('./app.js').catch(e=>failed('Viewer startup failed. Check that the vendor folder is present. '+e.message));
+</script></body></html>
 
-    </div>
-  </aside>
-
-  <!-- Restore UI Floating Pill (visible only in clean fullscreen mode) -->
-  <button id="btn-show-ui" type="button" class="floating-card hidden">Show Controls (H)</button>
-
-  <script type="module" src="./app.js"></script>
-</body>
-</html>

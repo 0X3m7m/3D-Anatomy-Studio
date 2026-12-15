@@ -12,16 +12,12 @@ const SCENES = {
     url: './assets/oks003_complete_assembly_preview.glb',
     title: 'Complete Assembly',
     statsText: '16 structures · 284,890 tris · glTF metres (×1000 = mm)',
-    defaultTarget: new THREE.Vector3(0.010, 0.020, 0.000),
-    defaultDist: 0.40,
   },
   rupture: {
     id: 'rupture',
     url: './assets/oks003_rupture_stumps_preview.glb',
     title: 'Rupture Stumps (s* = 0.37)',
-    statsText: '4 structures · 73,864 tris · planar closed caps at s* = 0.37',
-    defaultTarget: new THREE.Vector3(0.006, 0.016, -0.001),
-    defaultDist: 0.36,
+    statsText: '4 structures · 73,864 tris · glTF metres (×1000 = mm)',
   },
 };
 
@@ -70,12 +66,12 @@ const RUPTURE_GROUPS = [
 
 // Camera unit vectors in canonical VBL Left-Knee frame (+X Anterior, +Y Proximal, +Z Medial)
 const CAMERA_DIRS = {
-  three_quarter: new THREE.Vector3(0.76, 0.18, -0.62).normalize(), // Anterolateral 3/4 (8B)
-  anterior: new THREE.Vector3(1.0, 0.02, 0.0).normalize(),         // Patella front, fibula right
-  posterior: new THREE.Vector3(-1.0, 0.02, 0.0).normalize(),       // Fibula left
-  medial: new THREE.Vector3(0.0, 0.02, 1.0).normalize(),           // +Z Medial
-  lateral: new THREE.Vector3(0.0, 0.02, -1.0).normalize(),         // -Z Lateral (fibula facing)
-  proximal: new THREE.Vector3(-0.06, 0.998, 0.0).normalize(),      // +Y Proximal / Top
+  three_quarter: new THREE.Vector3(0.785262289016634, 0.164905080693493, -0.596799339652642).normalize(), // Anterolateral 3/4 (8B)
+  anterior: new THREE.Vector3(1.0, 0, 0.0).normalize(),         // Patella front, fibula right
+  posterior: new THREE.Vector3(-1.0, 0, 0.0).normalize(),       // Fibula left
+  medial: new THREE.Vector3(0.0, 0, 1.0).normalize(),           // +Z Medial
+  lateral: new THREE.Vector3(0.0, 0, -1.0).normalize(),         // -Z Lateral (fibula facing)
+  proximal: new THREE.Vector3(0, 1, 0).normalize(),      // +Y Proximal / Top
 };
 
 // ============================================================================
@@ -87,7 +83,7 @@ const state = {
   wireframe: false,
   showLandmarks: false,
   showFloor: true,
-  lightAngleDeg: 180,
+  lightAngleDeg: 5,
   bgTheme: 'pearl',
   autoOrbit: false,
   slicerAxis: 'off',
@@ -99,7 +95,7 @@ const state = {
 };
 
 let renderer, scene, camera, controls;
-let keyLight, fillLight, rimLight, floorGroup, landmarkGroup;
+let keyLight, fillLight, rimLight, floorGroup;
 let activeModelRoot = null;
 let clippingPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 10);
 let camAnim = null;
@@ -107,7 +103,6 @@ let pointerDownPos = { x: 0, y: 0 };
 
 const raycaster = new THREE.Raycaster();
 const pointerNDC = new THREE.Vector2();
-const labelElements = [];
 
 // DOM References
 const dom = {
@@ -211,7 +206,7 @@ async function init() {
   }
 
   await switchScene('complete', { applyInitialPreset: true });
-  animate();
+  invalidate();
 }
 
 function initRendererAndScene() {
@@ -222,10 +217,10 @@ function initRendererAndScene() {
     preserveDrawingBuffer: true, // Enables crisp PNG snapshots
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.03;
+  renderer.toneMappingExposure = 0.97;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.localClippingEnabled = false;
@@ -236,10 +231,10 @@ function initRendererAndScene() {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 0.52;
+  scene.environmentIntensity = 0.20;
   pmrem.dispose();
 
-  camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.002, 6.0);
+  camera = new THREE.PerspectiveCamera(28, 1, 0.0005, 6.0);
   camera.up.set(0, 1, 0);
 
   controls = new OrbitControls(camera, dom.canvas);
@@ -248,15 +243,19 @@ function initRendererAndScene() {
   controls.rotateSpeed = 0.78;
   controls.zoomSpeed = 0.9;
   controls.panSpeed = 0.75;
-  controls.minDistance = 0.045;
+  controls.minDistance = 0.008;
   controls.maxDistance = 1.1;
   controls.autoRotateSpeed = 1.15;
 
+  resize();
+  new ResizeObserver(resize).observe(dom.canvas.parentElement);
+  controls.addEventListener('change', invalidate);
+  dom.canvas.addEventListener('webglcontextlost',()=>showError('Graphics context lost','Reload this page to restore the model.'));
   // Clinical 3-point lighting rig
-  const hemi = new THREE.HemisphereLight(0xf8fbff, 0xd8e2e8, 0.62);
+  const hemi = new THREE.HemisphereLight(0xf8fbff, 0xc7d7e2, 0.18);
   scene.add(hemi);
 
-  keyLight = new THREE.DirectionalLight(0xfffdf8, 1.35);
+  keyLight = new THREE.DirectionalLight(0xfffdf8, 1.85);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.camera.near = 0.05;
@@ -266,24 +265,22 @@ function initRendererAndScene() {
   keyLight.shadow.camera.right = s;
   keyLight.shadow.camera.top = s;
   keyLight.shadow.camera.bottom = -s;
-  keyLight.shadow.bias = -0.0005;
+  keyLight.shadow.bias = -0.00018;
+  keyLight.shadow.normalBias = 0.00045;
+  keyLight.shadow.radius = 3;
   scene.add(keyLight);
 
-  fillLight = new THREE.DirectionalLight(0xe3f1fb, 0.55);
+  fillLight = new THREE.DirectionalLight(0xe3f1fb, 0.52);
   fillLight.position.set(-0.35, 0.18, 0.35);
   scene.add(fillLight);
 
-  rimLight = new THREE.DirectionalLight(0xffffff, 0.48);
+  rimLight = new THREE.DirectionalLight(0xffffff, 0.85);
   rimLight.position.set(-0.32, 0.25, -0.35);
   scene.add(rimLight);
 
   updateKeyLightPosition();
   buildStudioFloor();
 
-  landmarkGroup = new THREE.Group();
-  landmarkGroup.name = 'landmark_overlay_8c';
-  landmarkGroup.renderOrder = 20;
-  scene.add(landmarkGroup);
 }
 
 function updateKeyLightPosition() {
@@ -294,18 +291,21 @@ function updateKeyLightPosition() {
 
 function buildStudioFloor() {
   floorGroup = new THREE.Group();
-  floorGroup.position.set(0.008, -0.067, 0.0);
+  floorGroup.position.set(0.008, -0.070, 0.0);
 
-  // Subtle shadow receiver disc
-  const shadowGeo = new THREE.CircleGeometry(0.16, 64);
-  const shadowMat = new THREE.ShadowMaterial({ opacity: 0.13 });
-  const shadowDisc = new THREE.Mesh(shadowGeo, shadowMat);
-  shadowDisc.rotation.x = -Math.PI / 2;
-  shadowDisc.receiveShadow = true;
+  // Diffuse studio contact cue beneath the long bones
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=256;
+  const context=canvas.getContext('2d');
+  const gradient=context.createRadialGradient(128,128,0,128,128,128);
+  gradient.addColorStop(0,'#18354565');
+  gradient.addColorStop(1,'#18354500');
+  context.fillStyle=gradient;context.fillRect(0,0,256,256);
+  const shadowDisc=new THREE.Mesh(new THREE.PlaneGeometry(.115,.115),
+    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,depthWrite:false}));
+  shadowDisc.rotation.x=-Math.PI/2;
   floorGroup.add(shadowDisc);
-
-  // Concentric studio rings matching medical atlas aesthetic
-  const ringRadii = [0.062, 0.105, 0.145];
+  const ringRadii = [0.064, 0.095, 0.119];
   ringRadii.forEach((rad, idx) => {
     const pts = [];
     const segs = 96;
@@ -317,7 +317,7 @@ function buildStudioFloor() {
     const mat = new THREE.LineBasicMaterial({
       color: idx === 1 ? 0x8aa8b5 : 0xa9c0cb,
       transparent: true,
-      opacity: idx === 1 ? 0.42 : 0.28,
+      opacity: idx === 1 ? 0.37 : 0.24,
     });
     floorGroup.add(new THREE.Line(geo, mat));
   });
@@ -337,144 +337,50 @@ function buildStudioFloor() {
 // ============================================================================
 // Landmark Overlay (Decision 8C: pF, pT, s* = 0.37, u_hat)
 // ============================================================================
+// Project at double precision. Labels stay in screen space, independent of zoom.
+let overlayPoints;
 function buildLandmarkOverlay(lm) {
-  const pF = new THREE.Vector3(...lm.pF_m);
-  const pT = new THREE.Vector3(...lm.pT_m);
-  const sPt = new THREE.Vector3(...lm.split_point_m);
-  const uHat = new THREE.Vector3(...lm.u_hat).normalize();
-
-  // Straight attachment axis line pF -> pT
-  const lineGeo = new THREE.BufferGeometry().setFromPoints([pF, pT]);
-  const lineMat = new THREE.LineBasicMaterial({ color: 0x0f766e, depthTest: false, transparent: true, opacity: 0.92 });
-  const axisLine = new THREE.Line(lineGeo, lineMat);
-  axisLine.renderOrder = 25;
-  landmarkGroup.add(axisLine);
-
-  const makeMarker = (pos, colorHex, radius = 0.0015) => {
-    const m = new THREE.Mesh(
-      new THREE.SphereGeometry(radius, 20, 20),
-      new THREE.MeshBasicMaterial({ color: colorHex, depthTest: false })
-    );
-    m.position.copy(pos);
-    m.renderOrder = 26;
-    landmarkGroup.add(m);
-  };
-
-  makeMarker(pF, 0x0f766e, 0.0015);
-  makeMarker(pT, 0xc2410c, 0.0015);
-  makeMarker(sPt, 0xb91c1c, 0.0014);
-
-  // Split plane ring at s* = 0.37 perpendicular to split_normal
-  const splitNormal = new THREE.Vector3(...lm.split_normal).normalize();
-  const ringGeo = new THREE.RingGeometry(0.0044, 0.0051, 48);
-  const ringMat = new THREE.MeshBasicMaterial({
-    color: 0xb91c1c,
-    side: THREE.DoubleSide,
-    transparent: true,
-    opacity: 0.78,
-    depthTest: false,
+  const metres = xyz => new THREE.Vector3(...xyz).divideScalar(1000);
+  const start=metres(lm.pF_mm), end=metres(lm.pT_mm);
+  overlayPoints=[start,metres(lm.split_point_mm),end,end.clone().addScaledVector(new THREE.Vector3(...lm.u_hat),.024)];
+}
+function updateProjectedLabels(){
+  dom.labelLayer.hidden=!state.showLandmarks||!Object.values(nodes()).some(n=>n.visible);
+  if(!state.showLandmarks || !overlayPoints)return;
+  const w=dom.canvas.clientWidth,h=dom.canvas.clientHeight;
+  const pts=overlayPoints.map(point=>{
+    const v=point.clone().project(camera);
+    return {x:(1+v.x)*w/2,y:(1-v.y)*h/2,ok:Math.abs(v.z)<=1};
   });
-  const splitRing = new THREE.Mesh(ringGeo, ringMat);
-  splitRing.position.copy(sPt);
-  splitRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), splitNormal);
-  splitRing.renderOrder = 25;
-  landmarkGroup.add(splitRing);
-
-  // Pull direction arrow u_hat (+X anterior) from pT
-  const arrowLen = 0.024;
-  const arrow = new THREE.ArrowHelper(uHat, pT, arrowLen, 0x1d4ed8, 0.0048, 0.0028);
-  arrow.line.material.depthTest = false;
-  arrow.cone.material.depthTest = false;
-  arrow.line.renderOrder = 26;
-  arrow.cone.renderOrder = 26;
-  landmarkGroup.add(arrow);
-
-  // Screen-space crisp pills
-  dom.labelLayer.innerHTML = '';
-  labelElements.length = 0;
-
-  const defs = [
-    { text: 'pF (Femoral)', cls: 'lm-pf', pos: pF.clone(), offset: { x: 0, y: -22 } },
-    { text: 's* = 0.37', cls: 'lm-sstar', pos: sPt.clone(), offset: { x: -58, y: -4 } },
-    { text: 'pT (Tibial)', cls: 'lm-pt', pos: pT.clone(), offset: { x: 48, y: 24 } },
-    { text: 'û (+X · 60.11°)', cls: 'lm-uhat', pos: pT.clone().addScaledVector(uHat, arrowLen + 0.003), offset: { x: -64, y: -6 } },
-  ];
-
-  defs.forEach((d) => {
-    const el = document.createElement('div');
-    el.className = `lm-label ${d.cls}`;
-    el.textContent = d.text;
-    dom.labelLayer.appendChild(el);
-    labelElements.push({ el, pos: d.pos, offset: d.offset });
-  });
-
-  landmarkGroup.visible = state.showLandmarks;
+  const [f,s,t,u]=pts;
+  const compact=w<695 || h<320;
+  const names=compact?['pF','s* 0.37','pT','û 60.11°']:['pF · Femoral','s* = 0.37','pT · Tibial','û · +X  60.11°'];
+  const colors=['#007b75','#b34059','#b75c13','#2862bc'];
+  let out='<svg width="100%" height="100%" style="width:100%;height:100%;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#2862bc"/></marker></defs>';
+  if(f.ok&&t.ok)out+='<path d="M'+f.x+' '+f.y+'L'+t.x+' '+t.y+'" stroke="#007774" stroke-width="2"/>';
+  if(t.ok&&u.ok)out+='<path d="M'+t.x+' '+t.y+'L'+u.x+' '+u.y+'" stroke="#2862bc" stroke-width="2" marker-end="url(#arrow)"/>';
+  // Two sorted label columns keep leaders clear when landmarks project close together.
+  const left=u.x<=t.x;
+  for(const [side,ids] of [[left?-1:1,[1,3]],[left?1:-1,[0,2]]]){
+    ids.sort((a,b)=>pts[a].y-pts[b].y);
+    let prev=-100;
+    ids.forEach((i,k)=>{
+      const {x,y,ok}=pts[i];
+      if(!ok||x<0||y<0||x>w||y>h)return;
+      const c=colors[i],bw=compact?Math.max(42,names[i].length*6.6+12):names[i].length*6.9+20;
+      const edge=side<0?Math.max(bw+6,Math.min(x-26,w/2-Math.min(184,w*.19))):Math.min(w-6-bw,Math.max(x+26,w/2+Math.min(184,w*.19)));
+      const cy=THREE.MathUtils.clamp(y+(k?1:-1)*(compact?28:51),Math.max(18,prev+34),h-18-(1-k)*34);
+      prev=cy;
+      const cx=edge+side*bw/2;
+      out+='<path fill="none" d="M'+x+' '+y+' L'+(edge-side*16)+' '+cy+' H'+edge+'" stroke="'+c+'" stroke-width="1.4"/>'+
+        '<rect x="'+(cx-bw/2)+'" y="'+(cy-14)+'" rx="8" width="'+bw+'" height="28" fill="white" stroke="'+c+'" stroke-opacity=".36"/>'+
+        '<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" fill="'+c+'" font-size="'+(compact?11:12)+'" font-weight="650">'+names[i]+'</text>';
+    });
+  }
+  pts.slice(0,3).forEach(({x,y,ok},i)=>{if(ok)out+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+colors[i]+'" stroke="white" stroke-width="2"/>';});
+  dom.labelLayer.innerHTML=out+'</svg>';
 }
 
-function updateProjectedLabels() {
-  if (!state.showLandmarks || document.body.classList.contains('ui-hidden')) {
-    dom.labelLayer.style.visibility = 'hidden';
-    return;
-  }
-  dom.labelLayer.style.visibility = 'visible';
-
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const rightLimit = w > 960 ? w - 344 : w - 16;
-  const v = new THREE.Vector3();
-  const placed = [];
-
-  labelElements.forEach(({ el, pos, offset }) => {
-    v.copy(pos).project(camera);
-    if (v.z > 1 || v.z < -1) {
-      el.style.display = 'none';
-      return;
-    }
-    el.style.display = 'block';
-    const bw = el.offsetWidth || 88;
-    const bh = el.offsetHeight || 22;
-    let sx = (v.x * 0.5 + 0.5) * w + offset.x;
-    let sy = (-v.y * 0.5 + 0.5) * h + offset.y;
-
-    // Clamp cleanly inside safe viewport frame away from header/sidebar/footer
-    sx = Math.max(16 + bw / 2, Math.min(rightLimit - bw / 2, sx));
-    sy = Math.max(96 + bh / 2, Math.min(h - 122 - bh / 2, sy));
-    placed.push({ el, sx, sy, bw, bh });
-  });
-
-  // Iterative 2D box repulsion so no two pills ever overlap from any camera angle
-  const padX = 8;
-  const padY = 6;
-  for (let iter = 0; iter < 6; iter++) {
-    for (let i = 0; i < placed.length; i++) {
-      for (let j = i + 1; j < placed.length; j++) {
-        const a = placed[i];
-        const b = placed[j];
-        const overlapX = (a.bw + b.bw) / 2 + padX - Math.abs(a.sx - b.sx);
-        const overlapY = (a.bh + b.bh) / 2 + padY - Math.abs(a.sy - b.sy);
-        if (overlapX > 0 && overlapY > 0) {
-          const push = overlapY / 2 + 1;
-          if (a.sy <= b.sy) {
-            a.sy = Math.max(96 + a.bh / 2, a.sy - push);
-            b.sy = Math.min(h - 122 - b.bh / 2, b.sy + push);
-          } else {
-            b.sy = Math.max(96 + b.bh / 2, b.sy - push);
-            a.sy = Math.min(h - 122 - a.bh / 2, a.sy + push);
-          }
-        }
-      }
-    }
-  }
-
-  placed.forEach(({ el, sx, sy }) => {
-    el.style.left = `${sx.toFixed(1)}px`;
-    el.style.top = `${sy.toFixed(1)}px`;
-  });
-}
-
-// ============================================================================
-// GLB Scene Loading & Material Preservation
-// ============================================================================
 function loadGLB(sceneId) {
   if (state.loadedScenes[sceneId]) {
     return Promise.resolve(state.loadedScenes[sceneId]);
@@ -506,6 +412,8 @@ function loadGLB(sceneId) {
           mat.userData.origOpacity = mat.opacity;
           obj.material = mat;
 
+          const triangles = obj.geometry.index.count / 3;
+          if (!STRUCTURE_CATALOG[nodeName] || triangles !== STRUCTURE_CATALOG[nodeName].tris) throw Error('Unexpected structure: '+nodeName);
           obj.castShadow = true;
           obj.receiveShadow = true;
         });
@@ -533,21 +441,25 @@ function loadGLB(sceneId) {
 
 async function switchScene(sceneId, { applyInitialPreset = false } = {}) {
   clearSelection();
+  soloMemory = null;
+  $('#filter').value = '';
+  setPanel('review');
+  clearCut();
   state.activeSceneId = sceneId;
 
   // Update scene tabs
   dom.sceneBtnComplete.classList.toggle('active', sceneId === 'complete');
-  dom.sceneBtnComplete.setAttribute('aria-selected', String(sceneId === 'complete'));
   dom.sceneBtnRupture.classList.toggle('active', sceneId === 'rupture');
-  dom.sceneBtnRupture.setAttribute('aria-selected', String(sceneId === 'rupture'));
 
   // Toggle context panels
   const isComplete = sceneId === 'complete';
   dom.presetsComplete.classList.toggle('hidden', !isComplete);
   dom.presetsRupture.classList.toggle('hidden', isComplete);
-  dom.presetsLabel.textContent = isComplete ? 'LAB-01 REVIEW PRESETS' : 'RUPTURE CAP INSPECTION (s* = 0.37)';
-  dom.structuresLabel.textContent = isComplete ? 'ANATOMICAL STRUCTURES (16)' : 'RUPTURE SCENE PARTS (4)';
+  dom.presetsLabel.textContent = isComplete ? 'View presets' : 'Cap inspection · s* = 0.37';
+  dom.structuresLabel.textContent = isComplete ? 'Structures' : 'Stumps & bones';
   dom.btnCoreOnly.classList.toggle('hidden', !isComplete);
+  dom.sceneBtnComplete.setAttribute('aria-pressed',String(isComplete));
+  dom.sceneBtnRupture.setAttribute('aria-pressed',String(!isComplete));
   dom.sceneStats.textContent = SCENES[sceneId].statsText;
 
   try {
@@ -564,12 +476,7 @@ async function switchScene(sceneId, { applyInitialPreset = false } = {}) {
     applyClippingPlane();
 
     if (isComplete) {
-      if (applyInitialPreset) {
-        applyCompletePreset('full_opaque', false);
-        setLandmarksUI(false);
-      } else {
-        applyCompletePreset('full_opaque', true);
-      }
+      applyCompletePreset('startup', !applyInitialPreset);
     } else {
       applyStumpMode('both', true);
     }
@@ -598,56 +505,59 @@ function setNodeVisibilityMap(visFn) {
 }
 
 function applyCompletePreset(preset, animateCam = true) {
+  clearSelection(); soloMemory=null; clearCut();
   setPresetButtonActive(dom.presetsComplete, `[data-preset="${preset}"]`);
-  const cfg = SCENES.complete;
+  setLandmarksUI(preset === 'startup');
 
   if (preset === 'startup') {
     // 7A: Core 3 only, 6A: 35% bone opacity, 8B: Anterolateral 3/4, 8C: Landmarks ON
     setNodeVisibilityMap((n) => CORE_NODES.has(n));
     setBoneOpacityUI(35);
     setLandmarksUI(true);
-    moveCameraToView('three_quarter', cfg.defaultTarget, 0.34, animateCam);
+    moveCameraToView('three_quarter', animateCam);
   } else if (preset === 'full_translucent') {
     setNodeVisibilityMap(() => true);
     setBoneOpacityUI(35);
-    moveCameraToView('three_quarter', cfg.defaultTarget, cfg.defaultDist, animateCam);
+    moveCameraToView('three_quarter', animateCam);
   } else if (preset === 'full_opaque') {
     setNodeVisibilityMap(() => true);
     setBoneOpacityUI(100);
-    moveCameraToView('three_quarter', cfg.defaultTarget, cfg.defaultDist, animateCam);
+    moveCameraToView('three_quarter', animateCam);
   } else if (preset === 'soft_tissues') {
     setNodeVisibilityMap((n) => !BONE_NODES.has(n));
-    moveCameraToView('three_quarter', new THREE.Vector3(0.012, 0.016, 0.0), 0.24, animateCam);
+    moveCameraToView('three_quarter', animateCam);
   }
 }
 
 function applyStumpMode(mode, animateCam = true) {
+  clearSelection(); soloMemory=null; clearCut();
   setPresetButtonActive(dom.presetsRupture, `[data-stump-mode="${mode}"]`);
   const lm = state.landmarksData;
-  const splitPt = lm ? new THREE.Vector3(...lm.split_point_m) : new THREE.Vector3(0.0025, 0.0131, -0.0026);
   const splitNorm = lm ? new THREE.Vector3(...lm.split_normal).normalize() : new THREE.Vector3(0.50, -0.85, 0.19).normalize();
 
   if (mode === 'both') {
     setNodeVisibilityMap(() => true);
     setBoneOpacityUI(35);
     setLandmarksUI(true);
-    moveCameraToView('three_quarter', SCENES.rupture.defaultTarget, SCENES.rupture.defaultDist, animateCam);
+    moveCameraToView('three_quarter', animateCam);
   } else if (mode === 'inspect_tibial_cap') {
     // Hide femoral stump & bones; turn off landmarks so the planar tibial cap rim/face is unobstructed
     setNodeVisibilityMap((n) => n !== 'acl_stump_femoral' && !BONE_NODES.has(n));
     setLandmarksUI(false);
-    const camDir = splitNorm.clone().negate().add(new THREE.Vector3(0.35, 0.15, -0.28)).normalize();
-    moveCameraToVector(camDir, splitPt, 0.088, animateCam);
+    const camDir = splitNorm.clone().negate().add(new THREE.Vector3(0.10, 0.05, -0.16)).normalize();
+    setActiveCameraBtn(mode);
+    frame(camDir,animateCam);
   } else if (mode === 'inspect_femoral_cap') {
     // Hide tibial stump & bones; turn off landmarks so the planar femoral cap rim/face is unobstructed
     setNodeVisibilityMap((n) => n !== 'acl_stump_tibial' && !BONE_NODES.has(n));
     setLandmarksUI(false);
-    const camDir = splitNorm.clone().add(new THREE.Vector3(0.35, 0.08, -0.28)).normalize();
-    moveCameraToVector(camDir, splitPt, 0.088, animateCam);
+    const camDir = splitNorm.clone().add(new THREE.Vector3(0.13, 0.03, -0.24)).normalize();
+    setActiveCameraBtn(mode);
+    frame(camDir,animateCam);
   } else if (mode === 'isolate_stumps') {
     setNodeVisibilityMap((n) => !BONE_NODES.has(n));
     setLandmarksUI(false);
-    moveCameraToView('three_quarter', splitPt, 0.105, animateCam);
+    moveCameraToView('three_quarter', animateCam);
   }
 }
 
@@ -659,20 +569,9 @@ function setBoneOpacityUI(pct) {
   dom.btnOpacity35.classList.toggle('active', clamped === 35);
   dom.btnOpacity100.classList.toggle('active', clamped === 100);
   // Keep Scene 1 opacity-labelled preset pills synchronized when user adjusts opacity manually
-  if (state.activeSceneId === 'complete') {
-    const entry = state.loadedScenes.complete;
-    if (entry) {
-      const allVis = Object.values(entry.nodesByName).every((m) => m.visible);
-      if (allVis && clamped === 100) {
-        setPresetButtonActive(dom.presetsComplete, '[data-preset="full_opaque"]');
-      } else if (allVis && clamped === 35) {
-        setPresetButtonActive(dom.presetsComplete, '[data-preset="full_translucent"]');
-      } else if (allVis) {
-        dom.presetsComplete.querySelectorAll('.pill-btn').forEach((b) => b.classList.remove('active'));
-      }
-    }
-  }
+
   applyBoneOpacity(state.boneOpacity);
+  syncChecklistFromScene();
 }
 
 function applyBoneOpacity(alpha) {
@@ -697,7 +596,7 @@ function applyBoneOpacity(alpha) {
         mat.depthWrite = false;
         mat.side = THREE.FrontSide;
         mesh.renderOrder = 10;
-        mesh.castShadow = alpha > 0.15;
+        mesh.castShadow = false;
       }
       mat.needsUpdate = true;
     } else {
@@ -720,11 +619,11 @@ function applyWireframe(enabled) {
 
 function setLandmarksUI(enabled) {
   state.showLandmarks = enabled;
-  dom.chkLandmarks.checked = enabled;
-  if (landmarkGroup) landmarkGroup.visible = enabled;
+  dom.chkLandmarks.checked = enabled;invalidate();
 }
 
 function applyClippingPlane() {
+  invalidate();
   const active = state.slicerAxis !== 'off';
   renderer.localClippingEnabled = active;
   dom.slicerStatus.textContent = active ? state.slicerAxis.toUpperCase() : 'OFF';
@@ -755,55 +654,98 @@ function applyClippingPlane() {
 // ============================================================================
 // Structure Checklist & Click-to-Inspect
 // ============================================================================
-function buildStructureChecklist(sceneId) {
-  const groups = sceneId === 'complete' ? COMPLETE_GROUPS : RUPTURE_GROUPS;
-  dom.structureList.innerHTML = '';
-
-  groups.forEach((grp) => {
-    const sec = document.createElement('div');
-    const h = document.createElement('div');
-    h.className = 'struct-group-title';
-    h.innerHTML = `<span>${grp.title}</span><span class="struct-group-tag">${grp.tag}</span>`;
-    sec.appendChild(h);
-
-    grp.ids.forEach((nodeId) => {
-      const info = STRUCTURE_CATALOG[nodeId];
-      if (!info) return;
-      const row = document.createElement('label');
-      row.className = 'struct-item';
-      row.dataset.node = nodeId;
-      row.innerHTML = `
-        <input type="checkbox" data-node-chk="${nodeId}" checked />
-        <span class="swatch" style="background:${info.swatch}"></span>
-        <span class="struct-name" title="${info.label}">${info.label}</span>
-        <span class="struct-tris">${(info.tris / 1000).toFixed(1)}k</span>
-      `;
-      const chk = row.querySelector('input');
-      chk.addEventListener('change', () => {
-        const entry = state.loadedScenes[state.activeSceneId];
-        if (entry && entry.nodesByName[nodeId]) {
-          entry.nodesByName[nodeId].visible = chk.checked;
-        }
-      });
-      sec.appendChild(row);
-    });
-
-    dom.structureList.appendChild(sec);
-  });
-}
-
-function syncChecklistFromScene() {
-  const entry = state.loadedScenes[state.activeSceneId];
-  if (!entry) return;
-  dom.structureList.querySelectorAll('input[data-node-chk]').forEach((chk) => {
-    const id = chk.dataset.nodeChk;
-    if (entry.nodesByName[id]) {
-      chk.checked = entry.nodesByName[id].visible;
+let soloMemory=null;
+const nodes=()=>state.loadedScenes[state.activeSceneId]?.nodesByName||{};
+function buildStructureChecklist(sceneId){
+  const groups=sceneId==='complete'?COMPLETE_GROUPS:RUPTURE_GROUPS;
+  dom.structureList.replaceChildren();
+  for(const group of groups){
+    const section=document.createElement('div');
+    section.innerHTML='<label class="struct-group-title"><input type="checkbox">'+group.title+'</label>';
+    const all=section.querySelector('input');
+    all.onchange=()=>{
+      group.ids.forEach(id=>nodes()[id].visible=all.checked);
+      customLayers();
+    };
+    for(const id of group.ids){
+      const info=STRUCTURE_CATALOG[id],row=document.createElement('div');
+      row.className='struct-item';row.dataset.node=id;
+      row.innerHTML='<input aria-label="Show '+info.label+'" type="checkbox" data-node-chk="'+id+'"><span class="swatch" style="background:'+info.swatch+'"></span><button title="'+info.role+'">'+info.label+'</button><span class="struct-tris">'+(info.tris/1000).toFixed(1)+'k</span>';
+      row.querySelector('input').onchange=e=>{nodes()[id].visible=e.target.checked;customLayers();};
+      row.querySelector('button').onclick=()=>{
+        nodes()[id].visible=true; customLayers();selectStructure(id);
+        frame(direction());drawer(false);
+      };
+      section.append(row);
     }
+    dom.structureList.append(section);
+  }
+  filterLayers();
+}
+function filterLayers(){
+  const query=$('#filter').value.trim().toLowerCase();
+  for(const section of dom.structureList.children){
+    const group=section.querySelector('label').textContent.toLowerCase();
+    for(const row of section.querySelectorAll('.struct-item')){
+      row.hidden=!(group+' '+row.dataset.node+' '+row.textContent).toLowerCase().includes(query);
+    }
+    section.hidden=!section.querySelector('.struct-item:not([hidden])');
+  }
+  $('#none').hidden=!!dom.structureList.querySelector('.struct-item:not([hidden])');
+}
+function customLayers(){
+  soloMemory=null;clearSelection();syncChecklistFromScene();
+  if(Object.values(nodes()).some(n=>n.visible))frame(direction());
+}
+function syncChecklistFromScene(){
+  const all=nodes();
+  if(!Object.keys(all).length)return;
+  const visible=Object.keys(all).filter(id=>all[id].visible);
+  const noBones=!visible.some(id=>BONE_NODES.has(id));
+  $('#review .slider-row').hidden=noBones;
+  $('#inspection-hint').hidden=!noBones;
+  $('#inspection-hint').textContent=state.activeSceneId==='rupture'
+    ? (visible.length===1 ? 'Rotate to inspect the flat cut face and its continuous rim.' : 'The caps coincide at rest. Inspect each cap separately to see the cut surface.')
+    : 'Bones are hidden. Select a surface to inspect it in isolation.';
+  $('#visible').textContent=visible.length+' / '+Object.keys(all).length+' visible';
+  if(state.selectedNodeName&&!visible.includes(state.selectedNodeName))clearSelection();
+  for(const section of dom.structureList.children){
+    const checks=[...section.querySelectorAll('[data-node-chk]')];
+    checks.forEach(c=>c.checked=all[c.dataset.nodeChk].visible);
+    const a=section.querySelector('label input');
+    a.checked=checks.every(c=>c.checked);a.indeterminate=!a.checked&&checks.some(c=>c.checked);
+  }
+  const match=fn=>Object.keys(all).every(id=>all[id].visible===fn(id));
+  let key='';
+  if(state.activeSceneId==='complete'){
+    if(match(id=>CORE_NODES.has(id))&&state.boneOpacity===.35) key='startup';
+    if(match(id=>!BONE_NODES.has(id)))key='soft_tissues';
+    if(visible.length===16)key=state.boneOpacity===1?'full_opaque':state.boneOpacity===.35?'full_translucent':'';
+  }else if(visible.length===4)key='both';
+  else if(match(id=>!BONE_NODES.has(id)))key='isolate_stumps';
+  else if(visible.length===1&&visible[0].startsWith('acl_stump_'))key='inspect_'+visible[0].split('_').pop()+'_cap';
+  document.querySelectorAll('.pill-btn').forEach(b=>{
+    const yes=(b.dataset.preset||b.dataset.stumpMode)===key;
+    b.classList.toggle('active',yes); b.setAttribute('aria-pressed',yes);
   });
+  invalidate();
+}
+function toggleSolo(){
+  const id=state.selectedNodeName;
+  if(soloMemory){
+    const saved=soloMemory;soloMemory=null;
+    setNodeVisibilityMap(n=>saved.ids.includes(n));
+    setLandmarksUI(saved.show);clearSelection();
+  }else if(id){
+    soloMemory={ids:Object.keys(nodes()).filter(n=>nodes()[n].visible),show:state.showLandmarks};
+    setNodeVisibilityMap(n=>n===id);setLandmarksUI(false);clearSelection();
+  }
+  $('#restore').hidden=!soloMemory;
+  frame(direction());
 }
 
 function selectStructure(nodeName) {
+  invalidate();
   clearSelection();
   if (!nodeName) return;
   const entry = state.loadedScenes[state.activeSceneId];
@@ -813,13 +755,16 @@ function selectStructure(nodeName) {
 
   state.selectedNodeName = nodeName;
   if (mesh.material.emissive) {
+    mesh.material.color.setHex(0x49b9b4);
     mesh.material.emissive.setHex(0x0b5d5e);
     mesh.material.emissiveIntensity = 0.35;
   }
 
+  dom.selectionMeta.title=info.role;
+  $('#solo').textContent=soloMemory?'Restore':'Isolate';
   dom.selectionDot.style.background = info.swatch;
   dom.selectionName.textContent = info.label;
-  dom.selectionMeta.textContent = `${info.group} · ${info.tris.toLocaleString()} tris · ${info.role}`;
+  dom.selectionMeta.textContent = `${info.group} · ${info.tris.toLocaleString('en-US')} tris`;
   dom.selectionPill.classList.remove('hidden');
 
   dom.structureList.querySelectorAll('.struct-item').forEach((el) => {
@@ -828,10 +773,12 @@ function selectStructure(nodeName) {
 }
 
 function clearSelection() {
+  invalidate();
   if (state.selectedNodeName) {
     const entry = state.loadedScenes[state.activeSceneId];
     const mesh = entry?.nodesByName[state.selectedNodeName];
     if (mesh && mesh.material.emissive) {
+      mesh.material.color.copy(mesh.material.userData.origColor);
       mesh.material.emissive.copy(mesh.material.userData.origEmissive || new THREE.Color(0x000000));
       mesh.material.emissiveIntensity = 1.0;
     }
@@ -845,51 +792,85 @@ function clearSelection() {
 // Smooth Camera Presets
 // ============================================================================
 function setActiveCameraBtn(viewKey) {
+  $('#viewName').textContent=({three_quarter:'Anterolateral · 3/4',proximal:'Proximal / Top',inspect_tibial_cap:'Tibial cap',inspect_femoral_cap:'Femoral cap'})[viewKey] || (viewKey ? viewKey[0].toUpperCase()+viewKey.slice(1):'Free orbit');
   document.querySelectorAll('.cam-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === viewKey);
   });
 }
 
-function moveCameraToView(viewKey, targetOverride = null, distOverride = null, animateTransition = true) {
+function moveCameraToView(viewKey, animateTransition = true) {
   setActiveCameraBtn(viewKey);
   const dir = CAMERA_DIRS[viewKey] || CAMERA_DIRS.three_quarter;
-  const cfg = SCENES[state.activeSceneId];
-  const target = (targetOverride || cfg.defaultTarget).clone();
-  const dist = distOverride || cfg.defaultDist;
-  moveCameraToVector(dir, target, dist, animateTransition);
+  frame(dir,animateTransition);
 }
-
-function moveCameraToVector(dirUnit, target, dist, animateTransition = true) {
-  const endPos = target.clone().addScaledVector(dirUnit.clone().normalize(), dist);
-  if (!animateTransition) {
-    camAnim = null;
-    camera.position.copy(endPos);
-    controls.target.copy(target);
-    controls.update();
-    return;
+function direction(){
+  return camera.position.clone().sub(controls.target).normalize();
+}
+function resize(){
+  const w=dom.canvas.clientWidth,h=dom.canvas.clientHeight;
+  if(!w||!h)return;
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+  renderer.setSize(w,h,false);
+  if(activeModelRoot) frame(camAnim?.dir||direction(),false);
+  invalidate();
+}
+// Fit the visible vertices in camera coordinates. No transformations to the meshes.
+function frame(dir,animateTransition=true){
+  const meshes=Object.values(nodes()).filter(m=>m.visible&&m.material.opacity>0);
+  if(!meshes.length){invalidate();return;}
+  const right=new THREE.Vector3().crossVectors(camera.up,dir);
+  if(right.lengthSq()<1e-10)right.set(0,0,-1);
+  right.normalize();
+  const up=new THREE.Vector3().crossVectors(dir,right);
+  const bounds=new THREE.Box3(),v=new THREE.Vector3(),local=new THREE.Vector3();
+  function project(fn){
+    for(const mesh of meshes){
+      const pos=mesh.geometry.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        v.fromBufferAttribute(pos,i);
+        fn(local.set(v.dot(right),v.dot(up),v.dot(dir)));
+      }
+    }
   }
-  camAnim = {
-    startPos: camera.position.clone(),
-    endPos,
-    startTarget: controls.target.clone(),
-    endTarget: target.clone(),
-    t: 0,
-    duration: 0.42,
-  };
+  project(p=>bounds.expandByPoint(p));
+  const mid=bounds.getCenter(new THREE.Vector3());
+  const target=new THREE.Vector3().addScaledVector(right,mid.x).addScaledVector(up,mid.y).addScaledVector(dir,mid.z);
+  const fy=Math.tan(camera.fov*Math.PI/360),fx=fy*camera.aspect;
+  const widthFactor=dom.canvas.clientWidth < 600 ? .76 : .84;
+  let distance=.009;
+  project(p=>{
+    p.sub(mid);
+    distance=Math.max(distance,p.z+Math.max(Math.abs(p.x)/(fx*widthFactor),Math.abs(p.y)/(fy*.90)));
+  });
+  controls.autoRotate=state.autoOrbit=false;
+  dom.btnOrbit.classList.remove('active');
+  controls.enableDamping=false;controls.update();controls.enableDamping=true;
+  const end=new THREE.Spherical().setFromVector3(dir),start=new THREE.Spherical().setFromVector3(direction());
+  if(dir.y===1)end.theta=Math.PI/2;
+  end.theta-=Math.round((end.theta-start.theta)/(2*Math.PI))*2*Math.PI;
+  camAnim={dir,from:controls.target.clone(),target,start,end,distance,initial:camera.position.distanceTo(controls.target),at:performance.now()};
+  if(!animateTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)stepCamera(1);
+  invalidate();
+}
+function stepCamera(t){
+  const {from,target,start,end,distance,initial}=camAnim;
+  const ease=t*t*(3-2*t),lerp=(a,b)=>a+(b-a)*ease;
+  controls.target.lerpVectors(from,target,ease);
+  camera.position.setFromSphericalCoords(lerp(initial,distance),lerp(start.phi,end.phi),lerp(start.theta,end.theta)).add(controls.target);
+  if(t===1)camAnim=null;
+  controls.update();
 }
 
-// ============================================================================
-// Anatomical Compass Gizmo (Strict 1B: P = Proximal, A = Anterior, Me = Medial)
-// ============================================================================
 const compassCtx = dom.compassCanvas.getContext('2d');
 
 function drawCompass() {
   const ctx = compassCtx;
-  const w = dom.compassCanvas.width;
-  const h = dom.compassCanvas.height;
+  const w = 92, h = 92;
+  if(dom.compassCanvas.width!==276) dom.compassCanvas.width=dom.compassCanvas.height=276;
+  ctx.setTransform(3,0,0,3,0,0);
   const cx = w / 2;
   const cy = h / 2;
-  const arm = 27;
+  const arm = 29;
 
   ctx.clearRect(0, 0, w, h);
 
@@ -915,27 +896,38 @@ function drawCompass() {
   // Sort back-to-front by camera-space Z
   axes.sort((a, b) => a.z - b.z);
 
+  const occupied=[];
   axes.forEach((a) => {
-    const ex = cx + a.x * arm;
-    const ey = cy - a.y * arm;
+    let ex = cx + a.x * arm, ey = cy - a.y * arm;
+    // Offset only the badge, leaving the projected axis direction intact.
+    const tipX=ex,tipY=ey;
+    if(occupied.some(p=>Math.hypot(p.x-ex,p.y-ey)<21)){
+      const angle=Math.atan2(ey-cy,ex-cx);
+      for(let i=1;i<24;i++){
+        const t=angle+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/12;
+        ex=cx+Math.cos(t)*32;ey=cy+Math.sin(t)*32;
+        if(occupied.every(p=>Math.hypot(p.x-ex,p.y-ey)>21))break;
+      }
+    }
+    occupied.push({x:ex,y:ey});
 
     // Axis shaft
     ctx.beginPath();
     ctx.moveTo(cx, cy);
-    ctx.lineTo(ex, ey);
+    ctx.lineTo(tipX,tipY);ctx.lineTo(ex, ey);
     ctx.strokeStyle = a.color;
     ctx.lineWidth = a.z >= 0 ? 2.4 : 1.5;
-    ctx.globalAlpha = a.z >= 0 ? 1.0 : 0.45;
+    ctx.globalAlpha = 1;
     ctx.stroke();
 
     // Tip badge
     ctx.beginPath();
-    ctx.arc(ex, ey, 8.5, 0, Math.PI * 2);
+    ctx.arc(ex, ey, 10, 0, Math.PI * 2);
     ctx.fillStyle = a.color;
     ctx.fill();
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '700 9px "Segoe UI", Arial, sans-serif';
+    ctx.font = '700 10px "Segoe UI", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(a.label, ex, ey + 0.4);
@@ -943,23 +935,9 @@ function drawCompass() {
   });
 
   // Origin dot
-  ctx.beginPath();
-  ctx.arc(cx, cy, 2.8, 0, Math.PI * 2);
-  ctx.fillStyle = '#173f56';
-  ctx.fill();
 }
-
-// ============================================================================
-// Event Wiring
-// ============================================================================
 function wireEvents() {
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
-
-  // Scene tabs
+  wireStudio();
   dom.sceneBtnComplete.addEventListener('click', () => {
     if (state.activeSceneId !== 'complete') switchScene('complete');
   });
@@ -1047,8 +1025,8 @@ function wireEvents() {
   });
 
   // Structure Bulk Actions
-  dom.btnShowAll.addEventListener('click', () => setNodeVisibilityMap(() => true));
-  dom.btnCoreOnly.addEventListener('click', () => setNodeVisibilityMap((n) => CORE_NODES.has(n)));
+  dom.btnShowAll.addEventListener('click', () => {setNodeVisibilityMap(() => true);customLayers();});
+  dom.btnCoreOnly.addEventListener('click', () => {setNodeVisibilityMap((n) => CORE_NODES.has(n));customLayers();});
   dom.btnResetAll.addEventListener('click', () => {
     clearSelection();
     state.slicerAxis = 'off';
@@ -1060,9 +1038,9 @@ function wireEvents() {
     state.showFloor = true;
     dom.chkFloor.checked = true;
     floorGroup.visible = true;
-    state.lightAngleDeg = 180;
-    dom.lightAngleSlider.value = '180';
-    dom.lightAngleVal.textContent = '180°';
+    state.lightAngleDeg = 5;
+    dom.lightAngleSlider.value = '5';
+    dom.lightAngleVal.textContent = '5°';
     updateKeyLightPosition();
     document.querySelectorAll('[data-bg]').forEach((b) => b.classList.toggle('active', b.dataset.bg === 'pearl'));
     document.body.classList.remove('bg-lab', 'bg-dark');
@@ -1073,7 +1051,7 @@ function wireEvents() {
     dom.btnOrbit.classList.remove('active');
     if (state.activeSceneId === 'complete') {
       setLandmarksUI(false);
-      applyCompletePreset('full_opaque', true);
+      applyCompletePreset('startup', true);
     } else {
       setLandmarksUI(false);
       applyStumpMode('both', true);
@@ -1082,54 +1060,28 @@ function wireEvents() {
 
   // Camera Preset Buttons
   document.querySelectorAll('.cam-btn').forEach((btn) => {
-    btn.addEventListener('click', () => moveCameraToView(btn.dataset.view, null, null, true));
+    btn.addEventListener('click', () => moveCameraToView(btn.dataset.view, true));
   });
 
   // Orbit / PNG / Clean UI
   dom.btnOrbit.addEventListener('click', () => {
     state.autoOrbit = !state.autoOrbit;
-    controls.autoRotate = state.autoOrbit;
+    controls.autoRotate = state.autoOrbit; if(state.autoOrbit)setActiveCameraBtn(null);
     dom.btnOrbit.classList.toggle('active', state.autoOrbit);
   });
 
-  dom.btnPng.addEventListener('click', () => {
-    renderer.render(scene, camera);
-    const a = document.createElement('a');
-    a.download = `vbl_lab01_oks003_rc1_${state.activeSceneId}.png`;
-    a.href = dom.canvas.toDataURL('image/png');
-    a.click();
-  });
-
-  const toggleUiHidden = () => {
-    const hidden = document.body.classList.toggle('ui-hidden');
-    dom.btnShowUi.classList.toggle('hidden', !hidden);
-  };
-  dom.btnFullscreen.addEventListener('click', toggleUiHidden);
-  dom.btnShowUi.addEventListener('click', toggleUiHidden);
-  window.addEventListener('keydown', (e) => {
-    if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      toggleUiHidden();
-    }
-  });
-
-  // Selection close & Mobile Drawer
-  dom.selectionClose.addEventListener('click', clearSelection);
-  dom.mobileDrawerBtn.addEventListener('click', () => {
-    const open = dom.sidebar.classList.toggle('drawer-open');
-    dom.mobileDrawerBtn.setAttribute('aria-expanded', String(open));
-    dom.mobileDrawerBtn.textContent = open ? 'Close' : 'Controls';
-  });
-
-  // Click-to-Inspect Raycasting (distinguish click from orbit drag)
+  dom.selectionClose.addEventListener('click',clearSelection);
+  dom.canvas.addEventListener('wheel',()=>{camAnim=null;},{passive:true});
   dom.canvas.addEventListener('pointerdown', (e) => {
     pointerDownPos = { x: e.clientX, y: e.clientY };
     camAnim = null; // User manual orbit overrides preset tween
   });
 
   dom.canvas.addEventListener('pointerup', (e) => {
+    if(!e.isPrimary || e.button!==0)return;
     const dx = e.clientX - pointerDownPos.x;
     const dy = e.clientY - pointerDownPos.y;
-    if (Math.hypot(dx, dy) > 5) return; // Was a drag, not a click
+    if (Math.hypot(dx, dy) > 5) {setActiveCameraBtn(null);return;} // Was a drag, not a click
 
     const entry = state.loadedScenes[state.activeSceneId];
     if (!entry) return;
@@ -1140,7 +1092,7 @@ function wireEvents() {
     raycaster.setFromCamera(pointerNDC, camera);
 
     const visibleMeshes = Object.values(entry.nodesByName).filter((m) => m.visible);
-    const hits = raycaster.intersectObjects(visibleMeshes, false);
+    const hits = raycaster.intersectObjects(visibleMeshes, false).filter(h=>h.object.material.opacity>0 && (state.slicerAxis==='off'||clippingPlane.distanceToPoint(h.point)>=0));
     if (hits.length > 0) {
       // Prefer opaque soft-tissue hit if clicking through translucent bone
       const preferred = hits.find((h) => !h.object.userData.isBone || state.boneOpacity >= 0.995) || hits[0];
@@ -1154,35 +1106,136 @@ function wireEvents() {
 // ============================================================================
 // Render Loop
 // ============================================================================
-let lastTs = performance.now();
+const $=s=>document.querySelector(s);
+const paths={
+  plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+  expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
+  fit:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
+  orbit:'M15 6c5 .5 7 3 7 6s-5 6-10 6S2 15 2 12c0-2 2-4 5-5m-1-3 3 3-3 3M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+  camera:'M3 7h4l2-3h6l2 3h4v13H3ZM8 13a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
+  info:'M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 11v5m0-9v.5',
+  close:'M6 6l12 12M6 18L18 6',reset:'M4 4v6h6M4 10a8 8 0 1 1 1 7',
+  tune:'M3 7h5m4 0h9M3 17h9m4 0h5M8 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+  cube:'M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10',
+  layers:'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+  sun:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5M18.5 18.5L20 20M4 20l1.5-1.5M18.5 5.5L20 4',
+  mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0ZM12 6v4'
+};
+function setPanel(name){
+  document.querySelectorAll('[data-tab]').forEach(b=>{
+    const on=b.dataset.tab===name;
+    b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);
+    $('#'+b.dataset.tab).hidden=!on;
+  });
+  $('.sidebar-scroll').scrollTop=0;
+}
+function drawer(on){
+  dom.sidebar.classList.toggle('drawer-open',on);
+  dom.mobileDrawerBtn.setAttribute('aria-expanded',on);
+  $('#veil').hidden=!on;
+  document.querySelector('header').inert=on;
+  $('#stage').inert=on;
+  $('footer').inert=on;
+  if(on)$('#close-drawer').focus();
+}
+function clearCut(){
+  state.slicerFlip=false;
+  if(state.slicerAxis!=='off')$('[data-slice=off]').click();
+}
+function full(on){
+  drawer(false);
+  document.body.classList.toggle('ui-hidden',on);
+  dom.btnShowUi.classList.toggle('hidden',!on);
+  if(on)document.documentElement.requestFullscreen?.().catch(()=>{});
+  else if(document.fullscreenElement)document.exitFullscreen();
+}
+function png(){
+  renderer.render(scene,camera);
+  const snap=document.createElement('canvas'),ctx=snap.getContext('2d');
+  snap.width=dom.canvas.width;snap.height=dom.canvas.height;
+  ctx.fillStyle=({dark:'#213447',lab:'#c6e7e9',pearl:'#eef4f6'})[state.bgTheme];
+  ctx.fillRect(0,0,snap.width,snap.height);ctx.drawImage(dom.canvas,0,0);
+  const save=()=>{
+    const a=document.createElement('a');
+    a.download='VBL_oks003_rc1_'+state.activeSceneId+'.png';
+    a.href=snap.toDataURL();a.click();
+  };
+  const svg=dom.labelLayer.querySelector('svg');
+  if(!state.showLandmarks||!svg)return save();
+  const copy=svg.cloneNode(true);
+  copy.setAttribute('viewBox','0 0 '+dom.canvas.clientWidth+' '+dom.canvas.clientHeight);
+  copy.style.width=snap.width+'px';copy.style.height=snap.height+'px';copy.style.fontFamily='Arial';
+  const img=new Image();
+  img.onload=()=>{ctx.drawImage(img,0,0,snap.width,snap.height);save();};
+  img.onerror=save;
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(copy.outerHTML);
+}
+function wireStudio(){
+  document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[el.dataset.icon]+'"/></svg>'));
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setPanel(b.dataset.tab));
+  $('#empty').onclick=()=>{dom.btnResetAll.click();setPanel('review');};
+  $('#to-layers').onclick=()=>setPanel('layers');
+  $('#info').onclick=$('#credits').onclick=()=>$('#about').showModal();
+  $('#close-info').onclick=()=>$('#about').close();
+  dom.mobileDrawerBtn.onclick=()=>drawer(true);
+  $('#veil').onclick=$('#close-drawer').onclick=()=>drawer(false);
+  matchMedia('(max-width:980px),(max-height:540px)').onchange=()=>drawer(false);
+  $('#filter').oninput=filterLayers;
+  $('#solo').onclick=$('#restore').onclick=toggleSolo;
 
-function animate(now = performance.now()) {
-  requestAnimationFrame(animate);
-  const dt = Math.min((now - lastTs) / 1000, 0.05);
-  lastTs = now;
-
-  if (camAnim) {
-    camAnim.t += dt / camAnim.duration;
-    const u = Math.min(1, camAnim.t);
-    const ease = 1 - Math.pow(1 - u, 3);
-    camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
-    controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
-    if (u >= 1) camAnim = null;
-  }
-
+  $('#closer').onclick=()=>zoom(.8);
+  $('#farther').onclick=()=>zoom(1.25);
+  $('#fit').onclick=()=>frame(direction());
+  dom.btnPng.onclick=png;
+  dom.btnFullscreen.onclick=()=>full(true);
+  dom.btnShowUi.onclick=()=>full(false);
+  document.onfullscreenchange=()=>{if(!document.fullscreenElement)full(false);};
+  document.addEventListener('keydown',e=>{
+    if(e.target.type==='search'||e.altKey||e.ctrlKey||e.metaKey||$('#about').open)return;
+    if(e.key.toLowerCase()==='h')full(!document.body.classList.contains('ui-hidden'));
+    if(e.key==='Escape'){drawer(false);clearSelection();full(false);}
+  });
+  dom.lightAngleSlider.value=state.lightAngleDeg;
+  dom.lightAngleVal.textContent=state.lightAngleDeg+'°';
+  document.addEventListener('input',invalidate);
+  document.addEventListener('click',e=>{
+    if(e.target.closest('.pill-btn,.cam-btn,#btn-reset-all'))drawer(false);
+    if(e.target.closest('[data-scene]'))setPanel('review');
+    invalidate();
+  });
+}
+function zoom(factor){
+  camAnim=null;
+  const r=camera.position.distanceTo(controls.target);
+  camera.position.copy(controls.target.clone().addScaledVector(direction(),r*factor));
   controls.update();
-  renderer.render(scene, camera);
+}
+let pending=false;
+function invalidate(){
+  if(!pending){pending=true;requestAnimationFrame(render);}
+}
+function render(now){
+  pending=false;
+  if(!activeModelRoot)return;
+  if(camAnim)stepCamera(THREE.MathUtils.clamp((now-camAnim.at)/420,0,1));
+  controls.update();
+  floorGroup.visible=state.showFloor && controls.target.distanceTo(camera.position)>.19 && direction().y>0.035;
+  dom.btnOrbit.setAttribute('aria-pressed', String(state.autoOrbit));
+  renderer.render(scene,camera);
   drawCompass();
   updateProjectedLabels();
+  $('#restore').hidden=!soloMemory||!!state.selectedNodeName;
+  $('#empty').hidden=Object.values(nodes()).some(n=>n.visible&&n.material.opacity>0);
+  if(camAnim||state.autoOrbit)invalidate();
 }
 
-// Expose deterministic QA hook for automated verification without polluting UI
 window.__VBL_QA__ = {
+  getCamera:()=>({camera,controls,camAnim}),
   getState: () => ({ ...state, activeSceneLoaded: Boolean(state.loadedScenes[state.activeSceneId]) }),
   switchScene: (id) => switchScene(id),
   applyCompletePreset: (p) => applyCompletePreset(p, false),
   applyStumpMode: (m) => applyStumpMode(m, false),
-  moveCameraToView: (v) => moveCameraToView(v, null, null, false),
+  moveCameraToView: (v) => moveCameraToView(v, false),
   setBoneOpacity: (pct) => setBoneOpacityUI(pct),
   setLandmarks: (b) => setLandmarksUI(b),
   selectStructure: (n) => selectStructure(n),
