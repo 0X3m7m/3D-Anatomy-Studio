@@ -142,9 +142,9 @@
 
         <!-- Scene 1 Presets -->
         <div id="presets-complete" class="btn-grid-2">
-          <button type="button" class="pill-btn active" data-preset="startup" title="Core femur, tibia, ACL only (7A), 35% bone opacity (6A), 3/4 view (8B)">LAB-01 Startup (3)</button>
+          <button type="button" class="pill-btn" data-preset="startup" title="Core femur, tibia, ACL only (7A), 35% bone opacity (6A), 3/4 view (8B)">LAB-01 Startup (3)</button>
           <button type="button" class="pill-btn" data-preset="full_translucent" title="All 16 structures with translucent 35% bones">Full Assembly (35%)</button>
-          <button type="button" class="pill-btn" data-preset="full_opaque" title="All 16 structures with 100% opaque bones">Full Opaque (100%)</button>
+          <button type="button" class="pill-btn active" data-preset="full_opaque" title="All 16 structures with 100% opaque bones">Full Opaque (100%)</button>
           <button type="button" class="pill-btn" data-preset="soft_tissues" title="Hide all 4 bones to inspect ligaments, menisci and cartilage">Soft Tissues Only</button>
         </div>
 
@@ -166,18 +166,18 @@
         <div class="slider-row">
           <div class="slider-head">
             <label for="bone-opacity-slider">Bone Opacity</label>
-            <span id="bone-opacity-val" class="val-badge">35%</span>
+            <span id="bone-opacity-val" class="val-badge">100%</span>
           </div>
-          <input id="bone-opacity-slider" type="range" min="0" max="100" step="1" value="35" />
+          <input id="bone-opacity-slider" type="range" min="0" max="100" step="1" value="100" />
           <div class="btn-grid-2 compact-top">
-            <button type="button" id="btn-opacity-35" class="mini-btn active">Translucent (35% · 6A)</button>
-            <button type="button" id="btn-opacity-100" class="mini-btn">Opaque (100%)</button>
+            <button type="button" id="btn-opacity-35" class="mini-btn">Translucent (35% · 6A)</button>
+            <button type="button" id="btn-opacity-100" class="mini-btn active">Opaque (100%)</button>
           </div>
         </div>
 
         <div class="toggle-grid">
           <label class="switch-row">
-            <input id="chk-landmarks" type="checkbox" checked />
+            <input id="chk-landmarks" type="checkbox" />
             <span>Landmark Overlay (8C: pF, pT, s*, û)</span>
           </label>
           <label class="switch-row">
@@ -193,9 +193,9 @@
         <div class="slider-row compact-top">
           <div class="slider-head">
             <label for="light-angle-slider">Studio Key Light Angle</label>
-            <span id="light-angle-val" class="val-badge">35°</span>
+            <span id="light-angle-val" class="val-badge">180°</span>
           </div>
-          <input id="light-angle-slider" type="range" min="-180" max="180" step="1" value="35" />
+          <input id="light-angle-slider" type="range" min="-180" max="180" step="1" value="180" />
         </div>
 
         <div class="theme-row">

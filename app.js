@@ -83,11 +83,11 @@ const CAMERA_DIRS = {
 // ============================================================================
 const state = {
   activeSceneId: 'complete',
-  boneOpacity: 0.35,
+  boneOpacity: 1.0,
   wireframe: false,
-  showLandmarks: true,
+  showLandmarks: false,
   showFloor: true,
-  lightAngleDeg: 35,
+  lightAngleDeg: 180,
   bgTheme: 'pearl',
   autoOrbit: false,
   slicerAxis: 'off',
@@ -565,9 +565,10 @@ async function switchScene(sceneId, { applyInitialPreset = false } = {}) {
 
     if (isComplete) {
       if (applyInitialPreset) {
-        applyCompletePreset('startup', false);
+        applyCompletePreset('full_opaque', false);
+        setLandmarksUI(false);
       } else {
-        applyCompletePreset('full_translucent', true);
+        applyCompletePreset('full_opaque', true);
       }
     } else {
       applyStumpMode('both', true);
@@ -1056,12 +1057,25 @@ function wireEvents() {
     applyClippingPlane();
     applyWireframe(false);
     dom.chkWireframe.checked = false;
+    state.showFloor = true;
+    dom.chkFloor.checked = true;
+    floorGroup.visible = true;
+    state.lightAngleDeg = 180;
+    dom.lightAngleSlider.value = '180';
+    dom.lightAngleVal.textContent = '180°';
+    updateKeyLightPosition();
+    document.querySelectorAll('[data-bg]').forEach((b) => b.classList.toggle('active', b.dataset.bg === 'pearl'));
+    document.body.classList.remove('bg-lab', 'bg-dark');
+    document.body.classList.add('bg-pearl');
+    state.bgTheme = 'pearl';
     state.autoOrbit = false;
     controls.autoRotate = false;
     dom.btnOrbit.classList.remove('active');
     if (state.activeSceneId === 'complete') {
-      applyCompletePreset('startup', true);
+      setLandmarksUI(false);
+      applyCompletePreset('full_opaque', true);
     } else {
+      setLandmarksUI(false);
       applyStumpMode('both', true);
     }
   });
