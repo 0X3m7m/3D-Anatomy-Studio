@@ -164,17 +164,6 @@ function showError(title, message) {
   dom.errorBanner.classList.remove('hidden');
 }
 
-function setLoading(visible, title = '', detail = '', pct = 10) {
-  if (!visible) {
-    dom.loadingOverlay.classList.add('hidden');
-    return;
-  }
-  dom.loadingOverlay.classList.remove('hidden');
-  if (title) dom.loadingTitle.textContent = title;
-  if (detail) dom.loadingDetail.textContent = detail;
-  dom.loadingBar.style.width = `${Math.max(5, Math.min(100, pct))}%`;
-}
-
 async function init() {
   if (window.location.protocol === 'file:') {
     showError(
@@ -194,8 +183,7 @@ async function init() {
   wireEvents();
 
   try {
-    setLoading(true, 'Loading Canonical Metadata…', 'Reading verified 1.0.0-rc1 landmarks…', 12);
-    const resp = await fetch('./landmarks_rc1.json', { cache: 'no-cache' });
+    const resp = await fetch('./landmarks_rc1.json');
     if (!resp.ok) throw new Error(`HTTP ${resp.status} loading landmarks_rc1.json`);
     state.landmarksData = await resp.json();
     buildLandmarkOverlay(state.landmarksData);
@@ -381,62 +369,48 @@ function updateProjectedLabels(){
   dom.labelLayer.innerHTML=out+'</svg>';
 }
 
-function loadGLB(sceneId) {
-  if (state.loadedScenes[sceneId]) {
-    return Promise.resolve(state.loadedScenes[sceneId]);
-  }
-  const cfg = SCENES[sceneId];
-  setLoading(true, `Loading ${cfg.title}…`, `Downloading ${cfg.url.split('/').pop()}…`, 18);
+async function loadGLB(sceneId) {
+  if (state.loadedScenes[sceneId]) return state.loadedScenes[sceneId];
+  dom.loadingOverlay.classList.remove('hidden');
+  const bytes = await modelTransfers.get(sceneId);
+  modelTransfers.release(sceneId);
+  const gltf = await new GLTFLoader().parseAsync(bytes, './assets/');
+  const root = gltf.scene;
+  root.name = `scene_${sceneId}`;
+  const nodesByName = {};
 
-  return new Promise((resolve, reject) => {
-    const loader = new GLTFLoader();
-    loader.load(
-      cfg.url,
-      (gltf) => {
-        const root = gltf.scene;
-        root.name = `scene_${sceneId}`;
-        const nodesByName = {};
+  root.traverse((obj) => {
+    if (!obj.isMesh) return;
+    const nodeName = obj.name || obj.parent?.name || '';
+    if (!nodeName) return;
+    nodesByName[nodeName] = obj;
+    obj.userData.nodeName = nodeName;
+    obj.userData.isBone = BONE_NODES.has(nodeName);
 
-        root.traverse((obj) => {
-          if (!obj.isMesh) return;
-          const nodeName = obj.name || obj.parent?.name || '';
-          if (!nodeName) return;
-          nodesByName[nodeName] = obj;
-          obj.userData.nodeName = nodeName;
-          obj.userData.isBone = BONE_NODES.has(nodeName);
+    // Clone material per mesh so individual highlight/opacity changes stay isolated
+    const mat = obj.material.clone();
+    mat.userData.origColor = mat.color.clone();
+    mat.userData.origEmissive = mat.emissive ? mat.emissive.clone() : new THREE.Color(0x000000);
+    mat.userData.origOpacity = mat.opacity;
+    obj.material = mat;
 
-          // Clone material per mesh so individual highlight/opacity changes stay isolated
-          const mat = obj.material.clone();
-          mat.userData.origColor = mat.color.clone();
-          mat.userData.origEmissive = mat.emissive ? mat.emissive.clone() : new THREE.Color(0x000000);
-          mat.userData.origOpacity = mat.opacity;
-          obj.material = mat;
-
-          const triangles = obj.geometry.index.count / 3;
-          if (!STRUCTURE_CATALOG[nodeName] || triangles !== STRUCTURE_CATALOG[nodeName].tris) throw Error('Unexpected structure: '+nodeName);
-          obj.castShadow = true;
-          obj.receiveShadow = true;
-        });
-
-        const entry = { root, nodesByName };
-        state.loadedScenes[sceneId] = entry;
-        setLoading(false);
-        resolve(entry);
-      },
-      (xhr) => {
-        if (xhr.total > 0) {
-          const pct = 15 + Math.round((xhr.loaded / xhr.total) * 80);
-          const mb = (xhr.loaded / (1024 * 1024)).toFixed(2);
-          const tot = (xhr.total / (1024 * 1024)).toFixed(2);
-          setLoading(true, `Loading ${cfg.title}…`, `${mb} / ${tot} MB`, pct);
-        }
-      },
-      (err) => {
-        setLoading(false);
-        reject(err);
-      }
-    );
+    const triangles = obj.geometry.index.count / 3;
+    if (!STRUCTURE_CATALOG[nodeName] || triangles !== STRUCTURE_CATALOG[nodeName].tris) throw Error('Unexpected structure: '+nodeName);
+    obj.castShadow = true;
+    obj.receiveShadow = true;
   });
+
+  const entry = { root, nodesByName };
+  state.loadedScenes[sceneId] = entry;
+  return entry;
+}
+
+function warmRupture() {
+  const link = navigator.connection;
+  if (link?.saveData || ['slow-2g','2g','3g'].includes(link?.effectiveType)) return;
+  if (document.visibilityState === 'visible' && state.activeSceneId === 'complete' && !state.loadedScenes.rupture) {
+    modelTransfers.get('rupture', true);
+  }
 }
 
 async function switchScene(sceneId, { applyInitialPreset = false } = {}) {
@@ -464,6 +438,7 @@ async function switchScene(sceneId, { applyInitialPreset = false } = {}) {
 
   try {
     const entry = await loadGLB(sceneId);
+    if (state.activeSceneId !== sceneId) return;
     if (activeModelRoot) {
       scene.remove(activeModelRoot);
     }
@@ -476,10 +451,16 @@ async function switchScene(sceneId, { applyInitialPreset = false } = {}) {
     applyClippingPlane();
 
     if (isComplete) {
-      applyCompletePreset('startup', !applyInitialPreset);
+      applyDefaultAssembly(!applyInitialPreset);
     } else {
       applyStumpMode('both', true);
     }
+    // Keep the download card until the first scene frame has been submitted.
+    requestAnimationFrame(() => {
+      if (state.activeSceneId !== sceneId) return;
+      dom.loadingOverlay.classList.add('hidden');
+      if (applyInitialPreset) requestAnimationFrame(warmRupture);
+    });
   } catch (err) {
     console.error(err);
     showError('Failed to load GLB asset', `Could not load ${SCENES[sceneId].url}: ${err.message || err}`);
@@ -502,6 +483,12 @@ function setNodeVisibilityMap(visFn) {
     mesh.visible = Boolean(visFn(name));
   });
   syncChecklistFromScene();
+}
+
+// The faculty viewer opens all layers. LAB-01 Startup remains the core-only teaching preset.
+function applyDefaultAssembly(animateCam) {
+  applyCompletePreset('full_translucent', animateCam);
+  setLandmarksUI(true);
 }
 
 function applyCompletePreset(preset, animateCam = true) {
@@ -1050,8 +1037,7 @@ function wireEvents() {
     controls.autoRotate = false;
     dom.btnOrbit.classList.remove('active');
     if (state.activeSceneId === 'complete') {
-      setLandmarksUI(false);
-      applyCompletePreset('startup', true);
+      applyDefaultAssembly(true);
     } else {
       setLandmarksUI(false);
       applyStumpMode('both', true);

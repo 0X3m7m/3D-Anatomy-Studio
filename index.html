@@ -4,6 +4,84 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VBL LAB-01 · Left Knee 3D Review (oks003 · 1.0.0-rc1)</title>
+  <script>
+  // Start before styles, viewer modules, WebGL setup and thumbnails.
+  // The response stream contains decoded bytes. Content-Length may refer to gzip.
+  const modelTransfers = (() => {
+    const models = {
+      complete: ['oks003_complete_assembly_preview.glb', 6949312, 'Complete Assembly'],
+      rupture: ['oks003_rupture_stumps_preview.glb', 1878128, 'Rupture Stumps']
+    };
+    const requests = new Map();
+    let foreground = 'complete';
+    const mib = n => (n / 1048576).toFixed(2);
+
+    function progress(id, loaded, done = false) {
+      const bar = document.getElementById('loading-bar');
+      if (!bar || id !== foreground) return;
+      const [, size, title] = models[id];
+      const percent = done ? 100 : Math.min(99, Math.floor(100 * loaded / size));
+      document.getElementById('loading-title').textContent = done ? 'Preparing 3D view…' : 'Loading ' + title + '…';
+      document.getElementById('loading-detail').textContent =
+        percent + '% · ' + mib(loaded) + ' / ' + mib(size) + ' MiB';
+      bar.style.width = percent + '%';
+      bar.setAttribute('aria-valuenow', percent);
+    }
+
+    async function download(id, job, priority) {
+      const [file, size] = models[id];
+      const response = await fetch('./assets/' + file, {priority, cache:'force-cache'});
+      if (!response.ok) throw Error('HTTP ' + response.status + ' for ' + file);
+      let buffer;
+      if (response.body?.getReader) {
+        const reader = response.body.getReader();
+        const bytes = new Uint8Array(size);
+        for (;;) {
+          const {done, value} = await reader.read();
+          if (done) break;
+          if (job.loaded + value.length > size) {
+            await reader.cancel();
+            throw Error('Unexpected file size for ' + file);
+          }
+          bytes.set(value, job.loaded);
+          job.loaded += value.length;
+          progress(id, job.loaded);
+        }
+        buffer = bytes.buffer;
+      } else {
+        buffer = await response.arrayBuffer();
+        job.loaded = buffer.byteLength;
+      }
+      if (job.loaded !== size) throw Error('Incomplete model. Reload to retry.');
+      job.done = true;
+      progress(id, job.loaded, true);
+      return buffer;
+    }
+
+    function get(id, background = false) {
+      if (!background) foreground = id;
+      let job = requests.get(id);
+      if (!job) {
+        job = {loaded:0, done:false};
+        requests.set(id, job);
+        job.promise = download(id, job, background ? 'low' : 'high');
+        // Prefetch failures can retry on demand. Surface foreground errors in app.js.
+        job.promise.catch(() => requests.delete(id));
+      }
+      progress(id, job.loaded, job.done);
+      return job.promise;
+    }
+    if (location.protocol !== 'file:') {
+      get('complete');
+      document.addEventListener('DOMContentLoaded', () => {
+        const job = requests.get('complete');
+        if (job && foreground === 'complete') progress('complete', job.loaded, job.done);
+      }, {once:true});
+    }
+    return {get, release: id => requests.delete(id)};
+  })();
+  </script>
+  <link rel="preload" href="./landmarks_rc1.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="./styles.css" />
   <script type="importmap">
   {
@@ -13,6 +91,12 @@
     }
   }
   </script>
+  <link rel="modulepreload" href="./app.js?v=rc1-stream1">
+  <link rel="modulepreload" href="./vendor/build/three.module.min.js">
+  <link rel="modulepreload" href="./vendor/examples/jsm/controls/OrbitControls.js">
+  <link rel="modulepreload" href="./vendor/examples/jsm/loaders/GLTFLoader.js">
+  <link rel="modulepreload" href="./vendor/examples/jsm/utils/BufferGeometryUtils.js">
+  <link rel="modulepreload" href="./vendor/examples/jsm/environments/RoomEnvironment.js">
 <link rel="icon" href="data:,"></head>
 <body class="bg-pearl">
   <!-- Main 3D Viewport -->
@@ -28,9 +112,9 @@
       <div class="loading-badge">VBL LAB-01 · 1.0.0-rc1</div>
       <h2 id="loading-title">Loading 3D Knee Model…</h2>
       <div class="progress-track">
-        <div id="loading-bar" class="progress-fill" style="width: 8%"></div>
+        <div id="loading-bar" class="progress-fill" role="progressbar" aria-label="Model download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width:0%"></div>
       </div>
-      <p id="loading-detail">Fetching canonical glTF 2.0 showcase asset…</p>
+      <p id="loading-detail">0% · 0.00 / 6.63 MiB</p>
     </div>
   </div>
 
@@ -126,14 +210,14 @@
   <div class="sidebar-scroll">
     <section id="review">
       <h3 id="presets-label">View presets</h3>
-<div id="presets-complete" class="tiles"><button class="pill-btn" data-preset="startup"><img alt="" src="assets/startup.png"><strong>LAB-01 startup</strong><small>Core 3 · 35%</small></button>
-<button class="pill-btn" data-preset="full_translucent"><img alt="" src="assets/full_translucent.png"><strong>Full assembly</strong><small>16 parts · 35%</small></button>
-<button class="pill-btn" data-preset="full_opaque"><img alt="" src="assets/full_opaque.png"><strong>Opaque bones</strong><small>16 parts · 100%</small></button>
-<button class="pill-btn" data-preset="soft_tissues"><img alt="" src="assets/soft_tissues.png"><strong>Soft tissues</strong><small>12 parts</small></button>
-</div><div id="presets-rupture" class="tiles hidden"><button class="pill-btn" data-stump-mode="both"><img alt="" src="assets/both.png"><strong>Both stumps</strong><small>With bones</small></button>
-<button class="pill-btn" data-stump-mode="isolate_stumps"><img alt="" src="assets/isolate_stumps.png"><strong>Isolate stumps</strong><small>Without bones</small></button>
-<button class="pill-btn" data-stump-mode="inspect_tibial_cap"><img alt="" src="assets/inspect_tibial_cap.png"><strong>Inspect tibial cap</strong><small>Hide femoral stump</small></button>
-<button class="pill-btn" data-stump-mode="inspect_femoral_cap"><img alt="" src="assets/inspect_femoral_cap.png"><strong>Inspect femoral cap</strong><small>Hide tibial stump</small></button>
+<div id="presets-complete" class="tiles"><button class="pill-btn" data-preset="startup"><img fetchpriority="low" alt="" src="assets/startup.png"><strong>LAB-01 startup</strong><small>Core 3 · 35%</small></button>
+<button class="pill-btn" data-preset="full_translucent"><img fetchpriority="low" alt="" src="assets/full_translucent.png"><strong>Full assembly</strong><small>16 parts · 35%</small></button>
+<button class="pill-btn" data-preset="full_opaque"><img fetchpriority="low" alt="" src="assets/full_opaque.png"><strong>Opaque bones</strong><small>16 parts · 100%</small></button>
+<button class="pill-btn" data-preset="soft_tissues"><img fetchpriority="low" alt="" src="assets/soft_tissues.png"><strong>Soft tissues</strong><small>12 parts</small></button>
+</div><div id="presets-rupture" class="tiles hidden"><button class="pill-btn" data-stump-mode="both"><img fetchpriority="low" alt="" src="assets/both.png"><strong>Both stumps</strong><small>With bones</small></button>
+<button class="pill-btn" data-stump-mode="isolate_stumps"><img fetchpriority="low" alt="" src="assets/isolate_stumps.png"><strong>Isolate stumps</strong><small>Without bones</small></button>
+<button class="pill-btn" data-stump-mode="inspect_tibial_cap"><img fetchpriority="low" alt="" src="assets/inspect_tibial_cap.png"><strong>Inspect tibial cap</strong><small>Hide femoral stump</small></button>
+<button class="pill-btn" data-stump-mode="inspect_femoral_cap"><img fetchpriority="low" alt="" src="assets/inspect_femoral_cap.png"><strong>Inspect femoral cap</strong><small>Hide tibial stump</small></button>
 </div>        <div class="slider-row">
           <div class="slider-head">
             <label for="bone-opacity-slider">Bone Opacity</label>
@@ -221,6 +305,6 @@ function failed(text){
  document.getElementById('error-message').textContent=text;
 }
 if(location.protocol==='file:')failed('Open this viewer via GitHub Pages or run python -m http.server 8091 inside site and open http://localhost:8091/');
-else import('./app.js').catch(e=>failed('Viewer startup failed. Check that the vendor folder is present. '+e.message));
+else import('./app.js?v=rc1-stream1').catch(e=>failed('Viewer startup failed. Check that the vendor folder is present. '+e.message));
 </script></body></html>
 
