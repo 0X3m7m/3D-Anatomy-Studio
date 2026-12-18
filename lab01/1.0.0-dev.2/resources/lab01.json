@@ -1,0 +1,111 @@
+{
+  "schema": "vbl-lab01/1",
+  "spec": "1.1",
+  "core": "0.1.0",
+  "locale": {
+    "en": "en.json"
+  },
+  "units": {
+    "length": "mm",
+    "area": "mm²",
+    "time": "s",
+    "stiffness": "N/mm",
+    "force": "N",
+    "stress": "MPa",
+    "strain": "1",
+    "angle": "deg",
+    "frequency": "rad/s"
+  },
+  "signs": {
+    "pull": "+X",
+    "strain": "tensile-positive",
+    "force": "tensile-magnitude"
+  },
+  "strainSource": "straight-attachment-distance",
+  "wrappedLength": "visual-only",
+  "noModel": {
+    "pullAngleDeg": 45
+  },
+  "reference": {
+    "kref": 242,
+    "FultRef": 2160,
+    "Lref": 30,
+    "Aref": 40,
+    "A": 40,
+    "L0": 30,
+    "tau": 0.03,
+    "f": 1,
+    "ry": 0.9,
+    "deltaEpsS": 0.05,
+    "zeta": 0.5,
+    "omegaN": 18.84955592153876,
+    "snapTime": 0.6,
+    "defaultSplitS": 0.5,
+    "splitBounds": [
+      0.25,
+      0.75
+    ],
+    "frayingSigma": 0.1,
+    "brentToleranceMm": 1e-06,
+    "sliderMaxMultiplier": 1.2
+  },
+  "knee": {
+    "path": "knee_package_oks003/manifest.json",
+    "sha256": "2a338617af8b3ec9a84ec79d9ea9fc0da7a410d4952ca17fa2e0868e05e7b0c7",
+    "version": "1.0.0",
+    "id": "oks003",
+    "tier": "quality",
+    "landmarks": "landmarks.json",
+    "metadata": "meta.json",
+    "nodes": 26
+  },
+  "replay": null,
+  "graphics": {
+    "notch": {
+      "path": "map/notch.f16",
+      "sha256": "ff7c6a80cf362d7be24d3e7795d8a186de9e3522b2ce226470eef256b7a30f67",
+      "size_bytes": 4469250,
+      "origin": [
+        -12.0,
+        -12.0,
+        -16.5
+      ],
+      "size": [
+        177,
+        125,
+        101
+      ],
+      "step": 0.375,
+      "units": "mm",
+      "source": "95e74c8987e58b31b3aa19af08209175c0ef1857dd133be5666f80b03782b603"
+    },
+    "plateau": {
+      "path": "map/plateau.f16",
+      "sha256": "0b222c597af0e653ef8ad40769717e760e7cc43b62051862717e3acfb24e4604",
+      "size_bytes": 1613886,
+      "origin": [
+        -36,
+        -12,
+        -15
+      ],
+      "size": [
+        141,
+        59,
+        97
+      ],
+      "step": 0.375,
+      "units": "mm",
+      "source": "788196a4f6e4ec58fd21045149aa09eefb488d5429194e9cad17f198d7670362"
+    },
+    "collagen": {
+      "path": "map/collagen.r8",
+      "sha256": "e411f46c0094a0a68e61db557a22c20f4783683dd4fb0009ddab037bba30e662",
+      "size_bytes": 65536
+    },
+    "plasma": {
+      "path": "map/plasma.rgba",
+      "sha256": "5b3cb4f2491d7e867e0c6bf3509dcd90b4896518750d23c5d644fbd41500ec1f",
+      "size_bytes": 1024
+    }
+  }
+}

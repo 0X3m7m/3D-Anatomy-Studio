@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VBL LAB-01 · Left Knee 3D Review (oks003 · 1.0.0-rc1)</title>
+  <script>
+  // Start before styles, viewer modules, WebGL setup and thumbnails.
+  // The response stream contains decoded bytes. Content-Length may refer to gzip.
+  const modelTransfers = (() => {
+    const models = {
+      complete: ['oks003_complete_assembly_preview.glb', 6949312, 'Complete Assembly'],
+      rupture: ['oks003_rupture_stumps_preview.glb', 1878128, 'Rupture Stumps']
+    };
+    const requests = new Map();
+    let foreground = 'complete';
+    const mib = n => (n / 1048576).toFixed(2);
+
+    function progress(id, loaded, done = false) {
+      const bar = document.getElementById('loading-bar');
+      if (!bar || id !== foreground) return;
+      const [, size, title] = models[id];
+      const percent = done ? 100 : Math.min(99, Math.floor(100 * loaded / size));
+      document.getElementById('loading-title').textContent = done ? 'Preparing 3D view…' : 'Loading ' + title + '…';
+      document.getElementById('loading-detail').textContent =
+        percent + '% · ' + mib(loaded) + ' / ' + mib(size) + ' MiB';
+      bar.style.width = percent + '%';
+      bar.setAttribute('aria-valuenow', percent);
+    }
+
+    async function download(id, job, priority) {
+      const [file, size] = models[id];
+      const response = await fetch('./assets/' + file, {priority, cache:'force-cache'});
+      if (!response.ok) throw Error('HTTP ' + response.status + ' for ' + file);
+      let buffer;
+      if (response.body?.getReader) {
+        const reader = response.body.getReader();
+        const bytes = new Uint8Array(size);
+        for (;;) {
+          const {done, value} = await reader.read();
+          if (done) break;
+          if (job.loaded + value.length > size) {
+            await reader.cancel();
+            throw Error('Unexpected file size for ' + file);
+          }
+          bytes.set(value, job.loaded);
+          job.loaded += value.length;
+          progress(id, job.loaded);
+        }
+        buffer = bytes.buffer;
+      } else {
+        buffer = await response.arrayBuffer();
+        job.loaded = buffer.byteLength;
+      }
+      if (job.loaded !== size) throw Error('Incomplete model. Reload to retry.');
+      job.done = true;
+      progress(id, job.loaded, true);
+      return buffer;
+    }
+
+    function get(id, background = false) {
+      if (!background) foreground = id;
+      let job = requests.get(id);
+      if (!job) {
+        job = {loaded:0, done:false};
+        requests.set(id, job);
+        job.promise = download(id, job, background ? 'low' : 'high');
+        // Prefetch failures can retry on demand. Surface foreground errors in app.js.
+        job.promise.catch(() => requests.delete(id));
+      }
+      progress(id, job.loaded, job.done);
+      return job.promise;
+    }
+    if (location.protocol !== 'file:') {
+      get('complete');
+      document.addEventListener('DOMContentLoaded', () => {
+        const job = requests.get('complete');
+        if (job && foreground === 'complete') progress('complete', job.loaded, job.done);
+      }, {once:true});
+    }
+    return {get, release: id => requests.delete(id)};
+  })();
+  </script>
+  <link rel="preload" href="./landmarks_rc1.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/build/three.module.min.js",
+      "three/addons/": "./vendor/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="./app.js?v=rc1-stream1">
+  <link rel="modulepreload" href="./vendor/build/three.module.min.js">
+  <link rel="modulepreload" href="./vendor/examples/jsm/controls/OrbitControls.js">
+  <link rel="modulepreload" href="./vendor/examples/jsm/loaders/GLTFLoader.js">
+  <link rel="modulepreload" href="./vendor/examples/jsm/utils/BufferGeometryUtils.js">
+  <link rel="modulepreload" href="./vendor/examples/jsm/environments/RoomEnvironment.js">
+<link rel="icon" href="data:,"></head>
+<body class="bg-pearl">
+  <!-- Main 3D Viewport -->
+  <div id="viewport-wrap">
+    <canvas id="gl-canvas" aria-label="Interactive 3D Left Knee Anatomy Viewer"></canvas>
+    <!-- Projected 3D Landmark Labels -->
+    <div id="label-layer" aria-hidden="true"></div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-badge">VBL LAB-01 · 1.0.0-rc1</div>
+      <h2 id="loading-title">Loading 3D Knee Model…</h2>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill" role="progressbar" aria-label="Model download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width:0%"></div>
+      </div>
+      <p id="loading-detail">0% · 0.00 / 6.63 MiB</p>
+    </div>
+  </div>
+
+  <!-- Error / file:// Protocol Notice -->
+  <div id="error-banner" class="hidden" role="alert">
+    <strong id="error-title">Unable to load 3D scene</strong>
+    <p id="error-message"></p>
+  </div>
+
+
+<header>
+  <div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M17 4l-2 7q-7 4-4 9t9 0l5-2q6 0 3-6l-2-2 1-5M11 34l1-5q-4-5 2-5l13-3q5 1 0 6l-3 8M5 14l-1 5m29-3-1 5"/></svg></div>
+  <div class="brand"><h1><span>VBL LAB-01 · </span>Left Knee 3D Review</h1>
+  <div class="sub">Open Knee(s) oks003 · Candidate 1.0.0-rc1 <span class="status-pill">Unfrozen</span></div></div>
+  <div class="space"></div><span class="faculty">Faculty review</span>
+  <button id="btn-png" data-icon="camera" title="Save PNG snapshot" aria-label="Save PNG snapshot"><span>Snapshot</span></button>
+  <button id="btn-fullscreen" data-icon="expand" title="Fullscreen (H)" aria-label="Fullscreen (H)"></button>
+  <button id="info" data-icon="info" title="Review information" aria-label="Review information"></button>
+</header>
+<div id="stage"><button id="empty" hidden>No visible layers · Reset view</button>
+  <div id="summary"><div class="viewline"><i data-icon="cube"></i><b id="viewName">Anterolateral</b></div>
+    <div id="scene-stats"></div></div>
+  <button id="restore" hidden>Restore layers</button><div id="tools" class="floating-card">
+    <button id="closer" data-icon="plus" title="Zoom in" aria-label="Zoom in"></button>
+    <button id="farther" data-icon="minus" title="Zoom out" aria-label="Zoom out"></button>
+    <button id="fit" data-icon="fit" title="Fit visible structures" aria-label="Fit visible structures"></button>
+    <button id="btn-orbit" data-icon="orbit" title="Orbit" aria-label="Orbit"></button>
+  </div>
+  <button id="mobile-drawer-btn" data-icon="tune" aria-expanded="false" aria-controls="control-sidebar">Controls</button>
+  <!-- Selected Structure Toast -->
+  <div id="selection-pill" class="floating-card hidden" role="status" aria-live="polite">
+    <span id="selection-dot" class="dot"></span>
+    <div class="selection-text">
+      <strong id="selection-name">Anterior Cruciate Ligament (ACL)</strong>
+      <span id="selection-meta">Core LAB-01 · 13,500 tris · Load-bearing</span>
+    </div>
+    <button id="solo">Isolate</button><button id="selection-close" type="button" title="Clear selection" aria-label="Clear selection">×</button>
+  </div>
+
+  <!-- Bottom-Left Anatomical Compass (1B: P = Proximal, A = Anterior, Me = Medial) -->
+  <div id="compass-wrap" class="floating-card" title="Canonical VBL Left-Knee Axes: +X Anterior (A), +Y Proximal (P), +Z Medial (Me)">
+    <canvas id="compass-canvas" width="92" height="92"></canvas>
+
+  </div>
+
+  <!-- Bottom-Center Floating Camera & Utility Bar -->
+  <nav id="camera-bar" class="floating-card" aria-label="Camera views and utilities">
+    <button type="button" class="cam-btn active" data-view="three_quarter" title="Anterolateral 3/4 opening view (8B)">3/4</button>
+    <button type="button" class="cam-btn" data-view="anterior" title="Anterior view (+X): patella front, fibula lateral (right)">Anterior</button>
+    <button type="button" class="cam-btn" data-view="posterior" title="Posterior view (-X): fibula on left">Posterior</button>
+    <button type="button" class="cam-btn" data-view="medial" title="Medial view (+Z)">Medial</button>
+    <button type="button" class="cam-btn" data-view="lateral" title="Lateral view (-Z): fibula facing viewer">Lateral</button>
+    <button type="button" class="cam-btn" data-view="proximal" title="Proximal / Top view (+Y)">Proximal</button>
+
+  </nav>
+  <div id="usage"><span data-icon="mouse"></span>Drag to rotate <em>·</em> Scroll to zoom <em>·</em> Select a structure</div>
+</div>
+<footer><div><b>Static rest preview (d = 0)</b> <span>· Contact, motion &amp; recoil not simulated · Isolated-ACL educational model (not clinical Lachman)</span></div>
+<button id="credits">Open Knee(s) oks003 · CC BY 4.0 <i data-icon="info"></i></button></footer>
+<dialog id="about">
+<button id="close-info" aria-label="Close information" data-icon="close"></button>
+<h2>Left knee · Faculty review</h2>
+<p>Inspect the unmirrored left knee in its native MRI pose. Drag to rotate, pinch or scroll to zoom, and use two fingers or right-drag to pan. Select a part to isolate it. Use H for fullscreen.</p>
+<p><b>VISUAL review</b> &nbsp; Check the fibula on the right in the anterior view. Inspect both grey stump caps separately. They coincide at s* = 0.37. Record findings on form 02. This viewer does not collect decisions.</p>
+<p>Static rest preview (d = 0) · Contact, motion &amp; recoil not simulated · Isolated-ACL educational model (not clinical Lachman). Transparency reveals obscured surfaces. It does not prevent roof overlap during loading.</p>
+<p><b>Left knee axes</b> &nbsp; A = anterior (+X), P = proximal (+Y), Me = medial (+Z). glTF metres × 1,000 = mm. The 13 optional structures provide visual context only.</p>
+        <dl class="metrics-grid">
+          <div><dt>Native L₀</dt><dd>33.404 mm</dd></div>
+          <div><dt>Pull angle</dt><dd>60.11° (+X)</dd></div>
+          <div><dt>A_mid / A_min</dt><dd>36.524 / 32.575 mm²</dd></div>
+          <div><dt>Split plane</dt><dd>s* = 0.37</dd></div>
+          <div><dt>Peak force</dt><dd>1,972.31 N</dd></div>
+          <div><dt>Failure disp.</dt><dd>19.744 mm</dd></div>
+        </dl>
+
+<p>Packet PT-R1-20261215-d18368d8cdf0 · Unfrozen<br>Manifest SHA-256 <code>d18368d8cdf01c77ba78ccbd669e8002420246c1ac2da6271bbac6e6ba78e217</code></p>
+<p>Open Knee(s) oks003 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>Snehal Chokhandre, Ariel Schwartz, Ellen Klonowski, Benjamin Landis, Ahmet Erdemir. LAB-01 derivatives include registration, a 5 µm cartilage repair, reduction, planar cuts, materials and format conversion. The two RC1 GLBs are unchanged.</p>
+</dialog>
+<div id="veil" hidden></div>
+<aside id="control-sidebar" class="floating-card" aria-label="Review controls">
+  <div class="side-top">
+    <div class="sec-head"><h2>Review scene</h2><button id="btn-reset-all" data-icon="reset" title="Reset view and layers">Reset</button><button id="close-drawer" data-icon="close" aria-label="Close controls"></button></div>
+    <div class="scene-switcher">
+      <button id="scene-btn-complete" data-scene="complete" class="scene-tab active"><strong>Complete assembly</strong><small>16 structures</small></button>
+      <button id="scene-btn-rupture" data-scene="rupture" class="scene-tab"><strong>Rupture stumps</strong><small>4 parts · s* = 0.37</small></button>
+    </div>
+    <div class="tabs">
+      <button data-tab="review" data-icon="tune" class="active">Review</button>
+      <button data-tab="layers" data-icon="layers">Layers</button>
+      <button data-tab="studio" data-icon="sun">Studio</button>
+    </div>
+  </div>
+  <div class="sidebar-scroll">
+    <section id="review">
+      <h3 id="presets-label">View presets</h3>
+<div id="presets-complete" class="tiles"><button class="pill-btn" data-preset="startup"><img fetchpriority="low" alt="" src="assets/startup.png"><strong>LAB-01 startup</strong><small>Core 3 · 35%</small></button>
+<button class="pill-btn" data-preset="full_translucent"><img fetchpriority="low" alt="" src="assets/full_translucent.png"><strong>Full assembly</strong><small>16 parts · 35%</small></button>
+<button class="pill-btn" data-preset="full_opaque"><img fetchpriority="low" alt="" src="assets/full_opaque.png"><strong>Opaque bones</strong><small>16 parts · 100%</small></button>
+<button class="pill-btn" data-preset="soft_tissues"><img fetchpriority="low" alt="" src="assets/soft_tissues.png"><strong>Soft tissues</strong><small>12 parts</small></button>
+</div><div id="presets-rupture" class="tiles hidden"><button class="pill-btn" data-stump-mode="both"><img fetchpriority="low" alt="" src="assets/both.png"><strong>Both stumps</strong><small>With bones</small></button>
+<button class="pill-btn" data-stump-mode="isolate_stumps"><img fetchpriority="low" alt="" src="assets/isolate_stumps.png"><strong>Isolate stumps</strong><small>Without bones</small></button>
+<button class="pill-btn" data-stump-mode="inspect_tibial_cap"><img fetchpriority="low" alt="" src="assets/inspect_tibial_cap.png"><strong>Inspect tibial cap</strong><small>Hide femoral stump</small></button>
+<button class="pill-btn" data-stump-mode="inspect_femoral_cap"><img fetchpriority="low" alt="" src="assets/inspect_femoral_cap.png"><strong>Inspect femoral cap</strong><small>Hide tibial stump</small></button>
+</div>        <div class="slider-row">
+          <div class="slider-head">
+            <label for="bone-opacity-slider">Bone Opacity</label>
+            <span id="bone-opacity-val" class="val-badge">100%</span>
+          </div>
+          <input id="bone-opacity-slider" type="range" min="0" max="100" step="1" value="100" />
+          <div class="btn-grid-2 compact-top">
+            <button type="button" id="btn-opacity-35" class="mini-btn">Translucent 35%</button>
+            <button type="button" id="btn-opacity-100" class="mini-btn active">Opaque 100%</button>
+          </div>
+        </div>
+
+
+<p id="inspection-hint" hidden></p><label class="switch-row"><span>ACL landmarks</span><input id="chk-landmarks" type="checkbox" /></label>
+<div id="metrics"><div>ACL length<strong>33.40 mm</strong></div><div>Pull angle<strong>60.11°</strong></div><div>Split point<strong>0.37</strong></div></div>
+<button id="to-layers" data-icon="layers">Manage layers <span id="visible"></span></button>
+</section>
+<section id="layers" hidden>
+<input type="search" id="filter" placeholder="Find a structure…" aria-label="Find a structure">
+<div class="sec-head"><b id="structures-label"></b>
+<button id="btn-show-all">Show all</button><button id="btn-core-only">Core only</button></div>
+<div id="structure-list"></div><p id="none" hidden>No matching structures.</p>
+</section>
+<section id="studio" hidden>
+<h3>Studio lighting</h3>
+<div class="toggle-grid">
+          <label class="switch-row">
+            <input id="chk-wireframe" type="checkbox" />
+            <span>Mesh Wireframe</span>
+          </label>
+          <label class="switch-row">
+            <input id="chk-floor" type="checkbox" checked />
+            <span>Studio Floor Ring</span>
+          </label>
+        </div>
+
+        <div class="slider-row compact-top">
+          <div class="slider-head">
+            <label for="light-angle-slider">Studio Key Light Angle</label>
+            <span id="light-angle-val" class="val-badge">5°</span>
+          </div>
+          <input id="light-angle-slider" type="range" min="-180" max="180" step="1" value="180" />
+        </div>
+
+        <div class="theme-row">
+          <span class="sub-label">Backdrop</span>
+          <div class="btn-grid-3">
+            <button type="button" class="mini-btn active" data-bg="pearl">Pearl</button>
+            <button type="button" class="mini-btn" data-bg="lab">Lab</button>
+            <button type="button" class="mini-btn" data-bg="dark">Dark</button>
+          </div>
+        </div>
+      
+
+      <!-- Anatomical Slicer (Clipping Plane Only — Zero Displacement) -->
+      <hr>
+        <div class="sec-head">
+          <span class="sec-label">Anatomical slicer</span>
+          <span id="slicer-status" class="status-note">OFF</span>
+        </div>
+        <div class="btn-grid-4">
+          <button type="button" class="mini-btn active" data-slice="off">Off</button>
+          <button type="button" class="mini-btn" data-slice="sagittal">Sagittal</button>
+          <button type="button" class="mini-btn" data-slice="coronal">Coronal</button>
+          <button type="button" class="mini-btn" data-slice="axial">Axial</button>
+        </div>
+        <div id="slicer-controls" class="slider-row compact-top hidden">
+          <div class="slider-head">
+            <label for="slicer-pos-slider">Plane Position</label>
+            <span id="slicer-pos-val" class="val-badge">0.0 mm</span>
+          </div>
+          <input id="slicer-pos-slider" type="range" min="-55" max="115" step="0.5" value="0" />
+          <button type="button" id="btn-slicer-flip" class="mini-btn compact-top">Flip Cut Side</button>
+        </div>
+      
+
+
+<p>Clipping changes visibility only. All structures remain fixed in anatomical position.</p></section>
+</div></aside>
+<button id="btn-show-ui" class="floating-card hidden" data-icon="expand">Exit fullscreen</button>
+<script>
+function failed(text){
+ document.getElementById('loading-overlay').hidden=true;
+ document.getElementById('error-banner').classList.remove('hidden');
+ document.getElementById('error-message').textContent=text;
+}
+if(location.protocol==='file:')failed('Open this viewer via GitHub Pages or run python -m http.server 8091 inside site and open http://localhost:8091/');
+else import('./app.js?v=rc1-stream1').catch(e=>failed('Viewer startup failed. Check that the vendor folder is present. '+e.message));
+</script></body></html>
+

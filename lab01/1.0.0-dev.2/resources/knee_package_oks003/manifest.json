@@ -1,0 +1,2448 @@
+{
+  "acl_rupture_mesh_strategy": {
+    "cut": {
+      "plane_normal": [
+        0.4982996751877152,
+        -0.8461627395293264,
+        0.18896045072988915
+      ],
+      "plane_point": [
+        2.539960117694175,
+        13.098355324708827,
+        -2.5637604582188103
+      ],
+      "tiers": {
+        "lite": {
+          "cap_faces_each": 74,
+          "clamp_mm": 0,
+          "cut_edges": 76,
+          "cut_vertices": 76,
+          "method": "Shapely constrained Delaunay, original shared edge intersections",
+          "parent": "meshes/lite/acl.stl",
+          "pre_serialization_volume_error_pct": 0.0,
+          "steiner": 0,
+          "stl": {
+            "ends": [
+              {
+                "cap_faces": 74,
+                "cap_vertices": 76,
+                "plane_mm": 4.881143235133005e-07,
+                "wrong_side_mm": 3.9699846558950974e-07
+              },
+              {
+                "cap_faces": 74,
+                "cap_vertices": 76,
+                "plane_mm": 4.881143235133005e-07,
+                "wrong_side_mm": 4.881143235133005e-07
+              }
+            ],
+            "error_pct": 6.289413434501512e-10
+          }
+        },
+        "quality": {
+          "cap_faces_each": 90,
+          "clamp_mm": 0,
+          "cut_edges": 92,
+          "cut_vertices": 92,
+          "method": "Shapely constrained Delaunay, original shared edge intersections",
+          "parent": "meshes/quality/acl.stl",
+          "pre_serialization_volume_error_pct": 2.220446049250313e-14,
+          "steiner": 0,
+          "stl": {
+            "ends": [
+              {
+                "cap_faces": 90,
+                "cap_vertices": 92,
+                "plane_mm": 4.7543904253680744e-07,
+                "wrong_side_mm": 4.7543904253680744e-07
+              },
+              {
+                "cap_faces": 90,
+                "cap_vertices": 92,
+                "plane_mm": 4.7543904253680744e-07,
+                "wrong_side_mm": 4.4541415479896277e-07
+              }
+            ],
+            "error_pct": -3.897759892623753e-09
+          }
+        },
+        "source_res": {
+          "cap_faces_each": 90,
+          "clamp_mm": 0,
+          "cut_edges": 92,
+          "cut_vertices": 92,
+          "method": "Shapely constrained Delaunay, original shared edge intersections",
+          "parent": "meshes/source_res/acl.stl",
+          "pre_serialization_volume_error_pct": 2.220446049250313e-14,
+          "steiner": 0,
+          "stl": {
+            "ends": [
+              {
+                "cap_faces": 90,
+                "cap_vertices": 92,
+                "plane_mm": 4.7543904253680744e-07,
+                "wrong_side_mm": 4.7543904253680744e-07
+              },
+              {
+                "cap_faces": 90,
+                "cap_vertices": 92,
+                "plane_mm": 4.7543904253680744e-07,
+                "wrong_side_mm": 4.4541415479896277e-07
+              }
+            ],
+            "error_pct": -3.897759892623753e-09
+          }
+        }
+      }
+    },
+    "strategy": "presplit_watertight_stumps_primary_with_intact_acl",
+    "tiers": {
+      "lite": {
+        "acl": {
+          "glb": "meshes/lite/acl.glb",
+          "stl": "meshes/lite/acl.stl"
+        },
+        "acl_stump_femoral": {
+          "glb": "meshes/lite/acl_stump_femoral.glb",
+          "stl": "meshes/lite/acl_stump_femoral.stl"
+        },
+        "acl_stump_tibial": {
+          "glb": "meshes/lite/acl_stump_tibial.glb",
+          "stl": "meshes/lite/acl_stump_tibial.stl"
+        }
+      },
+      "quality": {
+        "acl": {
+          "glb": "meshes/quality/acl.glb",
+          "stl": "meshes/quality/acl.stl"
+        },
+        "acl_stump_femoral": {
+          "glb": "meshes/quality/acl_stump_femoral.glb",
+          "stl": "meshes/quality/acl_stump_femoral.stl"
+        },
+        "acl_stump_tibial": {
+          "glb": "meshes/quality/acl_stump_tibial.glb",
+          "stl": "meshes/quality/acl_stump_tibial.stl"
+        }
+      },
+      "source_res": {
+        "acl": {
+          "stl": "meshes/source_res/acl.stl"
+        },
+        "acl_stump_femoral": {
+          "stl": "meshes/source_res/acl_stump_femoral.stl"
+        },
+        "acl_stump_tibial": {
+          "stl": "meshes/source_res/acl_stump_tibial.stl"
+        }
+      }
+    },
+    "trigger": "Only state.ruptured after epsMax > epsR. Neither zero force nor zone text triggers the swap. Use global s and coincident cap tips at switch. Keep native attachments. Snap at 0.6 model seconds."
+  },
+  "assets": [
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/cartilage_femoral.glb",
+      "role": "cartilage_femoral",
+      "runtime_load": true,
+      "sha256": "29f99e1bd8334e6494d168d7685ad031ccbdba8ea97f58e0a0048f71bd61b320",
+      "size_bytes": 981316,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/cartilage_femoral.stl",
+      "role": "cartilage_femoral",
+      "runtime_load": false,
+      "sha256": "7d95bd2483c73dcc159c8de1d1962dd8400b2d59e8c9278506366f3c9378ffc5",
+      "size_bytes": 2041284,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/cartilage_patellar.glb",
+      "role": "cartilage_patellar",
+      "runtime_load": true,
+      "sha256": "ec7736191374a0117af67443e1a0499d418500eac02b27bd9b8787d48419074a",
+      "size_bytes": 523680,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/cartilage_patellar.stl",
+      "role": "cartilage_patellar",
+      "runtime_load": false,
+      "sha256": "92a021d83526c1d55f3a72ca625ad7caf9f14c7c698a65b040eaa228ae81b473",
+      "size_bytes": 1087884,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/cartilage_tibial_lateral.glb",
+      "role": "cartilage_tibial_lateral",
+      "runtime_load": true,
+      "sha256": "fbabd84ffd8e40783c89919fefc5514f4c1aba85d0310dda0747627cebeae3f7",
+      "size_bytes": 615436,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/cartilage_tibial_lateral.stl",
+      "role": "cartilage_tibial_lateral",
+      "runtime_load": false,
+      "sha256": "e0a7a7e587b13e08f54e4eb3359ff1eb3dab97a8a1eaa1ce38bb1d00e79c9036",
+      "size_bytes": 1278984,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/cartilage_tibial_medial.glb",
+      "role": "cartilage_tibial_medial",
+      "runtime_load": true,
+      "sha256": "44999a600c16628869502e9a76d3cb8e20d6a43a610008dcc8c81fc17b20a03b",
+      "size_bytes": 495476,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/cartilage_tibial_medial.stl",
+      "role": "cartilage_tibial_medial",
+      "runtime_load": false,
+      "sha256": "f345d52c7e3d8e85bedcd54ada32cb677e4a24de493151039c35a57cb86e0714",
+      "size_bytes": 1029084,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/fibula.glb",
+      "role": "fibula",
+      "runtime_load": true,
+      "sha256": "5a8210d2f0706f6e538fa16a8be56af680736f79fbd3d96a9187f5bba7f700f0",
+      "size_bytes": 184280,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/fibula.stl",
+      "role": "fibula",
+      "runtime_load": false,
+      "sha256": "335c555ec24c1c2c0ae7114daba1abd8b2784918df7ce4f2f6ec4edb33f86b05",
+      "size_bytes": 379284,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/lcl.glb",
+      "role": "lcl",
+      "runtime_load": true,
+      "sha256": "8881289d39082f3471cd1568fbed47aaed81dd03fdeb42862c988e121cbbaa48",
+      "size_bytes": 112804,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/lcl.stl",
+      "role": "lcl",
+      "runtime_load": false,
+      "sha256": "17ad17ab2f6f30070883a77faf2c2fbff2b053a568c308286177bcbef6ece9ad",
+      "size_bytes": 231984,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/mcl.glb",
+      "role": "mcl",
+      "runtime_load": true,
+      "sha256": "51b4db40c9c6cb20a5f46bf6bbc60fcc7566b012484a74a77250929d115e0be8",
+      "size_bytes": 468056,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/mcl.stl",
+      "role": "mcl",
+      "runtime_load": false,
+      "sha256": "f32b89e1ef4bd9c4d53f6612fa8ee178430288b787cf41e89bde53bb6e23fbd1",
+      "size_bytes": 972084,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/meniscus_lateral.glb",
+      "role": "meniscus_lateral",
+      "runtime_load": true,
+      "sha256": "ddbcd1e01ef337612b1e722604a3844405573000d96a3c920d3a5449da2fe5ed",
+      "size_bytes": 300284,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/meniscus_lateral.stl",
+      "role": "meniscus_lateral",
+      "runtime_load": false,
+      "sha256": "6fbe1309a758b39d970ec840585da26fb0640660670a6fc033745e5403b6f764",
+      "size_bytes": 622484,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/meniscus_medial.glb",
+      "role": "meniscus_medial",
+      "runtime_load": true,
+      "sha256": "cbd8395b1c3fa2aaa73cf50c2489b9da27536a075eb0b60726085f7bf25226f2",
+      "size_bytes": 281468,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/meniscus_medial.stl",
+      "role": "meniscus_medial",
+      "runtime_load": false,
+      "sha256": "eecaa1e6882e16f0e686cfbd7fd8ee2665d8c66259987f9d049fb1d9ca54ab5a",
+      "size_bytes": 583284,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/patella.glb",
+      "role": "patella",
+      "runtime_load": true,
+      "sha256": "20c704143b5c5919d50cbe5791e51b827761bd6c2935794e6df0c18f6f60b2a8",
+      "size_bytes": 416216,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/patella.stl",
+      "role": "patella",
+      "runtime_load": false,
+      "sha256": "312308db1c3d81e60f24832f8a9370530b4754a41907f89cfa320b8b6ec98764",
+      "size_bytes": 864084,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/patellar_ligament.glb",
+      "role": "patellar_ligament",
+      "runtime_load": true,
+      "sha256": "af7409e1fc7e3021577dc18f52c5f6597a515f4075763798d084ab0b10b4c54e",
+      "size_bytes": 303928,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/patellar_ligament.stl",
+      "role": "patellar_ligament",
+      "runtime_load": false,
+      "sha256": "f284b7da9e94a3ffa0b5b6de2ba2b5f5720f851909eeb72e888e1ddd829bd407",
+      "size_bytes": 630084,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/pcl.glb",
+      "role": "pcl",
+      "runtime_load": true,
+      "sha256": "7a123ad0b7a67210342bcff7b698e968139ad0af78dd05c41afa66414c7f1a29",
+      "size_bytes": 114244,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/pcl.stl",
+      "role": "pcl",
+      "runtime_load": false,
+      "sha256": "6b1e8237fb9b6f49712d2461376a8b0600fba654eacb5ef13241062567696888",
+      "size_bytes": 234984,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/layers/quadriceps_tendon.glb",
+      "role": "quadriceps_tendon",
+      "runtime_load": true,
+      "sha256": "08fa05838fb328d05012e90395b6cda5f61554917974613cc42615eca8b17ea4",
+      "size_bytes": 297640,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/layers/quadriceps_tendon.stl",
+      "role": "quadriceps_tendon",
+      "runtime_load": false,
+      "sha256": "ef3b800747239b7d085632271a254783ec4446164610712c667ac6d4a9f93bad",
+      "size_bytes": 615084,
+      "tier": "layers",
+      "visual_only": true
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": true,
+      "path": "meshes/lite/acl.glb",
+      "role": "acl",
+      "runtime_load": true,
+      "sha256": "d502ee91c65287aaa8a1b95c85515da6c4c3a5cb827ce11c394b9fb5ad3e7fec",
+      "size_bytes": 124192,
+      "tier": "lite",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": true,
+      "path": "meshes/lite/acl.stl",
+      "role": "acl",
+      "runtime_load": false,
+      "sha256": "6326ae79ac123bb4e2e280c7685c8bf3ead6123fe60b13e28b4a2229b5edbd6f",
+      "size_bytes": 200084,
+      "tier": "lite",
+      "visual_only": false
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": true,
+      "path": "meshes/lite/acl_stump_femoral.glb",
+      "role": "acl_stump_femoral",
+      "runtime_load": true,
+      "sha256": "a7993b4edb69f85c5feb1e759eda11a21f4ce30d33f20d75baafea925477c422",
+      "size_bytes": 56084,
+      "tier": "lite",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": true,
+      "path": "meshes/lite/acl_stump_femoral.stl",
+      "role": "acl_stump_femoral",
+      "runtime_load": false,
+      "sha256": "2b7b1559fa1819ef808fa34733154a5fa7c790cab2dd368e1164965a1fdfcaa4",
+      "size_bytes": 83584,
+      "tier": "lite",
+      "visual_only": false
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": true,
+      "path": "meshes/lite/acl_stump_tibial.glb",
+      "role": "acl_stump_tibial",
+      "runtime_load": true,
+      "sha256": "33637ff37c5d4bf063de5032ab3ac90ac3ca101059128f4deb63f794e4dde779",
+      "size_bytes": 84672,
+      "tier": "lite",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": true,
+      "path": "meshes/lite/acl_stump_tibial.stl",
+      "role": "acl_stump_tibial",
+      "runtime_load": false,
+      "sha256": "88e62b8e57a85634bbb90e74f95549878cfc3cd63d7cd132701cc6b33903c4c5",
+      "size_bytes": 131584,
+      "tier": "lite",
+      "visual_only": false
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/lite/femur.glb",
+      "role": "femur",
+      "runtime_load": true,
+      "sha256": "6ec41548e2ee97bcd818ec0c3340cb39b4e8d47654cb4b5bde33912ef2d715e8",
+      "size_bytes": 242428,
+      "tier": "lite",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/lite/femur.stl",
+      "role": "femur",
+      "runtime_load": false,
+      "sha256": "a725f129fbea613031a5d8f6ba004016a488ddd810201280cd70c0e4443fb4d4",
+      "size_bytes": 500084,
+      "tier": "lite",
+      "visual_only": false
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/lite/tibia.glb",
+      "role": "tibia",
+      "runtime_load": true,
+      "sha256": "4c6357930f8a2515aeba2802147224662f11124e793dd605757509f6263cabfd",
+      "size_bytes": 243396,
+      "tier": "lite",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/lite/tibia.stl",
+      "role": "tibia",
+      "runtime_load": false,
+      "sha256": "7eb730b720e5dcbbf4ca92426adf99e2c9fdce89711c083f08506da69d197474",
+      "size_bytes": 500084,
+      "tier": "lite",
+      "visual_only": false
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": true,
+      "path": "meshes/quality/acl.glb",
+      "role": "acl",
+      "runtime_load": true,
+      "sha256": "fa3f446de109c5560d2cd0b9eadb76206695ddf6fc514258fee4e71d50951443",
+      "size_bytes": 411936,
+      "tier": "quality",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": true,
+      "path": "meshes/quality/acl.stl",
+      "role": "acl",
+      "runtime_load": false,
+      "sha256": "178b1800622386a5202fa445ff9c858a866767b587b5e8618707fd051bd8c007",
+      "size_bytes": 675084,
+      "tier": "quality",
+      "visual_only": false
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": true,
+      "path": "meshes/quality/acl_stump_femoral.glb",
+      "role": "acl_stump_femoral",
+      "runtime_load": true,
+      "sha256": "b36051709a170988f4bb94e5defb965e8a41e2e078ad561b3745ec11c38da130",
+      "size_bytes": 188828,
+      "tier": "quality",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": true,
+      "path": "meshes/quality/acl_stump_femoral.stl",
+      "role": "acl_stump_femoral",
+      "runtime_load": false,
+      "sha256": "a34e8b71cb2f799baf156b8c1e92834f58a1f6ec4ba8e9717a85b6d794b259f2",
+      "size_bytes": 301084,
+      "tier": "quality",
+      "visual_only": false
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": true,
+      "path": "meshes/quality/acl_stump_tibial.glb",
+      "role": "acl_stump_tibial",
+      "runtime_load": true,
+      "sha256": "f4aa806600dc1a9807b36732fd9685708d3db405f062b1460f2eb5b0adb6d703",
+      "size_bytes": 242756,
+      "tier": "quality",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": true,
+      "path": "meshes/quality/acl_stump_tibial.stl",
+      "role": "acl_stump_tibial",
+      "runtime_load": false,
+      "sha256": "533cd36420a942e2cd61bae92b91578d11166dd5cac278abf20b4b9ae474cab1",
+      "size_bytes": 392284,
+      "tier": "quality",
+      "visual_only": false
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/quality/femur.glb",
+      "role": "femur",
+      "runtime_load": true,
+      "sha256": "95e74c8987e58b31b3aa19af08209175c0ef1857dd133be5666f80b03782b603",
+      "size_bytes": 723068,
+      "tier": "quality",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/quality/femur.stl",
+      "role": "femur",
+      "runtime_load": false,
+      "sha256": "ba5db6399eae5afa89c6d4efc0f03d09affb9c3e1eb35e012253bd9a3d7616e2",
+      "size_bytes": 1500084,
+      "tier": "quality",
+      "visual_only": false
+    },
+    {
+      "format": "glb",
+      "length": "m",
+      "load_path_member": false,
+      "path": "meshes/quality/tibia.glb",
+      "role": "tibia",
+      "runtime_load": true,
+      "sha256": "788196a4f6e4ec58fd21045149aa09eefb488d5429194e9cad17f198d7670362",
+      "size_bytes": 724460,
+      "tier": "quality",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/quality/tibia.stl",
+      "role": "tibia",
+      "runtime_load": false,
+      "sha256": "3ef783e7ced7a5070becdd5a67d2951d42a5438e38687f4d7b9723e81916a349",
+      "size_bytes": 1500084,
+      "tier": "quality",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": true,
+      "path": "meshes/source_res/acl.stl",
+      "role": "acl",
+      "runtime_load": false,
+      "sha256": "178b1800622386a5202fa445ff9c858a866767b587b5e8618707fd051bd8c007",
+      "size_bytes": 675084,
+      "tier": "source_res",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": true,
+      "path": "meshes/source_res/acl_stump_femoral.stl",
+      "role": "acl_stump_femoral",
+      "runtime_load": false,
+      "sha256": "a34e8b71cb2f799baf156b8c1e92834f58a1f6ec4ba8e9717a85b6d794b259f2",
+      "size_bytes": 301084,
+      "tier": "source_res",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": true,
+      "path": "meshes/source_res/acl_stump_tibial.stl",
+      "role": "acl_stump_tibial",
+      "runtime_load": false,
+      "sha256": "533cd36420a942e2cd61bae92b91578d11166dd5cac278abf20b4b9ae474cab1",
+      "size_bytes": 392284,
+      "tier": "source_res",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/source_res/femur.stl",
+      "role": "femur",
+      "runtime_load": false,
+      "sha256": "43176dda5c733158a0c7a9241d82ea95febedde36ecd561a5dfe6c058b4daee2",
+      "size_bytes": 2016984,
+      "tier": "source_res",
+      "visual_only": false
+    },
+    {
+      "format": "stl",
+      "length": "mm",
+      "load_path_member": false,
+      "path": "meshes/source_res/tibia.stl",
+      "role": "tibia",
+      "runtime_load": false,
+      "sha256": "dcdb46983685ddef949d086da184ed3c31e5740929736f012fd83e5c1194c451",
+      "size_bytes": 2089884,
+      "tier": "source_res",
+      "visual_only": false
+    }
+  ],
+  "bio_f7_model_mode_enabled": false,
+  "bio_f7_reason": "Passive flexion is incompatible with isolated ACL anterior tension. Reserve optional BIO-F7 replay for compatible data.",
+  "canonical_geometry_format": "stl",
+  "coordinate_frame": {
+    "T_source_to_vbl": [
+      [
+        -0.0062546487633592385,
+        0.9999804394931167,
+        0.0,
+        7.1926412873652215
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        24.9345
+      ],
+      [
+        0.9999804394931167,
+        0.0062546487633594605,
+        0.0,
+        4.476575009009583
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "axes": {
+      "+X": "anterior",
+      "+Y": "proximal",
+      "+Z": "medial (subject right)"
+    },
+    "axis_residual": 4.186914221394516e-16,
+    "det": 0.9999999999999997,
+    "excluded_stretch": 1.016,
+    "handedness": "right_handed",
+    "inverse": [
+      [
+        -0.006254648763359462,
+        0.0,
+        0.9999804394931169,
+        -4.431499999999999
+      ],
+      [
+        0.999980439493117,
+        0.0,
+        0.00625464876335924,
+        -7.2204999999999995
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -24.9345
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "loadcurve_3": [
+      "0,1.0",
+      "1,1.016",
+      "2,1.016"
+    ],
+    "mirrored": false,
+    "origin_source_mm": [
+      -4.4315,
+      -7.2204999999999995,
+      -24.9345
+    ],
+    "orth_error": 5.086225156743695e-16,
+    "side": "left"
+  },
+  "default_tier": "quality",
+  "default_visible_roles_hint": [
+    "femur",
+    "tibia",
+    "acl"
+  ],
+  "documents": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "f6925b3c7a4a61951fefc115137d31a1efd6aa1bbd9bfd7741176811afd10d82",
+      "size_bytes": 1623
+    },
+    {
+      "path": "FREEZE_SIGNOFF.json",
+      "sha256": "191d1448ae1657a85c3fc22974f5648834a8ac0c07eef9a4d3a8c55f5e361116",
+      "size_bytes": 2132
+    },
+    {
+      "path": "LICENSES/CC-BY-4.0_EVIDENCE.md",
+      "sha256": "116f94cb3f8baa97bd867b965ee5e292b6127ff07e56d8d72760a56fb09edd2e",
+      "size_bytes": 245
+    },
+    {
+      "path": "LICENSES/acknowledgement.txt",
+      "sha256": "1d4253dde04eceaf7cb1538f51c2c62622a6c5aaf48a7248032b92441494463b",
+      "size_bytes": 759
+    },
+    {
+      "path": "LICENSES/license.txt",
+      "sha256": "d72918838b4adf30979d2a26c23837f0ca05185ba799a3a4fe1fe1b4c05b20b8",
+      "size_bytes": 485
+    },
+    {
+      "path": "landmarks.json",
+      "sha256": "00396b0250e3d4c3faa5cba9eba7e6d6a24bd6b98ef819f7f5ac0773a436af88",
+      "size_bytes": 33336
+    },
+    {
+      "path": "meta.json",
+      "sha256": "f39ebc955f0ee523c83e6887f0962116d9cffc54e5be8efaaf17cda5455b21c1",
+      "size_bytes": 24008
+    },
+    {
+      "path": "phase3_handoff_copy.json",
+      "sha256": "4eb6c50e8ca79a45194a11434c969cc70d476d1a492ce29dade1491f2c74d873",
+      "size_bytes": 22562
+    },
+    {
+      "path": "qa/DATA_PROVENANCE_AND_CHANGELOG.md",
+      "sha256": "b49d3248de292ce435b3504a6ed7cca46099130e998912d351823c788da592f7",
+      "size_bytes": 79406
+    },
+    {
+      "path": "qa/area_profile.png",
+      "sha256": "33789ecc858aba91f83172a9bc010d48d32866d816dc1dd343f808cdef1b530b",
+      "size_bytes": 306232
+    },
+    {
+      "path": "qa/contact.json",
+      "sha256": "8c29e311894d0020a1bbc7537ad152a0f9128456029d6e9a55ce2ad2094d9f54",
+      "size_bytes": 20261
+    },
+    {
+      "path": "qa/core_integration_report.json",
+      "sha256": "d348faa811cb7d1a2af4f64e189af73295a7e635acf5f75bc045c791a96915f1",
+      "size_bytes": 81865
+    },
+    {
+      "path": "qa/data_changelog.json",
+      "sha256": "d272c2f7ab4584550792ba95b301069aff97d520286002a6532bd0b3e9508d5e",
+      "size_bytes": 262464
+    },
+    {
+      "path": "qa/deviations.json",
+      "sha256": "d4e26a5de1db5c52b04aa1abdc383f8bac3fd2d9bf0d7a3d6cfde2892c8cf33c",
+      "size_bytes": 14729
+    },
+    {
+      "path": "qa/glb_checks.json",
+      "sha256": "f43cf5ac955376b337710e1fb71b6a4100826cd8784eae734bee061133decd85",
+      "size_bytes": 40544
+    },
+    {
+      "path": "qa/intersection_screen.json",
+      "sha256": "20384b2c602ed0892fc3994b9a90d650d8f8b09ff092eeace99c79eb31ed0fc8",
+      "size_bytes": 4151
+    },
+    {
+      "path": "qa/mesh_trace.json",
+      "sha256": "8481264e03e616ca5d320654650e30db73e46ec139fabcf37e7bf8c44aa0a4ef",
+      "size_bytes": 28235
+    },
+    {
+      "path": "qa/oi03_spec_comparison.json",
+      "sha256": "c413c39ba40ae86fd66eba36503b9d6bea90ed70065f379f7a2fec03d6d7d474",
+      "size_bytes": 4188
+    },
+    {
+      "path": "qa/oi03_spec_comparison.md",
+      "sha256": "f68b31db034c665fd6c15f1e666dd1aaf22cdf73c31b78cac1324025b74faf24",
+      "size_bytes": 2184
+    },
+    {
+      "path": "qa/visual_review/01_four_views_canonical.png",
+      "sha256": "183af6760e10f59e6003391a6498c9798a8ea3b8b6c10f8a417411a968b41df9",
+      "size_bytes": 1365021
+    },
+    {
+      "path": "qa/visual_review/02_anatomical_axes_canonical.png",
+      "sha256": "8ab645ea36f9d23575096b13132ca7d17840dd718ec9c4510a87833b12766453",
+      "size_bytes": 1008156
+    },
+    {
+      "path": "qa/visual_review/03_footprints_and_pull_direction.png",
+      "sha256": "ff06fa6c99d79f751959a1b829e04f6e2a936c9304c4966d6dd0213d598726c1",
+      "size_bytes": 382404
+    },
+    {
+      "path": "qa/visual_review/04_acl_centerline_and_slices.png",
+      "sha256": "259915c68e6a258d7a9c15ee2a862964e2ee35542983fffca02d36e11351533f",
+      "size_bytes": 383900
+    },
+    {
+      "path": "qa/visual_review/05_area_profile_and_Amin.png",
+      "sha256": "33789ecc858aba91f83172a9bc010d48d32866d816dc1dd343f808cdef1b530b",
+      "size_bytes": 306232
+    },
+    {
+      "path": "qa/visual_review/06_tier_deviation_maps.png",
+      "sha256": "961b44452d488f4b04bedbd6b1541cec78c044b26cffd8a57a5abe9bc1f11628",
+      "size_bytes": 914357
+    },
+    {
+      "path": "qa/visual_review/07_acl_rupture_stumps.png",
+      "sha256": "b9ef943cbcee3cdaff1a830c1646b3840efbce9d9f2c83914f092a9f4425bd8d",
+      "size_bytes": 553495
+    },
+    {
+      "path": "qa/visual_review/08_hero_realistic_3d_preview.png",
+      "sha256": "17aac98490043a894d7147fc93a7be0d72810044f321bd4db21a28cadc23fe42",
+      "size_bytes": 851889
+    },
+    {
+      "path": "qa/visual_review/camera_verification.json",
+      "sha256": "87b4019116cb14ebe615378651645944b58b83a194f8692928f39418a06b9b9d",
+      "size_bytes": 104938
+    },
+    {
+      "path": "qa/visual_review/complete_front.png",
+      "sha256": "22577a8461b545e6d36dac4e4e4c34a1aeac79ae0dbfcf3d1b89cd10a4858901",
+      "size_bytes": 434837
+    },
+    {
+      "path": "qa/visual_review/complete_rear.png",
+      "sha256": "201d02888656821746cd1be9313f9e38cd04c29cf062778f0455fcc4165a39c4",
+      "size_bytes": 444536
+    },
+    {
+      "path": "qa/visual_review/index.md",
+      "sha256": "4882fb78f16e1f4286893762ec210a43a88069331632e3f992e12fd9f0f67241",
+      "size_bytes": 2544
+    },
+    {
+      "path": "qa/visual_review/isolated.png",
+      "sha256": "4e7503fe98696801116743206b1778d1c42da7be0202d5f2c3b5e38185a27708",
+      "size_bytes": 360083
+    },
+    {
+      "path": "qa/visual_review/rupture_front.png",
+      "sha256": "d3fba70bcf02219b3d9edae608241c5dbf1cbf2ce3567e219fc6a854bd7919ba",
+      "size_bytes": 216365
+    },
+    {
+      "path": "qa/visual_review/rupture_rear.png",
+      "sha256": "eaf1aa6982bb7195137f034b02f9ff6d7f1b1e8991f6423617006d4242ed7a4b",
+      "size_bytes": 215785
+    },
+    {
+      "path": "qa/visual_review/visual_quality_review.json",
+      "sha256": "5cd2e2c14d4aba8606bbdbccd05fd0d8176fb7d9f733c4bd6743a8b85d7e27a2",
+      "size_bytes": 17728
+    }
+  ],
+  "freeze_signoff": "FREEZE_SIGNOFF.json",
+  "frozen": true,
+  "glb_to_canonical_mm": 1000,
+  "hash_scope": {
+    "algorithm": "SHA-256 of canonical UTF-8 JSON inventory sorted by POSIX path, keys sorted, no whitespace or ASCII escaping. Separate file hashes in docs/Phase2_Release.md.",
+    "excluded": [
+      "manifest.json",
+      "qa/validation_report.json"
+    ]
+  },
+  "inventory": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "f6925b3c7a4a61951fefc115137d31a1efd6aa1bbd9bfd7741176811afd10d82",
+      "size_bytes": 1623
+    },
+    {
+      "path": "FREEZE_SIGNOFF.json",
+      "sha256": "191d1448ae1657a85c3fc22974f5648834a8ac0c07eef9a4d3a8c55f5e361116",
+      "size_bytes": 2132
+    },
+    {
+      "path": "LICENSES/CC-BY-4.0_EVIDENCE.md",
+      "sha256": "116f94cb3f8baa97bd867b965ee5e292b6127ff07e56d8d72760a56fb09edd2e",
+      "size_bytes": 245
+    },
+    {
+      "path": "LICENSES/acknowledgement.txt",
+      "sha256": "1d4253dde04eceaf7cb1538f51c2c62622a6c5aaf48a7248032b92441494463b",
+      "size_bytes": 759
+    },
+    {
+      "path": "LICENSES/license.txt",
+      "sha256": "d72918838b4adf30979d2a26c23837f0ca05185ba799a3a4fe1fe1b4c05b20b8",
+      "size_bytes": 485
+    },
+    {
+      "path": "landmarks.json",
+      "sha256": "00396b0250e3d4c3faa5cba9eba7e6d6a24bd6b98ef819f7f5ac0773a436af88",
+      "size_bytes": 33336
+    },
+    {
+      "path": "meshes/layers/cartilage_femoral.glb",
+      "sha256": "29f99e1bd8334e6494d168d7685ad031ccbdba8ea97f58e0a0048f71bd61b320",
+      "size_bytes": 981316
+    },
+    {
+      "path": "meshes/layers/cartilage_femoral.stl",
+      "sha256": "7d95bd2483c73dcc159c8de1d1962dd8400b2d59e8c9278506366f3c9378ffc5",
+      "size_bytes": 2041284
+    },
+    {
+      "path": "meshes/layers/cartilage_patellar.glb",
+      "sha256": "ec7736191374a0117af67443e1a0499d418500eac02b27bd9b8787d48419074a",
+      "size_bytes": 523680
+    },
+    {
+      "path": "meshes/layers/cartilage_patellar.stl",
+      "sha256": "92a021d83526c1d55f3a72ca625ad7caf9f14c7c698a65b040eaa228ae81b473",
+      "size_bytes": 1087884
+    },
+    {
+      "path": "meshes/layers/cartilage_tibial_lateral.glb",
+      "sha256": "fbabd84ffd8e40783c89919fefc5514f4c1aba85d0310dda0747627cebeae3f7",
+      "size_bytes": 615436
+    },
+    {
+      "path": "meshes/layers/cartilage_tibial_lateral.stl",
+      "sha256": "e0a7a7e587b13e08f54e4eb3359ff1eb3dab97a8a1eaa1ce38bb1d00e79c9036",
+      "size_bytes": 1278984
+    },
+    {
+      "path": "meshes/layers/cartilage_tibial_medial.glb",
+      "sha256": "44999a600c16628869502e9a76d3cb8e20d6a43a610008dcc8c81fc17b20a03b",
+      "size_bytes": 495476
+    },
+    {
+      "path": "meshes/layers/cartilage_tibial_medial.stl",
+      "sha256": "f345d52c7e3d8e85bedcd54ada32cb677e4a24de493151039c35a57cb86e0714",
+      "size_bytes": 1029084
+    },
+    {
+      "path": "meshes/layers/fibula.glb",
+      "sha256": "5a8210d2f0706f6e538fa16a8be56af680736f79fbd3d96a9187f5bba7f700f0",
+      "size_bytes": 184280
+    },
+    {
+      "path": "meshes/layers/fibula.stl",
+      "sha256": "335c555ec24c1c2c0ae7114daba1abd8b2784918df7ce4f2f6ec4edb33f86b05",
+      "size_bytes": 379284
+    },
+    {
+      "path": "meshes/layers/lcl.glb",
+      "sha256": "8881289d39082f3471cd1568fbed47aaed81dd03fdeb42862c988e121cbbaa48",
+      "size_bytes": 112804
+    },
+    {
+      "path": "meshes/layers/lcl.stl",
+      "sha256": "17ad17ab2f6f30070883a77faf2c2fbff2b053a568c308286177bcbef6ece9ad",
+      "size_bytes": 231984
+    },
+    {
+      "path": "meshes/layers/mcl.glb",
+      "sha256": "51b4db40c9c6cb20a5f46bf6bbc60fcc7566b012484a74a77250929d115e0be8",
+      "size_bytes": 468056
+    },
+    {
+      "path": "meshes/layers/mcl.stl",
+      "sha256": "f32b89e1ef4bd9c4d53f6612fa8ee178430288b787cf41e89bde53bb6e23fbd1",
+      "size_bytes": 972084
+    },
+    {
+      "path": "meshes/layers/meniscus_lateral.glb",
+      "sha256": "ddbcd1e01ef337612b1e722604a3844405573000d96a3c920d3a5449da2fe5ed",
+      "size_bytes": 300284
+    },
+    {
+      "path": "meshes/layers/meniscus_lateral.stl",
+      "sha256": "6fbe1309a758b39d970ec840585da26fb0640660670a6fc033745e5403b6f764",
+      "size_bytes": 622484
+    },
+    {
+      "path": "meshes/layers/meniscus_medial.glb",
+      "sha256": "cbd8395b1c3fa2aaa73cf50c2489b9da27536a075eb0b60726085f7bf25226f2",
+      "size_bytes": 281468
+    },
+    {
+      "path": "meshes/layers/meniscus_medial.stl",
+      "sha256": "eecaa1e6882e16f0e686cfbd7fd8ee2665d8c66259987f9d049fb1d9ca54ab5a",
+      "size_bytes": 583284
+    },
+    {
+      "path": "meshes/layers/patella.glb",
+      "sha256": "20c704143b5c5919d50cbe5791e51b827761bd6c2935794e6df0c18f6f60b2a8",
+      "size_bytes": 416216
+    },
+    {
+      "path": "meshes/layers/patella.stl",
+      "sha256": "312308db1c3d81e60f24832f8a9370530b4754a41907f89cfa320b8b6ec98764",
+      "size_bytes": 864084
+    },
+    {
+      "path": "meshes/layers/patellar_ligament.glb",
+      "sha256": "af7409e1fc7e3021577dc18f52c5f6597a515f4075763798d084ab0b10b4c54e",
+      "size_bytes": 303928
+    },
+    {
+      "path": "meshes/layers/patellar_ligament.stl",
+      "sha256": "f284b7da9e94a3ffa0b5b6de2ba2b5f5720f851909eeb72e888e1ddd829bd407",
+      "size_bytes": 630084
+    },
+    {
+      "path": "meshes/layers/pcl.glb",
+      "sha256": "7a123ad0b7a67210342bcff7b698e968139ad0af78dd05c41afa66414c7f1a29",
+      "size_bytes": 114244
+    },
+    {
+      "path": "meshes/layers/pcl.stl",
+      "sha256": "6b1e8237fb9b6f49712d2461376a8b0600fba654eacb5ef13241062567696888",
+      "size_bytes": 234984
+    },
+    {
+      "path": "meshes/layers/quadriceps_tendon.glb",
+      "sha256": "08fa05838fb328d05012e90395b6cda5f61554917974613cc42615eca8b17ea4",
+      "size_bytes": 297640
+    },
+    {
+      "path": "meshes/layers/quadriceps_tendon.stl",
+      "sha256": "ef3b800747239b7d085632271a254783ec4446164610712c667ac6d4a9f93bad",
+      "size_bytes": 615084
+    },
+    {
+      "path": "meshes/lite/acl.glb",
+      "sha256": "d502ee91c65287aaa8a1b95c85515da6c4c3a5cb827ce11c394b9fb5ad3e7fec",
+      "size_bytes": 124192
+    },
+    {
+      "path": "meshes/lite/acl.stl",
+      "sha256": "6326ae79ac123bb4e2e280c7685c8bf3ead6123fe60b13e28b4a2229b5edbd6f",
+      "size_bytes": 200084
+    },
+    {
+      "path": "meshes/lite/acl_stump_femoral.glb",
+      "sha256": "a7993b4edb69f85c5feb1e759eda11a21f4ce30d33f20d75baafea925477c422",
+      "size_bytes": 56084
+    },
+    {
+      "path": "meshes/lite/acl_stump_femoral.stl",
+      "sha256": "2b7b1559fa1819ef808fa34733154a5fa7c790cab2dd368e1164965a1fdfcaa4",
+      "size_bytes": 83584
+    },
+    {
+      "path": "meshes/lite/acl_stump_tibial.glb",
+      "sha256": "33637ff37c5d4bf063de5032ab3ac90ac3ca101059128f4deb63f794e4dde779",
+      "size_bytes": 84672
+    },
+    {
+      "path": "meshes/lite/acl_stump_tibial.stl",
+      "sha256": "88e62b8e57a85634bbb90e74f95549878cfc3cd63d7cd132701cc6b33903c4c5",
+      "size_bytes": 131584
+    },
+    {
+      "path": "meshes/lite/femur.glb",
+      "sha256": "6ec41548e2ee97bcd818ec0c3340cb39b4e8d47654cb4b5bde33912ef2d715e8",
+      "size_bytes": 242428
+    },
+    {
+      "path": "meshes/lite/femur.stl",
+      "sha256": "a725f129fbea613031a5d8f6ba004016a488ddd810201280cd70c0e4443fb4d4",
+      "size_bytes": 500084
+    },
+    {
+      "path": "meshes/lite/tibia.glb",
+      "sha256": "4c6357930f8a2515aeba2802147224662f11124e793dd605757509f6263cabfd",
+      "size_bytes": 243396
+    },
+    {
+      "path": "meshes/lite/tibia.stl",
+      "sha256": "7eb730b720e5dcbbf4ca92426adf99e2c9fdce89711c083f08506da69d197474",
+      "size_bytes": 500084
+    },
+    {
+      "path": "meshes/quality/acl.glb",
+      "sha256": "fa3f446de109c5560d2cd0b9eadb76206695ddf6fc514258fee4e71d50951443",
+      "size_bytes": 411936
+    },
+    {
+      "path": "meshes/quality/acl.stl",
+      "sha256": "178b1800622386a5202fa445ff9c858a866767b587b5e8618707fd051bd8c007",
+      "size_bytes": 675084
+    },
+    {
+      "path": "meshes/quality/acl_stump_femoral.glb",
+      "sha256": "b36051709a170988f4bb94e5defb965e8a41e2e078ad561b3745ec11c38da130",
+      "size_bytes": 188828
+    },
+    {
+      "path": "meshes/quality/acl_stump_femoral.stl",
+      "sha256": "a34e8b71cb2f799baf156b8c1e92834f58a1f6ec4ba8e9717a85b6d794b259f2",
+      "size_bytes": 301084
+    },
+    {
+      "path": "meshes/quality/acl_stump_tibial.glb",
+      "sha256": "f4aa806600dc1a9807b36732fd9685708d3db405f062b1460f2eb5b0adb6d703",
+      "size_bytes": 242756
+    },
+    {
+      "path": "meshes/quality/acl_stump_tibial.stl",
+      "sha256": "533cd36420a942e2cd61bae92b91578d11166dd5cac278abf20b4b9ae474cab1",
+      "size_bytes": 392284
+    },
+    {
+      "path": "meshes/quality/femur.glb",
+      "sha256": "95e74c8987e58b31b3aa19af08209175c0ef1857dd133be5666f80b03782b603",
+      "size_bytes": 723068
+    },
+    {
+      "path": "meshes/quality/femur.stl",
+      "sha256": "ba5db6399eae5afa89c6d4efc0f03d09affb9c3e1eb35e012253bd9a3d7616e2",
+      "size_bytes": 1500084
+    },
+    {
+      "path": "meshes/quality/tibia.glb",
+      "sha256": "788196a4f6e4ec58fd21045149aa09eefb488d5429194e9cad17f198d7670362",
+      "size_bytes": 724460
+    },
+    {
+      "path": "meshes/quality/tibia.stl",
+      "sha256": "3ef783e7ced7a5070becdd5a67d2951d42a5438e38687f4d7b9723e81916a349",
+      "size_bytes": 1500084
+    },
+    {
+      "path": "meshes/source_res/acl.stl",
+      "sha256": "178b1800622386a5202fa445ff9c858a866767b587b5e8618707fd051bd8c007",
+      "size_bytes": 675084
+    },
+    {
+      "path": "meshes/source_res/acl_stump_femoral.stl",
+      "sha256": "a34e8b71cb2f799baf156b8c1e92834f58a1f6ec4ba8e9717a85b6d794b259f2",
+      "size_bytes": 301084
+    },
+    {
+      "path": "meshes/source_res/acl_stump_tibial.stl",
+      "sha256": "533cd36420a942e2cd61bae92b91578d11166dd5cac278abf20b4b9ae474cab1",
+      "size_bytes": 392284
+    },
+    {
+      "path": "meshes/source_res/femur.stl",
+      "sha256": "43176dda5c733158a0c7a9241d82ea95febedde36ecd561a5dfe6c058b4daee2",
+      "size_bytes": 2016984
+    },
+    {
+      "path": "meshes/source_res/tibia.stl",
+      "sha256": "dcdb46983685ddef949d086da184ed3c31e5740929736f012fd83e5c1194c451",
+      "size_bytes": 2089884
+    },
+    {
+      "path": "meta.json",
+      "sha256": "f39ebc955f0ee523c83e6887f0962116d9cffc54e5be8efaaf17cda5455b21c1",
+      "size_bytes": 24008
+    },
+    {
+      "path": "phase3_handoff_copy.json",
+      "sha256": "4eb6c50e8ca79a45194a11434c969cc70d476d1a492ce29dade1491f2c74d873",
+      "size_bytes": 22562
+    },
+    {
+      "path": "qa/DATA_PROVENANCE_AND_CHANGELOG.md",
+      "sha256": "b49d3248de292ce435b3504a6ed7cca46099130e998912d351823c788da592f7",
+      "size_bytes": 79406
+    },
+    {
+      "path": "qa/area_profile.png",
+      "sha256": "33789ecc858aba91f83172a9bc010d48d32866d816dc1dd343f808cdef1b530b",
+      "size_bytes": 306232
+    },
+    {
+      "path": "qa/contact.json",
+      "sha256": "8c29e311894d0020a1bbc7537ad152a0f9128456029d6e9a55ce2ad2094d9f54",
+      "size_bytes": 20261
+    },
+    {
+      "path": "qa/core_integration_report.json",
+      "sha256": "d348faa811cb7d1a2af4f64e189af73295a7e635acf5f75bc045c791a96915f1",
+      "size_bytes": 81865
+    },
+    {
+      "path": "qa/data_changelog.json",
+      "sha256": "d272c2f7ab4584550792ba95b301069aff97d520286002a6532bd0b3e9508d5e",
+      "size_bytes": 262464
+    },
+    {
+      "path": "qa/deviations.json",
+      "sha256": "d4e26a5de1db5c52b04aa1abdc383f8bac3fd2d9bf0d7a3d6cfde2892c8cf33c",
+      "size_bytes": 14729
+    },
+    {
+      "path": "qa/glb_checks.json",
+      "sha256": "f43cf5ac955376b337710e1fb71b6a4100826cd8784eae734bee061133decd85",
+      "size_bytes": 40544
+    },
+    {
+      "path": "qa/intersection_screen.json",
+      "sha256": "20384b2c602ed0892fc3994b9a90d650d8f8b09ff092eeace99c79eb31ed0fc8",
+      "size_bytes": 4151
+    },
+    {
+      "path": "qa/mesh_trace.json",
+      "sha256": "8481264e03e616ca5d320654650e30db73e46ec139fabcf37e7bf8c44aa0a4ef",
+      "size_bytes": 28235
+    },
+    {
+      "path": "qa/oi03_spec_comparison.json",
+      "sha256": "c413c39ba40ae86fd66eba36503b9d6bea90ed70065f379f7a2fec03d6d7d474",
+      "size_bytes": 4188
+    },
+    {
+      "path": "qa/oi03_spec_comparison.md",
+      "sha256": "f68b31db034c665fd6c15f1e666dd1aaf22cdf73c31b78cac1324025b74faf24",
+      "size_bytes": 2184
+    },
+    {
+      "path": "qa/visual_review/01_four_views_canonical.png",
+      "sha256": "183af6760e10f59e6003391a6498c9798a8ea3b8b6c10f8a417411a968b41df9",
+      "size_bytes": 1365021
+    },
+    {
+      "path": "qa/visual_review/02_anatomical_axes_canonical.png",
+      "sha256": "8ab645ea36f9d23575096b13132ca7d17840dd718ec9c4510a87833b12766453",
+      "size_bytes": 1008156
+    },
+    {
+      "path": "qa/visual_review/03_footprints_and_pull_direction.png",
+      "sha256": "ff06fa6c99d79f751959a1b829e04f6e2a936c9304c4966d6dd0213d598726c1",
+      "size_bytes": 382404
+    },
+    {
+      "path": "qa/visual_review/04_acl_centerline_and_slices.png",
+      "sha256": "259915c68e6a258d7a9c15ee2a862964e2ee35542983fffca02d36e11351533f",
+      "size_bytes": 383900
+    },
+    {
+      "path": "qa/visual_review/05_area_profile_and_Amin.png",
+      "sha256": "33789ecc858aba91f83172a9bc010d48d32866d816dc1dd343f808cdef1b530b",
+      "size_bytes": 306232
+    },
+    {
+      "path": "qa/visual_review/06_tier_deviation_maps.png",
+      "sha256": "961b44452d488f4b04bedbd6b1541cec78c044b26cffd8a57a5abe9bc1f11628",
+      "size_bytes": 914357
+    },
+    {
+      "path": "qa/visual_review/07_acl_rupture_stumps.png",
+      "sha256": "b9ef943cbcee3cdaff1a830c1646b3840efbce9d9f2c83914f092a9f4425bd8d",
+      "size_bytes": 553495
+    },
+    {
+      "path": "qa/visual_review/08_hero_realistic_3d_preview.png",
+      "sha256": "17aac98490043a894d7147fc93a7be0d72810044f321bd4db21a28cadc23fe42",
+      "size_bytes": 851889
+    },
+    {
+      "path": "qa/visual_review/camera_verification.json",
+      "sha256": "87b4019116cb14ebe615378651645944b58b83a194f8692928f39418a06b9b9d",
+      "size_bytes": 104938
+    },
+    {
+      "path": "qa/visual_review/complete_front.png",
+      "sha256": "22577a8461b545e6d36dac4e4e4c34a1aeac79ae0dbfcf3d1b89cd10a4858901",
+      "size_bytes": 434837
+    },
+    {
+      "path": "qa/visual_review/complete_rear.png",
+      "sha256": "201d02888656821746cd1be9313f9e38cd04c29cf062778f0455fcc4165a39c4",
+      "size_bytes": 444536
+    },
+    {
+      "path": "qa/visual_review/index.md",
+      "sha256": "4882fb78f16e1f4286893762ec210a43a88069331632e3f992e12fd9f0f67241",
+      "size_bytes": 2544
+    },
+    {
+      "path": "qa/visual_review/isolated.png",
+      "sha256": "4e7503fe98696801116743206b1778d1c42da7be0202d5f2c3b5e38185a27708",
+      "size_bytes": 360083
+    },
+    {
+      "path": "qa/visual_review/oks003_complete_assembly_preview.glb",
+      "sha256": "41f36a4ce8594c0c11a6b5bede6aaf858aa2170689d6f8447c9055549c21b08c",
+      "size_bytes": 6949312
+    },
+    {
+      "path": "qa/visual_review/oks003_rupture_stumps_preview.glb",
+      "sha256": "db3c19e5ae78f238c27d6e570c0cd13870a4e668e30a2c2329d6768bc6bb5053",
+      "size_bytes": 1878128
+    },
+    {
+      "path": "qa/visual_review/rupture_front.png",
+      "sha256": "d3fba70bcf02219b3d9edae608241c5dbf1cbf2ce3567e219fc6a854bd7919ba",
+      "size_bytes": 216365
+    },
+    {
+      "path": "qa/visual_review/rupture_rear.png",
+      "sha256": "eaf1aa6982bb7195137f034b02f9ff6d7f1b1e8991f6423617006d4242ed7a4b",
+      "size_bytes": 215785
+    },
+    {
+      "path": "qa/visual_review/visual_quality_review.json",
+      "sha256": "5cd2e2c14d4aba8606bbdbccd05fd0d8176fb7d9f733c4bd6743a8b85d7e27a2",
+      "size_bytes": 17728
+    }
+  ],
+  "landmarks_summary": {
+    "A_mid_mm2": 36.52428845749394,
+    "A_min_mm2": 32.57505331332836,
+    "L0_mm": 33.40412014743605,
+    "LCL_gap_mm": {
+      "lite": 1.3713507940674177,
+      "quality": 1.3798599131421188,
+      "source_res": 1.379796385194643
+    },
+    "V_acl_mm3": 1508.9188241286531,
+    "V_stumps_mm3": [
+      554.8574715150711,
+      954.0613525547678
+    ],
+    "b_mm": 16.6452622193988,
+    "d_fail_mm": 19.74416753354191,
+    "pF_mm": [
+      -3.6187869034833806,
+      23.556524396451692,
+      -4.899221769957919
+    ],
+    "pT_mm": [
+      13.026475315915418,
+      -4.708797419069565,
+      1.4128358293369692
+    ],
+    "s_star": 0.37,
+    "theta_deg": 60.1124289703562,
+    "u_hat": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "license": {
+    "authors": "Snehal Chokhandre, Ariel Schwartz, Ellen Klonowski, Benjamin Landis, Ahmet Erdemir",
+    "dois": {
+      "data_in_brief_doi": {
+        "locator": "doc/Appendix.docx word/document.xml, all w:p including empty and table paragraphs, 1-based [1610]. P451 not reproduced by this enumeration.",
+        "provenance": "VERIFIED_IN_FILE",
+        "role": "2021 imaging and joint-mechanics data descriptor",
+        "value": "10.1016/j.dib.2021.106824"
+      },
+      "model_article_doi": {
+        "locator": "Crossref metadata checked 2026-12-17, https://doi.org/10.1007/s10439-022-03074-0",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "af9bc3ec94b5c0444a1ba54615fd49c518162389cd8346189af6d0cec2dd9924",
+        "registered_title": "Open Knee(s): A Free and Open Source Library of Specimen-Specific Models and Related Digital Assets for Finite Element Analysis of the Knee Joint",
+        "role": "Model-development publication, Annals of Biomedical Engineering 51 (2023), 10–23 (first online 2022)",
+        "value": "10.1007/s10439-022-03074-0"
+      },
+      "models_dataset_doi": {
+        "locator": "DataCite metadata checked 2026-12-17, https://doi.org/10.18735/b0zv-n395",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "2a6fbc192cb66cd4d2a5fb980a133a9944356bb658e397e5a035ce5cb04019e3",
+        "registered_title": "OKS models",
+        "role": "2022 Open Knee(s) models and derivative assets dataset",
+        "value": "10.18735/b0zv-n395"
+      },
+      "raw_archive_optional_doi": {
+        "locator": "DataCite metadata checked 2026-12-17, https://doi.org/10.18735/4e78-1311",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "5e865f3213790cb88c8c4d74dcaf00200ea3129e3807f95fd08a2c92d2c5adea",
+        "registered_title": "Open Knee(s): Virtual Biomechanical Representations of the Knee Joint",
+        "role": "Additional raw imaging and joint-mechanics archive reference (credited separately)",
+        "value": "10.18735/4e78-1311"
+      }
+    },
+    "grants": [
+      "R01GM104139",
+      "R01EB024573",
+      "R01EB025212"
+    ],
+    "source_version": "Open Knee(s) oks003 • local archive snapshot SHA-256 67450092b20876dd600c63e512dccb8e6861a51fd654724d422e1bf78530a257",
+    "spdx": "CC-BY-4.0"
+  },
+  "package_version": "1.0.0",
+  "payload_digest": "3f5d1d3aadef605e0819b85657fc665c031ab3462f907eac7c7c096f8b6627fa",
+  "pending_review": [],
+  "phase3_handoff_copy_ref": "phase3_handoff_copy.json",
+  "phase3_hints": {
+    "about_intended_use_text": "LAB-01 is an educational and research simulation. It is not a medical device and is not for clinical diagnosis or surgical planning.",
+    "acl_bundle_representation": "single_unified_band",
+    "acl_initial_stretch_policy": "start_unloaded_at_L0_exclude_source_febio_1_016",
+    "acl_rupture_mesh_strategy": "presplit_watertight_stumps_primary_with_intact_acl",
+    "allow_fmc_micro_repair_5um": true,
+    "anatomical_pose_v1": "mri_reference_pose_1dof_anterior",
+    "anatomical_side": "left",
+    "bio_f7_model_mode_enabled": false,
+    "bio_f7_reason": "Passive flexion is incompatible with isolated ACL anterior tension. Reserve optional BIO-F7 replay for compatible data.",
+    "camera_controls": [
+      "Anterior",
+      "Posterior",
+      "Medial",
+      "Lateral",
+      "Reset"
+    ],
+    "contact": "Straight ACL may penetrate the femoral roof. Transparency only aids visibility. See qa/contact.json.",
+    "contact_limitation_notice": "Contact not modelled",
+    "contact_warning": {
+      "explanation": "The straight ACL path can overlap the femoral roof. This is a drawing simplification, not real tissue penetrating bone.",
+      "label": "Contact not modelled",
+      "visibility": "Always visible during loading, including fullscreen."
+    },
+    "contextual_badges": [
+      "Left knee",
+      "Contact not modelled",
+      "Parametric sensitivity mode",
+      "Progressive fibre failure (damage)",
+      "Ruptured",
+      "teaching assumption",
+      "slow motion – visual approximation",
+      "MPa"
+    ],
+    "default_bone_opacity_hint": 0.35,
+    "default_visible_roles_hint": [
+      "femur",
+      "tibia",
+      "acl"
+    ],
+    "deferred_visual_effects": {
+      "5A": "Phase 3 only. Use shading for irregular cap appearance. Label it a visual approximation. Preserve closed geometry and calculations.",
+      "5B": "Optional progressive fraying shader near s* = 0.37 as D approaches 1. Label as a visual approximation. Until implemented, use torn outline."
+    },
+    "dois": {
+      "data_in_brief_doi": {
+        "locator": "doc/Appendix.docx word/document.xml, all w:p including empty and table paragraphs, 1-based [1610]. P451 not reproduced by this enumeration.",
+        "provenance": "VERIFIED_IN_FILE",
+        "role": "2021 imaging and joint-mechanics data descriptor",
+        "value": "10.1016/j.dib.2021.106824"
+      },
+      "model_article_doi": {
+        "locator": "Crossref metadata checked 2026-12-17, https://doi.org/10.1007/s10439-022-03074-0",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "af9bc3ec94b5c0444a1ba54615fd49c518162389cd8346189af6d0cec2dd9924",
+        "registered_title": "Open Knee(s): A Free and Open Source Library of Specimen-Specific Models and Related Digital Assets for Finite Element Analysis of the Knee Joint",
+        "role": "Model-development publication, Annals of Biomedical Engineering 51 (2023), 10–23 (first online 2022)",
+        "value": "10.1007/s10439-022-03074-0"
+      },
+      "models_dataset_doi": {
+        "locator": "DataCite metadata checked 2026-12-17, https://doi.org/10.18735/b0zv-n395",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "2a6fbc192cb66cd4d2a5fb980a133a9944356bb658e397e5a035ce5cb04019e3",
+        "registered_title": "OKS models",
+        "role": "2022 Open Knee(s) models and derivative assets dataset",
+        "value": "10.18735/b0zv-n395"
+      },
+      "raw_archive_optional_doi": {
+        "locator": "DataCite metadata checked 2026-12-17, https://doi.org/10.18735/4e78-1311",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "5e865f3213790cb88c8c4d74dcaf00200ea3129e3807f95fd08a2c92d2c5adea",
+        "registered_title": "Open Knee(s): Virtual Biomechanical Representations of the Knee Joint",
+        "role": "Additional raw imaging and joint-mechanics archive reference (credited separately)",
+        "value": "10.18735/4e78-1311"
+      }
+    },
+    "export_optional_layers_glb": true,
+    "git_commit_source_res": true,
+    "include_13_optional_layers": true,
+    "landmark_legend": {
+      "pF": "Femoral attachment",
+      "pT": "Tibial attachment",
+      "s*": "Minimum-area split",
+      "û": "Anterior pull axis"
+    },
+    "license_spdx": "CC-BY-4.0",
+    "local_radial_narrowing_max_pct": 15,
+    "material_constants_provenance": "reference_derived_effective_teaching_constants_woo_1991",
+    "material_modes": {
+      "anatomy": "Atlas v1 PBR. Opaque / Translucent bone toggle.",
+      "rupture": "Neutral #999999 plus torn-edge outline, icon and Ruptured text outside the stress scale.",
+      "stress": "Replace ACL PBR with unlit opaque plasma in MPa. No tint, lighting, AO or tone mapping. Fixed labelled ticks, zone hatching and independent symbols."
+    },
+    "mirrored": false,
+    "narrowing": "Illustration only. Preserve engineering area, use Eq 6 with up to 15% radial narrowing and clamp the attachments.",
+    "normalization": "Convert decoded world positions from metres to mm exactly once at import. Identity nodes, common origin, no recentering, mirroring, axis change or subsequent scaling. Bake positions in a private rest buffer. Transform normals by inverse transpose and normalize. Preserve indices and winding. No scaled parent, tier or cache reconversion. Standalone viewers use original metres.",
+    "optional_layers": "Anatomical context only. No load. Hide all 13 at d > 0. Restore prior choices at d = 0 without resetting damage or undoing a latched rupture.",
+    "optional_layers_motion_policy": "auto_hide_all_when_d_gt_0",
+    "optional_layers_ui_groups": [
+      "Other Ligaments",
+      "Menisci",
+      "Articular Cartilage",
+      "Adjacent Bones & Extensor Mechanism"
+    ],
+    "parametric_edit_policy": {
+      "badge_text": "Parametric sensitivity mode",
+      "edited_L0_phase3_contract": "Keep source 3D anatomy unchanged; d=0 remains unloaded; specify analytical-to-visual mapping in Phase 3; never present an edited numerical L0 as measured inter-centroid distance. Keep L0 edits disabled until PT has reviewed the visual mapping. See the RC2 review notes.",
+      "native_As_immutable": true,
+      "scaled_As_formula": "A_user(s) = A_native(s) * (A_user / A_mid_mm2)"
+    },
+    "performance_claim_wording": "target_pending_phase3_4_windows_benchmarking",
+    "persistent_screen_caption": "Isolated-ACL tensile experiment — displacements are not clinical Lachman values.",
+    "persistent_side_label": "Left knee",
+    "pf_pt_primary_method": "feb_surface_area_weighted",
+    "phase3_visual_hints": {
+      "camera": "Orthographic, back [1,0.21,-0.76] normalized. 500 mm to target, clipping 100–900 mm, fit span × 1.095. Actual framing in qa/visual_review/camera_verification.json.",
+      "color": "sRGB to linear PBR factors. Stress uses Matplotlib plasma 256, clamp sigma/ceiling to [0,1]. Convert LUT sRGB to linear and output sRGB once. QA uses equivalent unlit display bytes.",
+      "enable_3d_landmark_overlay_toggle": true,
+      "initial_3d_landmark_overlay_visible": true,
+      "initial_camera_view": "anterolateral_3_4",
+      "lights": {
+        "background": "#EBEFF2",
+        "camera_relative_position_intensity": [
+          [
+            [
+              -0.6,
+              0.9,
+              1
+            ],
+            1.8375000000000001
+          ],
+          [
+            [
+              0.8,
+              0.25,
+              0.5
+            ],
+            0.5950000000000001
+          ],
+          [
+            [
+              0.25,
+              0.7,
+              -0.7
+            ],
+            2.0124999999999997
+          ],
+          [
+            [
+              -0.4,
+              -0.8,
+              0.3
+            ],
+            0.455
+          ]
+        ]
+      },
+      "materials": {
+        "AO": false,
+        "final_factors": "qa/glb_checks.json#/results",
+        "modes": {
+          "anatomy": "Atlas v1 PBR. Opaque / Translucent bone toggle.",
+          "rupture": "Neutral #999999 plus torn-edge outline, icon and Ruptured text outside the stress scale.",
+          "stress": "Replace ACL PBR with unlit opaque plasma in MPa. No tint, lighting, AO or tone mapping. Fixed labelled ticks, zone hatching and independent symbols."
+        },
+        "opacity": 0.35,
+        "palette": [
+          {
+            "metallic": 0,
+            "roughness": 0.58,
+            "srgb": "#EDE3D0",
+            "tissue": "Ivory"
+          },
+          {
+            "metallic": 0,
+            "roughness": 0.42,
+            "srgb": "#E4CBB8",
+            "tissue": "Collagen"
+          },
+          {
+            "metallic": 0,
+            "roughness": 0.46,
+            "srgb": "#DBC7B2",
+            "tissue": "Ligament"
+          },
+          {
+            "metallic": 0,
+            "roughness": 0.38,
+            "srgb": "#DCC4A4",
+            "tissue": "Meniscus"
+          },
+          {
+            "metallic": 0,
+            "roughness": 0.3,
+            "srgb": "#DCE7E6",
+            "tissue": "Cartilage"
+          },
+          {
+            "metallic": 0,
+            "roughness": 0.44,
+            "srgb": "#E5D8C6",
+            "tissue": "Extensor"
+          }
+        ],
+        "profile": "Atlas v1"
+      },
+      "scale_max_MPa": 60.54668760580921,
+      "stress_colormap": "plasma",
+      "transparency": "VTK depth peeling and separate ACL data pass tested. In Three.js test opaque depth writing first, sorted transparent bone pass with depth test and depthWrite off, separate data overlay. Validate overlap and use order-independent compositing if necessary. Three.js pending."
+    },
+    "preserve_native_lcl_gap": true,
+    "reference_addendum": {
+      "corrected_pass": 54,
+      "csv_sha256": "11cc1821a6985752c11648e8d6408b925a6c4c91c9e108e2dc8a630d09877789",
+      "decimal_precision": 80,
+      "id": "T9-2026-12-17",
+      "original_pass": 50,
+      "published_sha256": "ac4279ca4cee63c65dc2949d9304ce7a19c096baf9115f41421ee4b0fa62686e",
+      "scope": "RC2 review reference only. Root v1.1 is preserved."
+    },
+    "review_basis": {
+      "approved": 21,
+      "conditional": [
+        "2D",
+        "5A",
+        "6B",
+        "8C",
+        "9B",
+        "10",
+        "T9",
+        "SPEC"
+      ],
+      "packet": "PT-R1-20261215-d18368d8cdf0",
+      "reviewed_version": "1.0.0-rc1",
+      "scope": "Historical RC1 feedback. See FREEZE_SIGNOFF.json for RC2.",
+      "submission_sha256": "3fc27a40c7a92ce24cf619d85dcfce23189042a93804864322e802a340d55f7e"
+    },
+    "review_status": "RC2_ACCEPTED_AS_REPORTED_BY_PROJECT_OWNER",
+    "rupture_s_star_window": [
+      0.25,
+      0.75
+    ],
+    "rupture_trigger": "Only state.ruptured after epsMax > epsR. Neither zero force nor zone text triggers the swap. Use global s and coincident cap tips at switch. Keep native attachments. Snap at 0.6 model seconds.",
+    "ruptured_stump_color_hex": "#999999",
+    "specimen_id": "oks003",
+    "startup_area_override_mm2": 36.52428845749394,
+    "startup_area_policy": "A_mid",
+    "tier_invariance_rule": "Tier selection (quality/lite) MUST NEVER silently alter pF/pT, analytical A(s), s*, or reference constants.",
+    "u_hat_primary_method": "source_tibial_jcs_mri",
+    "unit_evidence": "qa/glb_checks.json",
+    "units": {
+      "area": "mm²",
+      "force": "N",
+      "glb_length": "m",
+      "glb_to_canonical_mm": 1000,
+      "length": "mm",
+      "science_length": "mm",
+      "stress": "MPa",
+      "time": "s",
+      "volume": "mm³"
+    },
+    "vertical_axis_label_convention": "proximal_distal",
+    "visual_review_axis_labels": "canonical_XYZ_only"
+  },
+  "phase3_visual_hints": {
+    "camera": "Orthographic, back [1,0.21,-0.76] normalized. 500 mm to target, clipping 100–900 mm, fit span × 1.095. Actual framing in qa/visual_review/camera_verification.json.",
+    "color": "sRGB to linear PBR factors. Stress uses Matplotlib plasma 256, clamp sigma/ceiling to [0,1]. Convert LUT sRGB to linear and output sRGB once. QA uses equivalent unlit display bytes.",
+    "enable_3d_landmark_overlay_toggle": true,
+    "initial_3d_landmark_overlay_visible": true,
+    "initial_camera_view": "anterolateral_3_4",
+    "lights": {
+      "background": "#EBEFF2",
+      "camera_relative_position_intensity": [
+        [
+          [
+            -0.6,
+            0.9,
+            1
+          ],
+          1.8375000000000001
+        ],
+        [
+          [
+            0.8,
+            0.25,
+            0.5
+          ],
+          0.5950000000000001
+        ],
+        [
+          [
+            0.25,
+            0.7,
+            -0.7
+          ],
+          2.0124999999999997
+        ],
+        [
+          [
+            -0.4,
+            -0.8,
+            0.3
+          ],
+          0.455
+        ]
+      ]
+    },
+    "materials": {
+      "AO": false,
+      "final_factors": "qa/glb_checks.json#/results",
+      "modes": {
+        "anatomy": "Atlas v1 PBR. Opaque / Translucent bone toggle.",
+        "rupture": "Neutral #999999 plus torn-edge outline, icon and Ruptured text outside the stress scale.",
+        "stress": "Replace ACL PBR with unlit opaque plasma in MPa. No tint, lighting, AO or tone mapping. Fixed labelled ticks, zone hatching and independent symbols."
+      },
+      "opacity": 0.35,
+      "palette": [
+        {
+          "metallic": 0,
+          "roughness": 0.58,
+          "srgb": "#EDE3D0",
+          "tissue": "Ivory"
+        },
+        {
+          "metallic": 0,
+          "roughness": 0.42,
+          "srgb": "#E4CBB8",
+          "tissue": "Collagen"
+        },
+        {
+          "metallic": 0,
+          "roughness": 0.46,
+          "srgb": "#DBC7B2",
+          "tissue": "Ligament"
+        },
+        {
+          "metallic": 0,
+          "roughness": 0.38,
+          "srgb": "#DCC4A4",
+          "tissue": "Meniscus"
+        },
+        {
+          "metallic": 0,
+          "roughness": 0.3,
+          "srgb": "#DCE7E6",
+          "tissue": "Cartilage"
+        },
+        {
+          "metallic": 0,
+          "roughness": 0.44,
+          "srgb": "#E5D8C6",
+          "tissue": "Extensor"
+        }
+      ],
+      "profile": "Atlas v1"
+    },
+    "scale_max_MPa": 60.54668760580921,
+    "stress_colormap": "plasma",
+    "transparency": "VTK depth peeling and separate ACL data pass tested. In Three.js test opaque depth writing first, sorted transparent bone pass with depth test and depthWrite off, separate data overlay. Validate overlap and use order-independent compositing if necessary. Three.js pending."
+  },
+  "preferred_runtime_format": "glb",
+  "provenance_changelog_ref": "qa/DATA_PROVENANCE_AND_CHANGELOG.md",
+  "qa_showcase_assets": [
+    {
+      "length": "m",
+      "path": "qa/visual_review/oks003_complete_assembly_preview.glb",
+      "qa_showcase_only": true,
+      "runtime_load": false,
+      "sha256": "41f36a4ce8594c0c11a6b5bede6aaf858aa2170689d6f8447c9055549c21b08c",
+      "size_bytes": 6949312
+    },
+    {
+      "length": "m",
+      "path": "qa/visual_review/oks003_rupture_stumps_preview.glb",
+      "qa_showcase_only": true,
+      "runtime_load": false,
+      "sha256": "db3c19e5ae78f238c27d6e570c0cd13870a4e668e30a2c2329d6768bc6bb5053",
+      "size_bytes": 1878128
+    }
+  ],
+  "review_class": "OWNER_AUTHORIZED",
+  "roles": {
+    "acl": {
+      "load_bearing": true,
+      "optional": false,
+      "tiers": {
+        "lite": {
+          "glb": {
+            "path": "meshes/lite/acl.glb",
+            "sha256": "d502ee91c65287aaa8a1b95c85515da6c4c3a5cb827ce11c394b9fb5ad3e7fec",
+            "size_bytes": 124192
+          },
+          "stl": {
+            "path": "meshes/lite/acl.stl",
+            "sha256": "6326ae79ac123bb4e2e280c7685c8bf3ead6123fe60b13e28b4a2229b5edbd6f",
+            "size_bytes": 200084
+          }
+        },
+        "quality": {
+          "glb": {
+            "path": "meshes/quality/acl.glb",
+            "sha256": "fa3f446de109c5560d2cd0b9eadb76206695ddf6fc514258fee4e71d50951443",
+            "size_bytes": 411936
+          },
+          "stl": {
+            "path": "meshes/quality/acl.stl",
+            "sha256": "178b1800622386a5202fa445ff9c858a866767b587b5e8618707fd051bd8c007",
+            "size_bytes": 675084
+          }
+        },
+        "source_res": {
+          "stl": {
+            "path": "meshes/source_res/acl.stl",
+            "sha256": "178b1800622386a5202fa445ff9c858a866767b587b5e8618707fd051bd8c007",
+            "size_bytes": 675084
+          }
+        }
+      },
+      "visible_at_start": true
+    },
+    "acl_stump_femoral": {
+      "load_bearing": false,
+      "optional": false,
+      "tiers": {
+        "lite": {
+          "glb": {
+            "path": "meshes/lite/acl_stump_femoral.glb",
+            "sha256": "a7993b4edb69f85c5feb1e759eda11a21f4ce30d33f20d75baafea925477c422",
+            "size_bytes": 56084
+          },
+          "stl": {
+            "path": "meshes/lite/acl_stump_femoral.stl",
+            "sha256": "2b7b1559fa1819ef808fa34733154a5fa7c790cab2dd368e1164965a1fdfcaa4",
+            "size_bytes": 83584
+          }
+        },
+        "quality": {
+          "glb": {
+            "path": "meshes/quality/acl_stump_femoral.glb",
+            "sha256": "b36051709a170988f4bb94e5defb965e8a41e2e078ad561b3745ec11c38da130",
+            "size_bytes": 188828
+          },
+          "stl": {
+            "path": "meshes/quality/acl_stump_femoral.stl",
+            "sha256": "a34e8b71cb2f799baf156b8c1e92834f58a1f6ec4ba8e9717a85b6d794b259f2",
+            "size_bytes": 301084
+          }
+        },
+        "source_res": {
+          "stl": {
+            "path": "meshes/source_res/acl_stump_femoral.stl",
+            "sha256": "a34e8b71cb2f799baf156b8c1e92834f58a1f6ec4ba8e9717a85b6d794b259f2",
+            "size_bytes": 301084
+          }
+        }
+      },
+      "visible_at_start": false
+    },
+    "acl_stump_tibial": {
+      "load_bearing": false,
+      "optional": false,
+      "tiers": {
+        "lite": {
+          "glb": {
+            "path": "meshes/lite/acl_stump_tibial.glb",
+            "sha256": "33637ff37c5d4bf063de5032ab3ac90ac3ca101059128f4deb63f794e4dde779",
+            "size_bytes": 84672
+          },
+          "stl": {
+            "path": "meshes/lite/acl_stump_tibial.stl",
+            "sha256": "88e62b8e57a85634bbb90e74f95549878cfc3cd63d7cd132701cc6b33903c4c5",
+            "size_bytes": 131584
+          }
+        },
+        "quality": {
+          "glb": {
+            "path": "meshes/quality/acl_stump_tibial.glb",
+            "sha256": "f4aa806600dc1a9807b36732fd9685708d3db405f062b1460f2eb5b0adb6d703",
+            "size_bytes": 242756
+          },
+          "stl": {
+            "path": "meshes/quality/acl_stump_tibial.stl",
+            "sha256": "533cd36420a942e2cd61bae92b91578d11166dd5cac278abf20b4b9ae474cab1",
+            "size_bytes": 392284
+          }
+        },
+        "source_res": {
+          "stl": {
+            "path": "meshes/source_res/acl_stump_tibial.stl",
+            "sha256": "533cd36420a942e2cd61bae92b91578d11166dd5cac278abf20b4b9ae474cab1",
+            "size_bytes": 392284
+          }
+        }
+      },
+      "visible_at_start": false
+    },
+    "cartilage_femoral": {
+      "kinematic_group": "femur_fixed",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/cartilage_femoral.glb",
+            "sha256": "29f99e1bd8334e6494d168d7685ad031ccbdba8ea97f58e0a0048f71bd61b320",
+            "size_bytes": 981316
+          },
+          "stl": {
+            "path": "meshes/layers/cartilage_femoral.stl",
+            "sha256": "7d95bd2483c73dcc159c8de1d1962dd8400b2d59e8c9278506366f3c9378ffc5",
+            "size_bytes": 2041284
+          }
+        }
+      },
+      "ui_group": "Articular Cartilage",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "cartilage_patellar": {
+      "kinematic_group": "spanning_reference_only",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/cartilage_patellar.glb",
+            "sha256": "ec7736191374a0117af67443e1a0499d418500eac02b27bd9b8787d48419074a",
+            "size_bytes": 523680
+          },
+          "stl": {
+            "path": "meshes/layers/cartilage_patellar.stl",
+            "sha256": "92a021d83526c1d55f3a72ca625ad7caf9f14c7c698a65b040eaa228ae81b473",
+            "size_bytes": 1087884
+          }
+        }
+      },
+      "ui_group": "Articular Cartilage",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "cartilage_tibial_lateral": {
+      "kinematic_group": "tibia_moving",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/cartilage_tibial_lateral.glb",
+            "sha256": "fbabd84ffd8e40783c89919fefc5514f4c1aba85d0310dda0747627cebeae3f7",
+            "size_bytes": 615436
+          },
+          "stl": {
+            "path": "meshes/layers/cartilage_tibial_lateral.stl",
+            "sha256": "e0a7a7e587b13e08f54e4eb3359ff1eb3dab97a8a1eaa1ce38bb1d00e79c9036",
+            "size_bytes": 1278984
+          }
+        }
+      },
+      "ui_group": "Articular Cartilage",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "cartilage_tibial_medial": {
+      "kinematic_group": "tibia_moving",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/cartilage_tibial_medial.glb",
+            "sha256": "44999a600c16628869502e9a76d3cb8e20d6a43a610008dcc8c81fc17b20a03b",
+            "size_bytes": 495476
+          },
+          "stl": {
+            "path": "meshes/layers/cartilage_tibial_medial.stl",
+            "sha256": "f345d52c7e3d8e85bedcd54ada32cb677e4a24de493151039c35a57cb86e0714",
+            "size_bytes": 1029084
+          }
+        }
+      },
+      "ui_group": "Articular Cartilage",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "femur": {
+      "load_bearing": false,
+      "optional": false,
+      "tiers": {
+        "lite": {
+          "glb": {
+            "path": "meshes/lite/femur.glb",
+            "sha256": "6ec41548e2ee97bcd818ec0c3340cb39b4e8d47654cb4b5bde33912ef2d715e8",
+            "size_bytes": 242428
+          },
+          "stl": {
+            "path": "meshes/lite/femur.stl",
+            "sha256": "a725f129fbea613031a5d8f6ba004016a488ddd810201280cd70c0e4443fb4d4",
+            "size_bytes": 500084
+          }
+        },
+        "quality": {
+          "glb": {
+            "path": "meshes/quality/femur.glb",
+            "sha256": "95e74c8987e58b31b3aa19af08209175c0ef1857dd133be5666f80b03782b603",
+            "size_bytes": 723068
+          },
+          "stl": {
+            "path": "meshes/quality/femur.stl",
+            "sha256": "ba5db6399eae5afa89c6d4efc0f03d09affb9c3e1eb35e012253bd9a3d7616e2",
+            "size_bytes": 1500084
+          }
+        },
+        "source_res": {
+          "stl": {
+            "path": "meshes/source_res/femur.stl",
+            "sha256": "43176dda5c733158a0c7a9241d82ea95febedde36ecd561a5dfe6c058b4daee2",
+            "size_bytes": 2016984
+          }
+        }
+      },
+      "visible_at_start": true
+    },
+    "fibula": {
+      "kinematic_group": "tibia_moving",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/fibula.glb",
+            "sha256": "5a8210d2f0706f6e538fa16a8be56af680736f79fbd3d96a9187f5bba7f700f0",
+            "size_bytes": 184280
+          },
+          "stl": {
+            "path": "meshes/layers/fibula.stl",
+            "sha256": "335c555ec24c1c2c0ae7114daba1abd8b2784918df7ce4f2f6ec4edb33f86b05",
+            "size_bytes": 379284
+          }
+        }
+      },
+      "ui_group": "Adjacent Bones & Extensor Mechanism",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "lcl": {
+      "kinematic_group": "spanning_reference_only",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/lcl.glb",
+            "sha256": "8881289d39082f3471cd1568fbed47aaed81dd03fdeb42862c988e121cbbaa48",
+            "size_bytes": 112804
+          },
+          "stl": {
+            "path": "meshes/layers/lcl.stl",
+            "sha256": "17ad17ab2f6f30070883a77faf2c2fbff2b053a568c308286177bcbef6ece9ad",
+            "size_bytes": 231984
+          }
+        }
+      },
+      "ui_group": "Other Ligaments",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "mcl": {
+      "kinematic_group": "spanning_reference_only",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/mcl.glb",
+            "sha256": "51b4db40c9c6cb20a5f46bf6bbc60fcc7566b012484a74a77250929d115e0be8",
+            "size_bytes": 468056
+          },
+          "stl": {
+            "path": "meshes/layers/mcl.stl",
+            "sha256": "f32b89e1ef4bd9c4d53f6612fa8ee178430288b787cf41e89bde53bb6e23fbd1",
+            "size_bytes": 972084
+          }
+        }
+      },
+      "ui_group": "Other Ligaments",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "meniscus_lateral": {
+      "kinematic_group": "tibia_moving",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/meniscus_lateral.glb",
+            "sha256": "ddbcd1e01ef337612b1e722604a3844405573000d96a3c920d3a5449da2fe5ed",
+            "size_bytes": 300284
+          },
+          "stl": {
+            "path": "meshes/layers/meniscus_lateral.stl",
+            "sha256": "6fbe1309a758b39d970ec840585da26fb0640660670a6fc033745e5403b6f764",
+            "size_bytes": 622484
+          }
+        }
+      },
+      "ui_group": "Menisci",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "meniscus_medial": {
+      "kinematic_group": "tibia_moving",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/meniscus_medial.glb",
+            "sha256": "cbd8395b1c3fa2aaa73cf50c2489b9da27536a075eb0b60726085f7bf25226f2",
+            "size_bytes": 281468
+          },
+          "stl": {
+            "path": "meshes/layers/meniscus_medial.stl",
+            "sha256": "eecaa1e6882e16f0e686cfbd7fd8ee2665d8c66259987f9d049fb1d9ca54ab5a",
+            "size_bytes": 583284
+          }
+        }
+      },
+      "ui_group": "Menisci",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "patella": {
+      "kinematic_group": "spanning_reference_only",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/patella.glb",
+            "sha256": "20c704143b5c5919d50cbe5791e51b827761bd6c2935794e6df0c18f6f60b2a8",
+            "size_bytes": 416216
+          },
+          "stl": {
+            "path": "meshes/layers/patella.stl",
+            "sha256": "312308db1c3d81e60f24832f8a9370530b4754a41907f89cfa320b8b6ec98764",
+            "size_bytes": 864084
+          }
+        }
+      },
+      "ui_group": "Adjacent Bones & Extensor Mechanism",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "patellar_ligament": {
+      "kinematic_group": "spanning_reference_only",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/patellar_ligament.glb",
+            "sha256": "af7409e1fc7e3021577dc18f52c5f6597a515f4075763798d084ab0b10b4c54e",
+            "size_bytes": 303928
+          },
+          "stl": {
+            "path": "meshes/layers/patellar_ligament.stl",
+            "sha256": "f284b7da9e94a3ffa0b5b6de2ba2b5f5720f851909eeb72e888e1ddd829bd407",
+            "size_bytes": 630084
+          }
+        }
+      },
+      "ui_group": "Adjacent Bones & Extensor Mechanism",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "pcl": {
+      "kinematic_group": "spanning_reference_only",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/pcl.glb",
+            "sha256": "7a123ad0b7a67210342bcff7b698e968139ad0af78dd05c41afa66414c7f1a29",
+            "size_bytes": 114244
+          },
+          "stl": {
+            "path": "meshes/layers/pcl.stl",
+            "sha256": "6b1e8237fb9b6f49712d2461376a8b0600fba654eacb5ef13241062567696888",
+            "size_bytes": 234984
+          }
+        }
+      },
+      "ui_group": "Other Ligaments",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "quadriceps_tendon": {
+      "kinematic_group": "spanning_reference_only",
+      "load_bearing": false,
+      "load_path_member": false,
+      "optional": true,
+      "shared_across_tiers": true,
+      "tiers": {
+        "layers": {
+          "glb": {
+            "path": "meshes/layers/quadriceps_tendon.glb",
+            "sha256": "08fa05838fb328d05012e90395b6cda5f61554917974613cc42615eca8b17ea4",
+            "size_bytes": 297640
+          },
+          "stl": {
+            "path": "meshes/layers/quadriceps_tendon.stl",
+            "sha256": "ef3b800747239b7d085632271a254783ec4446164610712c667ac6d4a9f93bad",
+            "size_bytes": 615084
+          }
+        }
+      },
+      "ui_group": "Adjacent Bones & Extensor Mechanism",
+      "visible_at_start": false,
+      "visual_only": true
+    },
+    "tibia": {
+      "load_bearing": false,
+      "optional": false,
+      "tiers": {
+        "lite": {
+          "glb": {
+            "path": "meshes/lite/tibia.glb",
+            "sha256": "4c6357930f8a2515aeba2802147224662f11124e793dd605757509f6263cabfd",
+            "size_bytes": 243396
+          },
+          "stl": {
+            "path": "meshes/lite/tibia.stl",
+            "sha256": "7eb730b720e5dcbbf4ca92426adf99e2c9fdce89711c083f08506da69d197474",
+            "size_bytes": 500084
+          }
+        },
+        "quality": {
+          "glb": {
+            "path": "meshes/quality/tibia.glb",
+            "sha256": "788196a4f6e4ec58fd21045149aa09eefb488d5429194e9cad17f198d7670362",
+            "size_bytes": 724460
+          },
+          "stl": {
+            "path": "meshes/quality/tibia.stl",
+            "sha256": "3ef783e7ced7a5070becdd5a67d2951d42a5438e38687f4d7b9723e81916a349",
+            "size_bytes": 1500084
+          }
+        },
+        "source_res": {
+          "stl": {
+            "path": "meshes/source_res/tibia.stl",
+            "sha256": "dcdb46983685ddef949d086da184ed3c31e5740929736f012fd83e5c1194c451",
+            "size_bytes": 2089884
+          }
+        }
+      },
+      "visible_at_start": true
+    }
+  },
+  "schema_version": "vbl-knee-package/1.0",
+  "specimen_id": "oks003",
+  "units": {
+    "area": "mm²",
+    "force": "N",
+    "glb_length": "m",
+    "glb_to_canonical_mm": 1000,
+    "length": "mm",
+    "science_length": "mm",
+    "stress": "MPa",
+    "time": "s",
+    "volume": "mm³"
+  }
+}

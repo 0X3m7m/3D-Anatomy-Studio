@@ -1,0 +1,714 @@
+{
+  "bio_f7_model_mode_enabled": false,
+  "bio_f7_reason": "Passive flexion is incompatible with isolated ACL anterior tension. Reserve optional BIO-F7 replay for compatible data.",
+  "coordinate_frame": {
+    "T_source_to_vbl": [
+      [
+        -0.0062546487633592385,
+        0.9999804394931167,
+        0.0,
+        7.1926412873652215
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        24.9345
+      ],
+      [
+        0.9999804394931167,
+        0.0062546487633594605,
+        0.0,
+        4.476575009009583
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "axes": {
+      "+X": "anterior",
+      "+Y": "proximal",
+      "+Z": "medial (subject right)"
+    },
+    "axis_residual": 4.186914221394516e-16,
+    "det": 0.9999999999999997,
+    "excluded_stretch": 1.016,
+    "handedness": "right_handed",
+    "inverse": [
+      [
+        -0.006254648763359462,
+        0.0,
+        0.9999804394931169,
+        -4.431499999999999
+      ],
+      [
+        0.999980439493117,
+        0.0,
+        0.00625464876335924,
+        -7.2204999999999995
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -24.9345
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "loadcurve_3": [
+      "0,1.0",
+      "1,1.016",
+      "2,1.016"
+    ],
+    "mirrored": false,
+    "origin_source_mm": [
+      -4.4315,
+      -7.2204999999999995,
+      -24.9345
+    ],
+    "orth_error": 5.086225156743695e-16,
+    "side": "left"
+  },
+  "demographics": {
+    "BMI": {
+      "type": "double",
+      "unit": "kg/m^2",
+      "value": "22.8"
+    },
+    "age": {
+      "type": "integer",
+      "unit": "year",
+      "value": "25"
+    },
+    "height": {
+      "type": "double",
+      "unit": "m",
+      "value": "1.73"
+    },
+    "race": {
+      "type": "select",
+      "value": "white"
+    },
+    "serologically_tested": {
+      "type": "radio",
+      "value": "yes"
+    },
+    "sex": {
+      "type": "radio",
+      "value": "female"
+    },
+    "side": {
+      "type": "radio",
+      "value": "left"
+    },
+    "weight": {
+      "type": "double",
+      "unit": "kg",
+      "value": "68.0"
+    }
+  },
+  "frozen": true,
+  "glb_to_canonical_mm": 1000,
+  "license": {
+    "authors": "Snehal Chokhandre, Ariel Schwartz, Ellen Klonowski, Benjamin Landis, Ahmet Erdemir",
+    "dois": {
+      "data_in_brief_doi": {
+        "locator": "doc/Appendix.docx word/document.xml, all w:p including empty and table paragraphs, 1-based [1610]. P451 not reproduced by this enumeration.",
+        "provenance": "VERIFIED_IN_FILE",
+        "role": "2021 imaging and joint-mechanics data descriptor",
+        "value": "10.1016/j.dib.2021.106824"
+      },
+      "model_article_doi": {
+        "locator": "Crossref metadata checked 2026-12-17, https://doi.org/10.1007/s10439-022-03074-0",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "af9bc3ec94b5c0444a1ba54615fd49c518162389cd8346189af6d0cec2dd9924",
+        "registered_title": "Open Knee(s): A Free and Open Source Library of Specimen-Specific Models and Related Digital Assets for Finite Element Analysis of the Knee Joint",
+        "role": "Model-development publication, Annals of Biomedical Engineering 51 (2023), 10–23 (first online 2022)",
+        "value": "10.1007/s10439-022-03074-0"
+      },
+      "models_dataset_doi": {
+        "locator": "DataCite metadata checked 2026-12-17, https://doi.org/10.18735/b0zv-n395",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "2a6fbc192cb66cd4d2a5fb980a133a9944356bb658e397e5a035ce5cb04019e3",
+        "registered_title": "OKS models",
+        "role": "2022 Open Knee(s) models and derivative assets dataset",
+        "value": "10.18735/b0zv-n395"
+      },
+      "raw_archive_optional_doi": {
+        "locator": "DataCite metadata checked 2026-12-17, https://doi.org/10.18735/4e78-1311",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "5e865f3213790cb88c8c4d74dcaf00200ea3129e3807f95fd08a2c92d2c5adea",
+        "registered_title": "Open Knee(s): Virtual Biomechanical Representations of the Knee Joint",
+        "role": "Additional raw imaging and joint-mechanics archive reference (credited separately)",
+        "value": "10.18735/4e78-1311"
+      }
+    },
+    "grants": [
+      "R01GM104139",
+      "R01EB024573",
+      "R01EB025212"
+    ],
+    "source_version": "Open Knee(s) oks003 • local archive snapshot SHA-256 67450092b20876dd600c63e512dccb8e6861a51fd654724d422e1bf78530a257",
+    "spdx": "CC-BY-4.0"
+  },
+  "mesh_references": {
+    "layers/cartilage_femoral": [
+      "meshes/layers/cartilage_femoral.stl",
+      "meshes/layers/cartilage_femoral.glb"
+    ],
+    "layers/cartilage_patellar": [
+      "meshes/layers/cartilage_patellar.stl",
+      "meshes/layers/cartilage_patellar.glb"
+    ],
+    "layers/cartilage_tibial_lateral": [
+      "meshes/layers/cartilage_tibial_lateral.stl",
+      "meshes/layers/cartilage_tibial_lateral.glb"
+    ],
+    "layers/cartilage_tibial_medial": [
+      "meshes/layers/cartilage_tibial_medial.stl",
+      "meshes/layers/cartilage_tibial_medial.glb"
+    ],
+    "layers/fibula": [
+      "meshes/layers/fibula.stl",
+      "meshes/layers/fibula.glb"
+    ],
+    "layers/lcl": [
+      "meshes/layers/lcl.stl",
+      "meshes/layers/lcl.glb"
+    ],
+    "layers/mcl": [
+      "meshes/layers/mcl.stl",
+      "meshes/layers/mcl.glb"
+    ],
+    "layers/meniscus_lateral": [
+      "meshes/layers/meniscus_lateral.stl",
+      "meshes/layers/meniscus_lateral.glb"
+    ],
+    "layers/meniscus_medial": [
+      "meshes/layers/meniscus_medial.stl",
+      "meshes/layers/meniscus_medial.glb"
+    ],
+    "layers/patella": [
+      "meshes/layers/patella.stl",
+      "meshes/layers/patella.glb"
+    ],
+    "layers/patellar_ligament": [
+      "meshes/layers/patellar_ligament.stl",
+      "meshes/layers/patellar_ligament.glb"
+    ],
+    "layers/pcl": [
+      "meshes/layers/pcl.stl",
+      "meshes/layers/pcl.glb"
+    ],
+    "layers/quadriceps_tendon": [
+      "meshes/layers/quadriceps_tendon.stl",
+      "meshes/layers/quadriceps_tendon.glb"
+    ],
+    "lite/acl": [
+      "meshes/lite/acl.stl",
+      "meshes/lite/acl.glb"
+    ],
+    "lite/acl_stump_femoral": [
+      "meshes/lite/acl_stump_femoral.stl",
+      "meshes/lite/acl_stump_femoral.glb"
+    ],
+    "lite/acl_stump_tibial": [
+      "meshes/lite/acl_stump_tibial.stl",
+      "meshes/lite/acl_stump_tibial.glb"
+    ],
+    "lite/femur": [
+      "meshes/lite/femur.stl",
+      "meshes/lite/femur.glb"
+    ],
+    "lite/tibia": [
+      "meshes/lite/tibia.stl",
+      "meshes/lite/tibia.glb"
+    ],
+    "quality/acl": [
+      "meshes/quality/acl.stl",
+      "meshes/quality/acl.glb"
+    ],
+    "quality/acl_stump_femoral": [
+      "meshes/quality/acl_stump_femoral.stl",
+      "meshes/quality/acl_stump_femoral.glb"
+    ],
+    "quality/acl_stump_tibial": [
+      "meshes/quality/acl_stump_tibial.stl",
+      "meshes/quality/acl_stump_tibial.glb"
+    ],
+    "quality/femur": [
+      "meshes/quality/femur.stl",
+      "meshes/quality/femur.glb"
+    ],
+    "quality/tibia": [
+      "meshes/quality/tibia.stl",
+      "meshes/quality/tibia.glb"
+    ],
+    "source_res/acl": [
+      "meshes/source_res/acl.stl"
+    ],
+    "source_res/acl_stump_femoral": [
+      "meshes/source_res/acl_stump_femoral.stl"
+    ],
+    "source_res/acl_stump_tibial": [
+      "meshes/source_res/acl_stump_tibial.stl"
+    ],
+    "source_res/femur": [
+      "meshes/source_res/femur.stl"
+    ],
+    "source_res/tibia": [
+      "meshes/source_res/tibia.stl"
+    ]
+  },
+  "metrics": {
+    "A_mid_mm2": 36.52428845749394,
+    "A_min_mm2": 32.57505331332836,
+    "L0_mm": 33.40412014743605,
+    "LCL_gap_mm": {
+      "lite": 1.3713507940674177,
+      "quality": 1.3798599131421188,
+      "source_res": 1.379796385194643
+    },
+    "V_acl_mm3": 1508.9188241286531,
+    "V_stumps_mm3": [
+      554.8574715150711,
+      954.0613525547678
+    ],
+    "b_mm": 16.6452622193988,
+    "d_fail_mm": 19.74416753354191,
+    "pF_mm": [
+      -3.6187869034833806,
+      23.556524396451692,
+      -4.899221769957919
+    ],
+    "pT_mm": [
+      13.026475315915418,
+      -4.708797419069565,
+      1.4128358293369692
+    ],
+    "s_star": 0.37,
+    "theta_deg": 60.1124289703562,
+    "u_hat": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "native_profile": "landmarks.json#/profile/samples",
+  "package_version": "1.0.0",
+  "phase3_hints": {
+    "about_intended_use_text": "LAB-01 is an educational and research simulation. It is not a medical device and is not for clinical diagnosis or surgical planning.",
+    "acl_bundle_representation": "single_unified_band",
+    "acl_initial_stretch_policy": "start_unloaded_at_L0_exclude_source_febio_1_016",
+    "acl_rupture_mesh_strategy": "presplit_watertight_stumps_primary_with_intact_acl",
+    "allow_fmc_micro_repair_5um": true,
+    "anatomical_pose_v1": "mri_reference_pose_1dof_anterior",
+    "anatomical_side": "left",
+    "bio_f7_model_mode_enabled": false,
+    "bio_f7_reason": "Passive flexion is incompatible with isolated ACL anterior tension. Reserve optional BIO-F7 replay for compatible data.",
+    "camera_controls": [
+      "Anterior",
+      "Posterior",
+      "Medial",
+      "Lateral",
+      "Reset"
+    ],
+    "contact": "Straight ACL may penetrate the femoral roof. Transparency only aids visibility. See qa/contact.json.",
+    "contact_limitation_notice": "Contact not modelled",
+    "contact_warning": {
+      "explanation": "The straight ACL path can overlap the femoral roof. This is a drawing simplification, not real tissue penetrating bone.",
+      "label": "Contact not modelled",
+      "visibility": "Always visible during loading, including fullscreen."
+    },
+    "contextual_badges": [
+      "Left knee",
+      "Contact not modelled",
+      "Parametric sensitivity mode",
+      "Progressive fibre failure (damage)",
+      "Ruptured",
+      "teaching assumption",
+      "slow motion – visual approximation",
+      "MPa"
+    ],
+    "default_bone_opacity_hint": 0.35,
+    "default_visible_roles_hint": [
+      "femur",
+      "tibia",
+      "acl"
+    ],
+    "deferred_visual_effects": {
+      "5A": "Phase 3 only. Use shading for irregular cap appearance. Label it a visual approximation. Preserve closed geometry and calculations.",
+      "5B": "Optional progressive fraying shader near s* = 0.37 as D approaches 1. Label as a visual approximation. Until implemented, use torn outline."
+    },
+    "dois": {
+      "data_in_brief_doi": {
+        "locator": "doc/Appendix.docx word/document.xml, all w:p including empty and table paragraphs, 1-based [1610]. P451 not reproduced by this enumeration.",
+        "provenance": "VERIFIED_IN_FILE",
+        "role": "2021 imaging and joint-mechanics data descriptor",
+        "value": "10.1016/j.dib.2021.106824"
+      },
+      "model_article_doi": {
+        "locator": "Crossref metadata checked 2026-12-17, https://doi.org/10.1007/s10439-022-03074-0",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "af9bc3ec94b5c0444a1ba54615fd49c518162389cd8346189af6d0cec2dd9924",
+        "registered_title": "Open Knee(s): A Free and Open Source Library of Specimen-Specific Models and Related Digital Assets for Finite Element Analysis of the Knee Joint",
+        "role": "Model-development publication, Annals of Biomedical Engineering 51 (2023), 10–23 (first online 2022)",
+        "value": "10.1007/s10439-022-03074-0"
+      },
+      "models_dataset_doi": {
+        "locator": "DataCite metadata checked 2026-12-17, https://doi.org/10.18735/b0zv-n395",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "2a6fbc192cb66cd4d2a5fb980a133a9944356bb658e397e5a035ce5cb04019e3",
+        "registered_title": "OKS models",
+        "role": "2022 Open Knee(s) models and derivative assets dataset",
+        "value": "10.18735/b0zv-n395"
+      },
+      "raw_archive_optional_doi": {
+        "locator": "DataCite metadata checked 2026-12-17, https://doi.org/10.18735/4e78-1311",
+        "provenance": "EXTERNALLY_VERIFIED",
+        "record_sha256": "5e865f3213790cb88c8c4d74dcaf00200ea3129e3807f95fd08a2c92d2c5adea",
+        "registered_title": "Open Knee(s): Virtual Biomechanical Representations of the Knee Joint",
+        "role": "Additional raw imaging and joint-mechanics archive reference (credited separately)",
+        "value": "10.18735/4e78-1311"
+      }
+    },
+    "export_optional_layers_glb": true,
+    "git_commit_source_res": true,
+    "include_13_optional_layers": true,
+    "landmark_legend": {
+      "pF": "Femoral attachment",
+      "pT": "Tibial attachment",
+      "s*": "Minimum-area split",
+      "û": "Anterior pull axis"
+    },
+    "license_spdx": "CC-BY-4.0",
+    "local_radial_narrowing_max_pct": 15,
+    "material_constants_provenance": "reference_derived_effective_teaching_constants_woo_1991",
+    "material_modes": {
+      "anatomy": "Atlas v1 PBR. Opaque / Translucent bone toggle.",
+      "rupture": "Neutral #999999 plus torn-edge outline, icon and Ruptured text outside the stress scale.",
+      "stress": "Replace ACL PBR with unlit opaque plasma in MPa. No tint, lighting, AO or tone mapping. Fixed labelled ticks, zone hatching and independent symbols."
+    },
+    "mirrored": false,
+    "narrowing": "Illustration only. Preserve engineering area, use Eq 6 with up to 15% radial narrowing and clamp the attachments.",
+    "normalization": "Convert decoded world positions from metres to mm exactly once at import. Identity nodes, common origin, no recentering, mirroring, axis change or subsequent scaling. Bake positions in a private rest buffer. Transform normals by inverse transpose and normalize. Preserve indices and winding. No scaled parent, tier or cache reconversion. Standalone viewers use original metres.",
+    "optional_layers": "Anatomical context only. No load. Hide all 13 at d > 0. Restore prior choices at d = 0 without resetting damage or undoing a latched rupture.",
+    "optional_layers_motion_policy": "auto_hide_all_when_d_gt_0",
+    "optional_layers_ui_groups": [
+      "Other Ligaments",
+      "Menisci",
+      "Articular Cartilage",
+      "Adjacent Bones & Extensor Mechanism"
+    ],
+    "parametric_edit_policy": {
+      "badge_text": "Parametric sensitivity mode",
+      "edited_L0_phase3_contract": "Keep source 3D anatomy unchanged; d=0 remains unloaded; specify analytical-to-visual mapping in Phase 3; never present an edited numerical L0 as measured inter-centroid distance. Keep L0 edits disabled until PT has reviewed the visual mapping. See the RC2 review notes.",
+      "native_As_immutable": true,
+      "scaled_As_formula": "A_user(s) = A_native(s) * (A_user / A_mid_mm2)"
+    },
+    "performance_claim_wording": "target_pending_phase3_4_windows_benchmarking",
+    "persistent_screen_caption": "Isolated-ACL tensile experiment — displacements are not clinical Lachman values.",
+    "persistent_side_label": "Left knee",
+    "pf_pt_primary_method": "feb_surface_area_weighted",
+    "phase3_visual_hints": {
+      "camera": "Orthographic, back [1,0.21,-0.76] normalized. 500 mm to target, clipping 100–900 mm, fit span × 1.095. Actual framing in qa/visual_review/camera_verification.json.",
+      "color": "sRGB to linear PBR factors. Stress uses Matplotlib plasma 256, clamp sigma/ceiling to [0,1]. Convert LUT sRGB to linear and output sRGB once. QA uses equivalent unlit display bytes.",
+      "enable_3d_landmark_overlay_toggle": true,
+      "initial_3d_landmark_overlay_visible": true,
+      "initial_camera_view": "anterolateral_3_4",
+      "lights": {
+        "background": "#EBEFF2",
+        "camera_relative_position_intensity": [
+          [
+            [
+              -0.6,
+              0.9,
+              1
+            ],
+            1.8375000000000001
+          ],
+          [
+            [
+              0.8,
+              0.25,
+              0.5
+            ],
+            0.5950000000000001
+          ],
+          [
+            [
+              0.25,
+              0.7,
+              -0.7
+            ],
+            2.0124999999999997
+          ],
+          [
+            [
+              -0.4,
+              -0.8,
+              0.3
+            ],
+            0.455
+          ]
+        ]
+      },
+      "materials": {
+        "AO": false,
+        "final_factors": "qa/glb_checks.json#/results",
+        "modes": {
+          "anatomy": "Atlas v1 PBR. Opaque / Translucent bone toggle.",
+          "rupture": "Neutral #999999 plus torn-edge outline, icon and Ruptured text outside the stress scale.",
+          "stress": "Replace ACL PBR with unlit opaque plasma in MPa. No tint, lighting, AO or tone mapping. Fixed labelled ticks, zone hatching and independent symbols."
+        },
+        "opacity": 0.35,
+        "palette": [
+          {
+            "metallic": 0,
+            "roughness": 0.58,
+            "srgb": "#EDE3D0",
+            "tissue": "Ivory"
+          },
+          {
+            "metallic": 0,
+            "roughness": 0.42,
+            "srgb": "#E4CBB8",
+            "tissue": "Collagen"
+          },
+          {
+            "metallic": 0,
+            "roughness": 0.46,
+            "srgb": "#DBC7B2",
+            "tissue": "Ligament"
+          },
+          {
+            "metallic": 0,
+            "roughness": 0.38,
+            "srgb": "#DCC4A4",
+            "tissue": "Meniscus"
+          },
+          {
+            "metallic": 0,
+            "roughness": 0.3,
+            "srgb": "#DCE7E6",
+            "tissue": "Cartilage"
+          },
+          {
+            "metallic": 0,
+            "roughness": 0.44,
+            "srgb": "#E5D8C6",
+            "tissue": "Extensor"
+          }
+        ],
+        "profile": "Atlas v1"
+      },
+      "scale_max_MPa": 60.54668760580921,
+      "stress_colormap": "plasma",
+      "transparency": "VTK depth peeling and separate ACL data pass tested. In Three.js test opaque depth writing first, sorted transparent bone pass with depth test and depthWrite off, separate data overlay. Validate overlap and use order-independent compositing if necessary. Three.js pending."
+    },
+    "preserve_native_lcl_gap": true,
+    "reference_addendum": {
+      "corrected_pass": 54,
+      "csv_sha256": "11cc1821a6985752c11648e8d6408b925a6c4c91c9e108e2dc8a630d09877789",
+      "decimal_precision": 80,
+      "id": "T9-2026-12-17",
+      "original_pass": 50,
+      "published_sha256": "ac4279ca4cee63c65dc2949d9304ce7a19c096baf9115f41421ee4b0fa62686e",
+      "scope": "RC2 review reference only. Root v1.1 is preserved."
+    },
+    "review_basis": {
+      "approved": 21,
+      "conditional": [
+        "2D",
+        "5A",
+        "6B",
+        "8C",
+        "9B",
+        "10",
+        "T9",
+        "SPEC"
+      ],
+      "packet": "PT-R1-20261215-d18368d8cdf0",
+      "reviewed_version": "1.0.0-rc1",
+      "scope": "Historical RC1 feedback. See FREEZE_SIGNOFF.json for RC2.",
+      "submission_sha256": "3fc27a40c7a92ce24cf619d85dcfce23189042a93804864322e802a340d55f7e"
+    },
+    "review_status": "RC2_ACCEPTED_AS_REPORTED_BY_PROJECT_OWNER",
+    "rupture_s_star_window": [
+      0.25,
+      0.75
+    ],
+    "rupture_trigger": "Only state.ruptured after epsMax > epsR. Neither zero force nor zone text triggers the swap. Use global s and coincident cap tips at switch. Keep native attachments. Snap at 0.6 model seconds.",
+    "ruptured_stump_color_hex": "#999999",
+    "specimen_id": "oks003",
+    "startup_area_override_mm2": 36.52428845749394,
+    "startup_area_policy": "A_mid",
+    "tier_invariance_rule": "Tier selection (quality/lite) MUST NEVER silently alter pF/pT, analytical A(s), s*, or reference constants.",
+    "u_hat_primary_method": "source_tibial_jcs_mri",
+    "unit_evidence": "qa/glb_checks.json",
+    "units": {
+      "area": "mm²",
+      "force": "N",
+      "glb_length": "m",
+      "glb_to_canonical_mm": 1000,
+      "length": "mm",
+      "science_length": "mm",
+      "stress": "MPa",
+      "time": "s",
+      "volume": "mm³"
+    },
+    "vertical_axis_label_convention": "proximal_distal",
+    "visual_review_axis_labels": "canonical_XYZ_only"
+  },
+  "phase3_visual_hints": {
+    "camera": "Orthographic, back [1,0.21,-0.76] normalized. 500 mm to target, clipping 100–900 mm, fit span × 1.095. Actual framing in qa/visual_review/camera_verification.json.",
+    "color": "sRGB to linear PBR factors. Stress uses Matplotlib plasma 256, clamp sigma/ceiling to [0,1]. Convert LUT sRGB to linear and output sRGB once. QA uses equivalent unlit display bytes.",
+    "enable_3d_landmark_overlay_toggle": true,
+    "initial_3d_landmark_overlay_visible": true,
+    "initial_camera_view": "anterolateral_3_4",
+    "lights": {
+      "background": "#EBEFF2",
+      "camera_relative_position_intensity": [
+        [
+          [
+            -0.6,
+            0.9,
+            1
+          ],
+          1.8375000000000001
+        ],
+        [
+          [
+            0.8,
+            0.25,
+            0.5
+          ],
+          0.5950000000000001
+        ],
+        [
+          [
+            0.25,
+            0.7,
+            -0.7
+          ],
+          2.0124999999999997
+        ],
+        [
+          [
+            -0.4,
+            -0.8,
+            0.3
+          ],
+          0.455
+        ]
+      ]
+    },
+    "materials": {
+      "AO": false,
+      "final_factors": "qa/glb_checks.json#/results",
+      "modes": {
+        "anatomy": "Atlas v1 PBR. Opaque / Translucent bone toggle.",
+        "rupture": "Neutral #999999 plus torn-edge outline, icon and Ruptured text outside the stress scale.",
+        "stress": "Replace ACL PBR with unlit opaque plasma in MPa. No tint, lighting, AO or tone mapping. Fixed labelled ticks, zone hatching and independent symbols."
+      },
+      "opacity": 0.35,
+      "palette": [
+        {
+          "metallic": 0,
+          "roughness": 0.58,
+          "srgb": "#EDE3D0",
+          "tissue": "Ivory"
+        },
+        {
+          "metallic": 0,
+          "roughness": 0.42,
+          "srgb": "#E4CBB8",
+          "tissue": "Collagen"
+        },
+        {
+          "metallic": 0,
+          "roughness": 0.46,
+          "srgb": "#DBC7B2",
+          "tissue": "Ligament"
+        },
+        {
+          "metallic": 0,
+          "roughness": 0.38,
+          "srgb": "#DCC4A4",
+          "tissue": "Meniscus"
+        },
+        {
+          "metallic": 0,
+          "roughness": 0.3,
+          "srgb": "#DCE7E6",
+          "tissue": "Cartilage"
+        },
+        {
+          "metallic": 0,
+          "roughness": 0.44,
+          "srgb": "#E5D8C6",
+          "tissue": "Extensor"
+        }
+      ],
+      "profile": "Atlas v1"
+    },
+    "scale_max_MPa": 60.54668760580921,
+    "stress_colormap": "plasma",
+    "transparency": "VTK depth peeling and separate ACL data pass tested. In Three.js test opaque depth writing first, sorted transparent bone pass with depth test and depthWrite off, separate data overlay. Validate overlap and use order-independent compositing if necessary. Three.js pending."
+  },
+  "pose": {
+    "acl_sag_cor_trans_deg": [
+      59.50644855020007,
+      77.41156558981916,
+      20.767251540743263
+    ],
+    "axial_deg": 8.89897884568302,
+    "jcs_deg": 0.0,
+    "shaft_f_t": [
+      [
+        1.8570233104476241,
+        -3.501012779713068
+      ],
+      [
+        -0.8307003415510829,
+        2.012366168861584
+      ]
+    ],
+    "shaft_sag_cor_deg": [
+      2.687723651998707,
+      5.513378948574652
+    ],
+    "slope_med_lat_deg": [
+      7.4533376605781525,
+      5.458732094901004
+    ]
+  },
+  "primary": "feb_surface_area_weighted",
+  "review_class": "OWNER_AUTHORIZED",
+  "source_limitations": [
+    "Unmodified native tied-contact LCL clearance. See metrics.LCL_gap_mm.",
+    "MRI field-of-view truncations retained.",
+    "Literature initialization 1.016 and calibrated 1.081 excluded."
+  ],
+  "specimen_id": "oks003",
+  "startup_area_override_mm2": 36.52428845749394,
+  "units": {
+    "area": "mm²",
+    "force": "N",
+    "glb_length": "m",
+    "glb_to_canonical_mm": 1000,
+    "length": "mm",
+    "science_length": "mm",
+    "stress": "MPa",
+    "time": "s",
+    "volume": "mm³"
+  }
+}

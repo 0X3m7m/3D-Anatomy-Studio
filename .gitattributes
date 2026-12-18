@@ -1,0 +1,7 @@
+* text=auto eol=lf
+lab01/** -text !eol
+*.glb binary
+*.png binary
+*.r8 binary
+*.rgba binary
+*.f16 binary
